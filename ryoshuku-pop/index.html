@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅宿現場案内セット — 日英バイリンガル現場案内POP作成ツール（A4・A6印刷対応）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F4F2EC;
+      --bg-surface: #FCFBF8;
+      --bg-muted: #ECE9E0;
+      --ink-main: #1C201E;
+      --ink-sub: #515753;
+      --ink-light: #767C78;
+      --line-strong: #C6C0B4;
+      --line-soft: #DFDAD0;
+      --line-faint: #ECE8DF;
+
+      --accent-moss: #265440;
+      --accent-moss-bg: #EBF2EE;
+      --accent-moss-line: #B8CEC2;
+
+      --accent-vermilion: #A83226;
+      --accent-vermilion-bg: #FBECEB;
+      --accent-vermilion-line: #E3B7B2;
+
+      --accent-ochre: #8C5811;
+      --accent-ochre-bg: #FBF3E2;
+      --accent-ochre-line: #DFC99B;
+
+      --font-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+      --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Header */
+    .topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-tag {
+      font-size: 0.8rem;
+      color: var(--ink-sub);
+    }
+
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background-color: var(--accent-moss-bg);
+      border: 1px solid var(--accent-moss-line);
+      color: var(--accent-moss);
+      font-size: 0.77rem;
+      font-weight: 500;
+      border-radius: 3px;
+    }
+
+    /* Nav Tabs */
+    .nav-strip {
+      background-color: var(--bg-muted);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 11px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-sub);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--ink-main); }
+
+    .tab-btn.active {
+      color: var(--ink-main);
+      font-weight: 600;
+      border-bottom-color: var(--ink-main);
+      background-color: var(--bg-surface);
+    }
+
+    .nav-meta {
+      font-size: 0.75rem;
+      color: var(--ink-light);
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 24px 56px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Control Deck */
+    .deck {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--line-soft);
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
+
+    .deck-head {
+      padding: 12px 18px;
+      background-color: #F6F4EE;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .deck-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 20px;
+      border: 1px solid var(--ink-main);
+      font-size: 0.7rem;
+      font-weight: 700;
+      background-color: #FFFFFF;
+    }
+
+    .deck-body { padding: 16px 18px; }
+
+    /* Toolbar controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-faint);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--line-soft);
+      background: transparent;
+      padding: 7px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+
+    .seg-btn:last-child { border-right: none; }
+
+    .seg-btn.active {
+      background-color: var(--ink-main);
+      color: #FCFBF8;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      background-color: #FFFFFF;
+      color: var(--ink-main);
+      cursor: pointer;
+    }
+
+    .btn:hover { background-color: var(--bg-muted); border-color: var(--ink-main); }
+
+    .btn-primary {
+      background-color: var(--ink-main);
+      border-color: var(--ink-main);
+      color: #FCFBF8;
+    }
+
+    .btn-primary:hover { background-color: #303633; }
+
+    .btn-moss {
+      background-color: var(--accent-moss);
+      border-color: var(--accent-moss);
+      color: #FCFBF8;
+    }
+
+    .btn-moss:hover { background-color: #1D4332; }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink-main);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 7px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--ink-main);
+      background-color: #FFFFFF;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--ink-main);
+    }
+
+    .hint {
+      font-size: 0.74rem;
+      color: var(--ink-light);
+      margin-top: 4px;
+    }
+
+    /* Callout Banners */
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: 3px;
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+
+    .notice svg { flex-shrink: 0; margin-top: 2px; }
+    .notice-ochre { background: var(--accent-ochre-bg); border-color: var(--accent-ochre-line); color: var(--accent-ochre); }
+    .notice-vermilion { background: var(--accent-vermilion-bg); border-color: var(--accent-vermilion-line); color: var(--accent-vermilion); }
+    .notice-moss { background: var(--accent-moss-bg); border-color: var(--accent-moss-line); color: var(--accent-moss); }
+
+    /* ==================== PRINTABLE POP SHEETS ==================== */
+    .pop-stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .pop-stage.size-a6 {
+      grid-template-columns: repeat(3, minmax(280px, 340px));
+      justify-content: center;
+    }
+
+    .pop-stage.mono-mode {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    .pop-sheet {
+      background-color: #FFFFFF;
+      border: 1px solid #BDB7AA;
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 540px;
+      position: relative;
+    }
+
+    /* Direction A: Warm Ryoshuku Washi Paper */
+    .pop-stage.dir-a .pop-sheet {
+      background-color: #F8F4EC;
+      border-color: #C7BCA8;
+      color: #262C27;
+    }
+
+    .pop-stage.dir-a .pop-kicker {
+      color: #8E5438;
+      border-bottom-color: #D5C9B6;
+    }
+
+    .pop-stage.dir-a .pop-title-jp {
+      font-family: var(--font-serif);
+      font-weight: 700;
+    }
+
+    .pop-stage.dir-a .pop-num-dot {
+      background-color: #8E5438;
+      color: #F8F4EC;
+    }
+
+    .pop-stage.dir-a .pop-box {
+      background-color: #FCF9F3;
+      border-color: #D6CCB9;
+    }
+
+    /* Direction B: Editorial Field Manual (Default) */
+    .pop-stage.dir-b .pop-sheet {
+      background-color: #FFFFFF;
+      border-color: #B8B4AA;
+      color: #1A1E1C;
+    }
+
+    .pop-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-sub);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid var(--ink-main);
+    }
+
+    .pop-title-jp {
+      margin: 0 0 2px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .pop-title-en {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      letter-spacing: 0.01em;
+    }
+
+    .pop-diagram {
+      border: 1px solid var(--line-soft);
+      background-color: #FAF9F6;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pop-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pop-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .pop-num-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--ink-main);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pop-en-sub {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--ink-sub);
+    }
+
+    .pop-box {
+      border: 1px solid var(--line-soft);
+      background-color: #FAF9F6;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .pop-box-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .pop-box-body {
+      font-size: 0.73rem;
+      color: var(--ink-sub);
+      line-height: 1.45;
+    }
+
+    .pop-caution {
+      margin-top: 10px;
+      padding: 7px 9px;
+      border: 1px solid var(--accent-vermilion-line);
+      background-color: var(--accent-vermilion-bg);
+      color: var(--accent-vermilion);
+      font-size: 0.71rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .pop-caution svg { flex-shrink: 0; margin-top: 1px; }
+
+    .missing-tag {
+      display: inline-block;
+      padding: 1px 5px;
+      background-color: var(--accent-ochre-bg);
+      border: 1px solid var(--accent-ochre-line);
+      color: var(--accent-ochre);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .pop-emergency-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .emerg-cell {
+      border: 1.5px solid var(--ink-main);
+      padding: 8px 10px;
+      background-color: #FFFFFF;
+    }
+
+    .emerg-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent-vermilion);
+    }
+
+    .pop-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      color: var(--ink-light);
+      gap: 8px;
+    }
+
+    /* Tables & Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .flow-step {
+      border: 1px solid var(--line-soft);
+      background-color: #FFFFFF;
+      padding: 14px;
+    }
+
+    .flow-step h3 {
+      margin: 6px 0 4px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .flow-step p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--ink-sub);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .price-card {
+      border: 1px solid var(--line-strong);
+      background-color: #FFFFFF;
+      padding: 16px;
+    }
+
+    .price-num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line-soft);
+      background-color: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: #F2EFE7;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line-strong);
+      border-right: 1px solid var(--line-faint);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line-faint);
+      border-right: 1px solid var(--line-faint);
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qa-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line-soft);
+      background-color: #FFFFFF;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .qa-item input { width: auto; margin-top: 3px; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 10px 16px;
+      background-color: var(--ink-main);
+      color: #FCFBF8;
+      font-size: 0.82rem;
+      border-radius: 3px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.75rem;
+      color: var(--ink-light);
+    }
+
+    @media (max-width: 1020px) {
+      .pop-stage, .pop-stage.size-a6 { grid-template-columns: 1fr; }
+      .flow-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner, .nav-inner, .container { padding-left: 14px; padding-right: 14px; }
+      .form-grid, .flow-grid, .price-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .topbar, .nav-strip, .no-print, .toast, .footer-note { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .panel { display: none !important; }
+      #panel-studio { display: block !important; }
+      .pop-stage { display: block !important; }
+      .pop-sheet {
+        page-break-after: always;
+        break-after: page;
+        border: 1px solid #999999;
+        min-height: 250mm;
+        margin: 0 0 10mm;
+      }
+      .pop-sheet:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+
+  <style id="trial-guard-style">
+    .trial-sticky-bar {
+      position: sticky; top: 0; z-index: 9998;
+      background: #1C2321; color: #FAF8F3;
+      border-bottom: 2px solid #C84B31;
+      padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: "Noto Sans JP", sans-serif; font-size: 13px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+    }
+    .trial-sticky-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .trial-pill {
+      background: #C84B31; color: #fff; font-weight: 700; font-size: 11.5px;
+      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em;
+    }
+    .trial-sticky-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .trial-btn-note {
+      color: #FAF8F3; text-decoration: none; border: 1px solid rgba(250,248,243,0.35);
+      padding: 6px 12px; border-radius: 5px; font-size: 12.5px; font-weight: 500;
+    }
+    .trial-btn-note:hover { background: rgba(255,255,255,0.1); }
+    .trial-btn-buy {
+      background: #C84B31; color: #fff; text-decoration: none;
+      padding: 6px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .trial-btn-buy:hover { background: #b03d25; }
+    .pop-sheet {
+      position: relative !important;
+    }
+    .pop-sheet::after {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none; z-index: 40;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22220%22%20viewBox%3D%220%200%20340%20220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-24%20170%20110)%22%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22102%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22rgba(185%2C28%2C28%2C0.16)%22%3ESAMPLE%E3%83%BB%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E7%89%88%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22600%22%20fill%3D%22rgba(185%2C28%2C28%2C0.14)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E9%80%8F%E3%81%8B%E3%81%97%E8%A7%A3%E9%99%A4%E3%83%BB%E5%85%A8%E6%A9%9F%E8%83%BD%E5%88%A9%E7%94%A8%E5%8F%AF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+      background-repeat: repeat;
+    }
+    .trial-modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15,20,18,0.62);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      font-family: "Noto Sans JP", sans-serif;
+    }
+    .trial-modal-backdrop.open { display: flex; }
+    .trial-modal {
+      background: #FAF8F3; color: #1C2321; max-width: 480px; width: 100%;
+      border: 1px solid #D5CFC2; border-top: 4px solid #C84B31; border-radius: 8px;
+      padding: 24px 24px 20px; box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+    }
+    .trial-modal h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.4; color: #1C2321; }
+    .trial-modal p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: #37413E; }
+    .trial-modal ul { margin: 0 0 18px; padding-left: 20px; font-size: 13px; line-height: 1.75; color: #2B3330; }
+    .trial-modal-btns { display: flex; flex-direction: column; gap: 9px; }
+    .trial-modal-primary {
+      display: block; text-align: center; background: #C84B31; color: #fff;
+      text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 16px; border-radius: 6px;
+    }
+    .trial-modal-secondary {
+      display: block; text-align: center; background: #ECE7DC; color: #1C2321;
+      text-decoration: none; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 6px;
+      border: 1px solid #CFC8B8;
+    }
+    .trial-modal-close {
+      background: transparent; border: none; color: #646E6A; font-size: 12.5px;
+      cursor: pointer; padding: 6px; margin-top: 2px;
+    }
+    @media print {
+      .trial-sticky-bar, .trial-modal-backdrop { display: none !important; }
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: 99999; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22220%22%20viewBox%3D%220%200%20340%20220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-24%20170%20110)%22%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22102%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22rgba(185%2C28%2C28%2C0.16)%22%3ESAMPLE%E3%83%BB%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E7%89%88%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22600%22%20fill%3D%22rgba(185%2C28%2C28%2C0.14)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E9%80%8F%E3%81%8B%E3%81%97%E8%A7%A3%E9%99%A4%E3%83%BB%E5%85%A8%E6%A9%9F%E8%83%BD%E5%88%A9%E7%94%A8%E5%8F%AF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+        background-repeat: repeat;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="trial-sticky-bar no-print">
+    <div class="trial-sticky-left">
+      <span class="trial-pill">無料体験デモ版</span>
+      <span>登録不要で操作感をお試しいただけます（施設名・型番の入力＆スタイル切替を体験可／SAMPLE透かしあり）</span>
+    </div>
+    <div class="trial-sticky-actions">
+      <a class="trial-btn-note" href="./sample-3sheets.pdf" target="_blank" rel="noopener">無料サンプルPDFを見る</a>
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank" rel="noopener">note解説記事を読む</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9500737" target="_blank" rel="noopener">▶ 完全版をダウンロード（買い切り ¥2,980）</a>
+    </div>
+  </div>
+  <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
+    <div class="trial-modal">
+      <h3 id="trialModalTitle">製品版（買い切り・月額0円）のご案内</h3>
+      <p id="trialModalReason">無料体験版では「SAMPLE」透かしが入り、一部項目の編集がロックされています。</p>
+      <ul>
+        <li>SAMPLE透かしなし・A4 / A6 実寸での高精細印刷＆PDF保存</li><li>施設名・エアコン型番・ゴミ分別・静粛時間・最寄駅・緊急連絡先を自由編集</li><li>ネット接続不要（ZIPを解凍してダブルクリックするだけ・外部送信ゼロ）</li>
+      </ul>
+      <div class="trial-modal-btns">
+        <a class="trial-modal-primary" href="https://anshinyoyaku.booth.pm/items/9500737" target="_blank" rel="noopener">▶ BOOTHで完全版を購入する（買い切り ¥2,980）</a>
+        <a class="trial-modal-secondary" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank" rel="noopener">noteの記事で詳しい使い方・サンプルを見る</a>
+        <a class="trial-modal-secondary" href="./sample-3sheets.pdf" target="_blank" rel="noopener">まずは無料サンプルPDF（A4・3枚見本）を確認する</a>
+        <button type="button" class="trial-modal-close" id="trialModalCloseBtn">デモ画面に戻って操作を続ける</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>旅宿現場案内セット</h1>
+        <span class="brand-tag">外国人ゲスト向け 日英バイリンガル案内POP 3枚作成ツール（A4・A6印刷対応）</span>
+      </div>
+      <div class="scope-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>完全ローカル動作・外部送信ゼロ｜オフライン利用可</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-strip no-print" aria-label="画面切替">
+    <div class="nav-inner">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="studio" role="tab" aria-selected="true">3枚セット実寸POPサンプル</button>
+        
+        <button type="button" class="tab-btn" data-tab="qa" role="tab" aria-selected="false">日英用語集・人工復核チェック</button>
+      </div>
+      <div class="nav-meta tabular">日英2言語対応｜A4・A6実寸レイアウト</div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: LIVE 3-SHEET POP STUDIO ==================== -->
+    <section id="panel-studio" class="panel active">
+
+      <div class="deck no-print">
+        <div class="deck-head">
+          <h2 class="deck-title"><span class="step-badge">設</span>スタイル切替＆施設情報のリアルタイム反映</h2>
+          <button type="button" class="btn btn-primary" id="btnPrintAll">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>3枚まとめて印刷 / PDF保存</span>
+          </button>
+        </div>
+        <div class="deck-body">
+          <div class="toolbar">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <div class="seg-group" role="group" aria-label="デザイン方向">
+                <button type="button" class="seg-btn active" data-dir="dir-b">方向B：明快・取扱説明書調（推奨）</button>
+                <button type="button" class="seg-btn" data-dir="dir-a">方向A：温暖な旅宿・和紙調</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="印刷サイズ">
+                <button type="button" class="seg-btn active" data-size="size-a4">A4 縦（壁・ファイル用）</button>
+                <button type="button" class="seg-btn" data-size="size-a6">A6 縦（設備横貼付用）</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="白黒印刷確認">
+                <button type="button" class="seg-btn active" data-mono="color">カラー表示</button>
+                <button type="button" class="seg-btn" data-mono="mono">モノクロ印刷チェック</button>
+              </div>
+            </div>
+            <button type="button" class="btn" id="btnTestMissing">情報不足時の「要確認」表示を試す</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="inPropName">施設名（架空サンプル）</label>
+              <input type="text" id="inPropName" value="谷中・木漏れ日の宿（架空） / Yanaka Komorebi Stay">
+            </div>
+            <div class="field">
+              <label for="inModel">エアコン・給湯器 型番（メーカー説明書準拠）</label>
+              <input type="text" id="inModel" value="ダイキン AN22ZES-W（リビングルーム設置）">
+            </div>
+            <div class="field">
+              <label for="inQuiet">静粛時間（Quiet Hours）</label>
+              <input type="text" id="inQuiet" value="22:00 – 07:00">
+            </div>
+            <div class="field">
+              <label for="inTrashRule">ごみ置き場・回収ルール（自治体別）</label>
+              <input type="text" id="inTrashRule" value="室内の分別箱へ（屋外への持ち出し不要・清掃時回収）">
+            </div>
+            <div class="field">
+              <label for="inStation">最寄駅・アクセス目安（観光庁義務項目）</label>
+              <input type="text" id="inStation" value="JR日暮里駅 西口より徒歩約7分">
+            </div>
+            <div class="field">
+              <label for="inHostTel">管理連絡先（公開用・個人携帯以外推奨）</label>
+              <input type="text" id="inHostTel" value="03-0000-0000（架空・Airbnbメッセージ優先）">
+            </div>
+          </div>
+
+          <div class="notice notice-ochre">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div>
+              <strong>事実補完の禁止ルール：</strong>
+              いずれかの項目を空欄にすると、推測で埋めず自動的に <code>【要・オーナー様確認】</code> を表示します。設備の操作ボタンやガス・火災手順はメーカー公式説明書または行政原文のみを根拠とします。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Print-Ready POP Sheets -->
+      <div id="popStage" class="pop-stage dir-b size-a4">
+
+        <!-- POP 01: Equipment Operation -->
+        <article class="pop-sheet">
+          <div>
+            <div class="pop-kicker">
+              <span>POP 01 / EQUIPMENT GUIDE</span>
+              <span class="tabular">JP / EN</span>
+            </div>
+            <h3 class="pop-title-jp">エアコン・給湯パネル 基本操作</h3>
+            <p class="pop-title-en">Air Conditioner &amp; Hot Water Basic Guide</p>
+
+            <!-- Clean Vector Technical Line Drawing with Orthogonal Callouts -->
+            <div class="pop-diagram">
+              <svg viewBox="0 0 320 155" style="width:100%;height:auto;display:block;" role="img" aria-label="エアコンリモコン操作図解">
+                <!-- Remote Body -->
+                <rect x="20" y="14" width="112" height="128" rx="6" fill="#FFFFFF" stroke="#1C201E" stroke-width="1.5"/>
+                <!-- LCD Screen -->
+                <rect x="30" y="24" width="92" height="36" rx="2" fill="#EFECE4" stroke="#515753" stroke-width="1"/>
+                <text x="40" y="40" font-size="9" font-family="sans-serif" fill="#1C201E">冷房 COOL</text>
+                <text x="90" y="52" font-size="15" font-weight="700" font-family="sans-serif" fill="#1C201E">24°C</text>
+                <!-- Power Button -->
+                <rect x="32" y="70" width="42" height="22" rx="3" fill="#FBECEB" stroke="#A83226" stroke-width="1.2"/>
+                <text x="53" y="84" font-size="8" font-weight="700" text-anchor="middle" fill="#A83226">運転/停止</text>
+                <!-- Mode Button -->
+                <rect x="80" y="70" width="40" height="22" rx="3" fill="#FFFFFF" stroke="#1C201E" stroke-width="1"/>
+                <text x="100" y="84" font-size="8" text-anchor="middle" fill="#1C201E">運転切換</text>
+                <!-- Temp Buttons -->
+                <rect x="32" y="102" width="42" height="24" rx="3" fill="#FFFFFF" stroke="#1C201E" stroke-width="1"/>
+                <text x="53" y="117" font-size="9" font-weight="700" text-anchor="middle" fill="#1C201E">▲ 温度 ▼</text>
+                <!-- Fan/Eco -->
+                <rect x="80" y="102" width="40" height="24" rx="3" fill="#FFFFFF" stroke="#515753" stroke-width="1"/>
+                <text x="100" y="117" font-size="7.5" text-anchor="middle" fill="#515753">風量/自動</text>
+
+                <!-- Leader Lines & Numbered Callouts -->
+                <polyline points="74,81 154,81 154,32 168,32" fill="none" stroke="#1C201E" stroke-width="1"/>
+                <circle cx="176" cy="32" r="9" fill="#1C201E"/>
+                <text x="176" y="35.5" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+                <text x="191" y="31" font-size="9" font-weight="700" fill="#1C201E">運転/停止</text>
+                <text x="191" y="41" font-size="8" fill="#515753">Power ON / OFF</text>
+
+                <polyline points="120,81 168,81" fill="none" stroke="#1C201E" stroke-width="1"/>
+                <circle cx="176" cy="81" r="9" fill="#1C201E"/>
+                <text x="176" y="84.5" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+                <text x="191" y="80" font-size="9" font-weight="700" fill="#1C201E">運転切換</text>
+                <text x="191" y="90" font-size="8" fill="#515753">Cool(冷房) / Heat(暖房)</text>
+
+                <polyline points="74,114 148,114 148,124 168,124" fill="none" stroke="#1C201E" stroke-width="1"/>
+                <circle cx="176" cy="124" r="9" fill="#1C201E"/>
+                <text x="176" y="127.5" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+                <text x="191" y="123" font-size="9" font-weight="700" fill="#1C201E">温度調整</text>
+                <text x="191" y="133" font-size="8" fill="#515753">Temperature ▲ / ▼</text>
+              </svg>
+            </div>
+
+            <ul class="pop-steps">
+              <li>
+                <span class="pop-num-dot">1</span>
+                <div>
+                  <strong>運転/停止（Power）：</strong>ボタンを押して電源を入れます。
+                  <span class="pop-en-sub">Press to turn ON / OFF.</span>
+                </div>
+              </li>
+              <li>
+                <span class="pop-num-dot">2</span>
+                <div>
+                  <strong>モード切替（Mode）：</strong>冷房（Cool）・暖房（Heat）・除湿（Dry）を選択。
+                  <span class="pop-en-sub">Select Cool (冷房), Heat (暖房), or Dry (除湿).</span>
+                </div>
+              </li>
+              <li>
+                <span class="pop-num-dot">3</span>
+                <div>
+                  <strong>外出時のお願い：</strong>お部屋を離れる際は電源をお切りください。
+                  <span class="pop-en-sub">Please turn off the unit when leaving the room.</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="pop-box" style="margin-top:10px;">
+              <div class="pop-box-head">対象機種・説明書根拠 / Model Reference</div>
+              <div class="pop-box-body" id="outModel"></div>
+            </div>
+
+            <div class="pop-caution">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <div>
+                <strong>安全上の注意 / Caution：</strong>異音・異臭・ガス臭がある場合は操作を止め、直ちに管理先へご連絡ください。If you notice unusual odors or errors, stop operation and contact the host.
+              </div>
+            </div>
+          </div>
+
+          <div class="pop-footer">
+            <span class="out-prop-name"></span>
+            <span class="tabular">Sheet 1 / 3</span>
+          </div>
+        </article>
+
+        <!-- POP 02: Waste Separation -->
+        <article class="pop-sheet">
+          <div>
+            <div class="pop-kicker">
+              <span>POP 02 / WASTE SORTING</span>
+              <span class="tabular">JP / EN</span>
+            </div>
+            <h3 class="pop-title-jp">ごみの分別と出し方</h3>
+            <p class="pop-title-en">Trash Sorting &amp; Disposal Rules</p>
+
+            <div class="pop-box">
+              <div class="pop-box-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                </svg>
+                <span>① 燃えるごみ / Burnable Trash</span>
+              </div>
+              <div class="pop-box-body">
+                生ごみ・紙くず・ティッシュなど。水分をよく切ってお入れください。<br>
+                Food waste, paper, tissues. Please drain excess water first.
+              </div>
+            </div>
+
+            <div class="pop-box">
+              <div class="pop-box-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+                <span>② プラスチック・資源 / Plastics</span>
+              </div>
+              <div class="pop-box-body">
+                食品トレイ・プラ容器・包装フィルム（軽くすすいでください）。<br>
+                Plastic food trays, containers, and wrappers (lightly rinsed).
+              </div>
+            </div>
+
+            <div class="pop-box">
+              <div class="pop-box-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 3h6v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3V3z"></path>
+                </svg>
+                <span>③ ペットボトル・缶・びん / PET, Cans &amp; Glass</span>
+              </div>
+              <div class="pop-box-body">
+                中身を空にし、軽く水洗いしてから専用ボックスへ。<br>
+                Empty and rinse lightly before placing in the recycling bin.
+              </div>
+            </div>
+
+            <div class="pop-box">
+              <div class="pop-box-head">④ 置き場・出し方 / Collection &amp; Drop-off</div>
+              <div class="pop-box-body" id="outTrashRule"></div>
+              <div class="pop-box-body" style="margin-top:4px;">
+                迷った場合は分別せずキッチン横に置いてください（スタッフが仕分けします）。<br>
+                Not sure? Please leave items beside the kitchen counter—our staff will sort them.
+              </div>
+            </div>
+
+            <div class="pop-caution">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <div>
+                <strong>禁止事項 / Prohibited：</strong>スプレー缶・モバイルバッテリーは燃えるごみに入れないでください。Do not put spray cans or lithium batteries in burnable trash.
+              </div>
+            </div>
+          </div>
+
+          <div class="pop-footer">
+            <span class="out-prop-name"></span>
+            <span class="tabular">Sheet 2 / 3</span>
+          </div>
+        </article>
+
+        <!-- POP 03: Quiet Hours & Emergency Contacts -->
+        <article class="pop-sheet">
+          <div>
+            <div class="pop-kicker">
+              <span>POP 03 / QUIET HOURS &amp; EMERGENCY</span>
+              <span class="tabular">JP / EN</span>
+            </div>
+            <h3 class="pop-title-jp">静かな滞在のお願い・緊急連絡先</h3>
+            <p class="pop-title-en">Quiet Hours, Access &amp; Emergency Contacts</p>
+
+            <div class="pop-box">
+              <div class="pop-box-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span>夜間静粛時間 / Quiet Hours：</span>
+                <span class="tabular" id="outQuiet"></span>
+              </div>
+              <div class="pop-box-body">
+                住宅街のため、夜間は会話・テレビ・洗濯機・玄関の出入りをお静かに願います。室内全面禁煙です。<br>
+                Residential neighborhood. Please keep noise low at night (voice, TV, laundry, doors). Strictly non-smoking indoors.
+              </div>
+            </div>
+
+            <div class="pop-emergency-grid tabular">
+              <div class="emerg-cell">
+                <div style="font-size:0.7rem;font-weight:600;">火事・救急 / Fire &amp; Ambulance</div>
+                <div class="emerg-num">119</div>
+                <div style="font-size:0.68rem;color:var(--ink-sub);">24時間・無料 / Free 24h</div>
+              </div>
+              <div class="emerg-cell">
+                <div style="font-size:0.7rem;font-weight:600;">警察・事件 / Police</div>
+                <div class="emerg-num">110</div>
+                <div style="font-size:0.68rem;color:var(--ink-sub);">24時間・無料 / Free 24h</div>
+              </div>
+            </div>
+
+            <div class="pop-box">
+              <div class="pop-box-head">最寄駅・交通案内 / Nearest Station &amp; Access</div>
+              <div class="pop-box-body" id="outStation"></div>
+            </div>
+
+            <div class="pop-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <div class="pop-box-head">管理・お問い合わせ / Host Contact</div>
+                <div class="pop-box-body tabular" id="outHostTel"></div>
+                <div class="pop-box-body" style="margin-top:3px;font-size:0.69rem;">
+                  ※ 避難場所・物件住所はオーナー様確認後に記載します。
+                </div>
+              </div>
+              <!-- Clean QR Placeholder with generous quiet zone -->
+              <div style="padding:6px;background:#FFFFFF;border:1px solid var(--line-strong);text-align:center;flex-shrink:0;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C201E" stroke-width="1.5" aria-label="案内QRコード配置枠">
+                  <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="3" height="3"></rect><rect x="19" y="19" width="2" height="2"></rect><rect x="19" y="14" width="2" height="2"></rect>
+                </svg>
+                <div style="font-size:0.58rem;color:var(--ink-sub);margin-top:2px;">QR配置枠</div>
+              </div>
+            </div>
+
+            <div class="pop-caution">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <div>
+                <strong>防災案内 / Disaster：</strong>地震・火災時は自治体および建物の避難表示に従ってください。Follow official evacuation signs during earthquakes or fires.
+              </div>
+            </div>
+          </div>
+
+          <div class="pop-footer">
+            <span class="out-prop-name"></span>
+            <span class="tabular">Sheet 3 / 3</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 1-PAGE SERVICE FLOW & INTAKE ==================== -->
+    <section id="panel-flow" class="panel">
+      <div class="deck">
+        <div class="deck-head">
+          <h2 class="deck-title"><span class="step-badge">流</span>固定範囲リモート制作フロー（目安：5営業日・1回完結）</h2>
+          <span class="nav-meta">アカウント連携なし・SaaS月額なし</span>
+        </div>
+        <div class="deck-body">
+          <div class="flow-grid">
+            <div class="flow-step">
+              <span class="step-badge tabular">01</span>
+              <h3>写真・型番・ルール送付</h3>
+              <p>設備写真（1〜3枚）、型番または説明書URL、伝えたい日本語ルールをお送りいただきます。旅券・氏名・暗証番号は不要です。</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-badge tabular">02</span>
+              <h3>日英翻訳・実拍図解初稿</h3>
+              <p>観光庁・東京都文例とメーカー説明書を基準に、AI下書き＋人手校正で日英テキストとA4/A6レイアウト初稿を作成します。</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-badge tabular">03</span>
+              <h3>オーナー様確認・1回修正</h3>
+              <p>未確認箇所（<code>要確認</code>）と表現のニュアンスをオーナー様に最終確認いただき、文字・版式を1回まで修正します。</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-badge tabular">04</span>
+              <h3>印刷用PDF＋源稿納品</h3>
+              <p>自宅・コンビニ印刷対応のA4/A6 PDFと、後から文言を変えられる編集用源稿を納品します。</p>
+            </div>
+          </div>
+
+          <h3 style="font-size:0.9rem;margin:18px 0 8px;">価格テスト仮説（インタビュー検証用・市場確定価格ではありません）</h3>
+          <div class="price-grid">
+            <div class="price-card">
+              <div style="font-size:0.76rem;color:var(--ink-sub);font-weight:600;">テスト案 A｜ライト検証パック</div>
+              <div class="price-num tabular">¥4,980 <span style="font-size:0.8rem;font-weight:400;">/ 1施設（税込・仮説）</span></div>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.8rem;color:var(--ink-sub);">
+                <li>現場POP 3枚（設備操作・ごみ分別・静粛/緊急連絡先）</li>
+                <li>日英2言語・A4またはA6印刷用PDF＋編集源稿</li>
+                <li>文字/版式修正 1回込み・目安5営業日</li>
+              </ul>
+            </div>
+            <div class="price-card">
+              <div style="font-size:0.76rem;color:var(--ink-sub);font-weight:600;">テスト案 B｜実拍写真ラベリング重視パック</div>
+              <div class="price-num tabular">¥9,800 <span style="font-size:0.8rem;font-weight:400;">/ 1施設（税込・仮説）</span></div>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.8rem;color:var(--ink-sub);">
+                <li>テスト案Aのすべて＋実拍リモコン/給湯器への矢印引き出し線加工</li>
+                <li>施設の内装色・ロゴに合わせた配色調整＋A4/A6両サイズ同梱</li>
+                <li>※ 法的適合・事故防止の保証は含まれません</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy-Guarded Intake Form Simulator -->
+      <div class="deck">
+        <div class="deck-head">
+          <h2 class="deck-title"><span class="step-badge">受</span>ヒアリング入力チェック（機密情報ブロック体験）</h2>
+          <span class="nav-meta">デモ用：送信・保存は一切行いません</span>
+        </div>
+        <div class="deck-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="intakeDevice">対象設備と型番・説明書URL</label>
+              <input type="text" id="intakeDevice" placeholder="例：ダイキン エアコン ARC478A30 / 給湯器 リンナイ">
+            </div>
+            <div class="field">
+              <label for="intakeSize">希望サイズ・貼付場所</label>
+              <select id="intakeSize">
+                <option>A4 縦（玄関・リビングのファイル収納）</option>
+                <option>A6 縦（エアコン・給湯器リモコン横へ貼付）</option>
+                <option>A4＋A6 併用</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="intakeStyle">希望テイスト</label>
+              <select id="intakeStyle">
+                <option>方向B：明快・取扱説明書エディトリアル調</option>
+                <option>方向A：温暖な旅宿・和紙しおり調</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label for="intakeMemo">伝えたい日本語ルール・特記事項（試しに「暗証番号 1234」や「パスポート」と入力すると警告が出ます）</label>
+            <textarea id="intakeMemo" rows="3" placeholder="例：22時以降は洗濯機禁止、ごみは室内分別箱へ。暗証番号やゲスト氏名は入力しないでください。"></textarea>
+          </div>
+          <div id="intakeGuardMsg" class="notice notice-vermilion" style="display:none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div id="intakeGuardText"></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-moss" id="btnCheckIntake">入力内容の安全チェックを実行（送信なし）</button>
+            <span class="hint" style="margin:0;">※ プロトタイプのため外部送信やアカウント作成は行いません。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GLOSSARY & QA AUDIT ==================== -->
+    <section id="panel-qa" class="panel">
+      <div class="deck">
+        <div class="deck-head">
+          <h2 class="deck-title"><span class="step-badge">語</span>日英対訳・現場POP標準用語表（人手校閲用）</h2>
+          <span class="nav-meta">根拠：観光庁民泊ポータル・東京都多言語文例集</span>
+        </div>
+        <div class="deck-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>カテゴリ</th>
+                  <th>日本語源文（オーナー確認基準）</th>
+                  <th>自然な英語表現（3秒視認重視）</th>
+                  <th>誤訳・安全上の注意点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>設備操作</td>
+                  <td>運転/停止・冷房・暖房・除湿</td>
+                  <td>Power (ON/OFF) / Cool / Heat / Dry</td>
+                  <td>日本語ボタン表記（例：冷房）を併記しないと実物リモコンと照合できない</td>
+                </tr>
+                <tr>
+                  <td>ごみ分別</td>
+                  <td>燃えるごみ／プラスチック／ペットボトル・缶・びん</td>
+                  <td>Burnable Trash / Plastics / PET Bottles, Cans &amp; Glass</td>
+                  <td>自治体ごとに分別区分が異なるため、必ずオーナー確認後に確定</td>
+                </tr>
+                <tr>
+                  <td>ごみ補足</td>
+                  <td>分別に迷った場合はキッチン横に置いてください</td>
+                  <td>Not sure? Leave items beside the kitchen counter—our staff will sort them.</td>
+                  <td>禁止調だけでなく逃げ道を書くと誤投棄が減る（Retra等実務参照）</td>
+                </tr>
+                <tr>
+                  <td>静粛配慮</td>
+                  <td>夜間（22:00〜07:00）はお静かにお願いします</td>
+                  <td>Quiet Hours (22:00–07:00): Please keep noise low.</td>
+                  <td>時間幅は施設ルールに合わせて置換（空欄時は「要確認」表示）</td>
+                </tr>
+                <tr>
+                  <td>緊急連絡</td>
+                  <td>火事・救急は119、警察は110</td>
+                  <td>Fire &amp; Ambulance: 119 / Police: 110</td>
+                  <td>観光庁義務項目。自創の消火・ガス操作手順は書かず公式案内に委ねる</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck">
+        <div class="deck-head">
+          <h2 class="deck-title"><span class="step-badge">検</span>納品前 人工復核チェックリスト（全10項目）</h2>
+          <span class="scope-pill tabular" id="qaProgress">確認済：0 / 10</span>
+        </div>
+        <div class="deck-body">
+          <div class="qa-list" id="qaList">
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>1. <strong>実寸印刷確認：</strong>A4またはA6の原寸で印刷し、1m離れた距離でも見出しが3秒以内に読める。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>2. <strong>モノクロ印刷耐性：</strong>白黒印刷（または本画面のモノクロ切替）でも警告枠・アイコン・文字のコントラストが明確。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>3. <strong>スマホ縮略視認性：</strong>スマートフォン幅（390px）で確認しても文字潰れや横はみ出しがない。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>4. <strong>機器型番・説明書照合：</strong>ボタン名・矢印の位置がオーナー提供の型番/実写真と1対1で一致している（推測なし）。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>5. <strong>安全表現の境界：</strong>ガス・火災・緊急対応について自創の手順を入れず、公式案内/メーカー原文のみ記載している。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>6. <strong>未提供情報の明示：</strong>自治体分別日や避難場所など未確認項目を勝手に入れず「要・オーナー様確認」で止めている。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>7. <strong>日英組版・断行：</strong>英語の不要な単語途中改行や日本語句読点のぶら下がり乱れがない（すべて実フォント排版）。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>8. <strong>QRコード余白・読取：</strong>QR配置時は周囲4セル以上の余白を確保し、実機スマホで遷移先を確認済。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>9. <strong>個人情報ゼロ確認：</strong>パスポート番号・ゲスト氏名・予約情報・スマートロック暗証番号が含まれていない。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>10. <strong>素材権利記録：</strong>使用フォント（Noto Sans JP / Shippori Mincho：SIL OFL）および自作SVGアイコンの権利を記録済。</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <strong>ご利用にあたって：</strong>本ツールは案内POP作成の補助ツールです（データはお使いのブラウザ内でのみ処理され、外部サーバーへ送信されません）。自治体条例・消防法・旅館業法上の適合を保証するものではありませんので、最終掲示内容は必ずオーナー様ご自身でご確認ください。
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const el = {
+        popStage: document.getElementById('popStage'),
+        inPropName: document.getElementById('inPropName'),
+        inModel: document.getElementById('inModel'),
+        inQuiet: document.getElementById('inQuiet'),
+        inTrashRule: document.getElementById('inTrashRule'),
+        inStation: document.getElementById('inStation'),
+        inHostTel: document.getElementById('inHostTel'),
+        outModel: document.getElementById('outModel'),
+        outQuiet: document.getElementById('outQuiet'),
+        outTrashRule: document.getElementById('outTrashRule'),
+        outStation: document.getElementById('outStation'),
+        outHostTel: document.getElementById('outHostTel'),
+        intakeMemo: document.getElementById('intakeMemo'),
+        intakeGuardMsg: document.getElementById('intakeGuardMsg'),
+        intakeGuardText: document.getElementById('intakeGuardText'),
+        qaProgress: document.getElementById('qaProgress'),
+        toast: document.getElementById('toast')
+      };
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.toast.classList.remove('show'); }, 2500);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function valOrMissing(val, label) {
+        const trimmed = (val || '').trim();
+        if (!trimmed) {
+          return '<span class="missing-tag">【要・オーナー様確認】' + esc(label) + 'を入力してください</span>';
+        }
+        return esc(trimmed);
+      }
+
+      function syncPopContent() {
+        const propHtml = valOrMissing(el.inPropName.value, '施設名');
+        document.querySelectorAll('.out-prop-name').forEach(function (node) {
+          node.innerHTML = propHtml;
+        });
+        el.outModel.innerHTML = valOrMissing(el.inModel.value, '対象型番・メーカー説明書');
+        el.outQuiet.innerHTML = valOrMissing(el.inQuiet.value, '静粛時間');
+        el.outTrashRule.innerHTML = valOrMissing(el.inTrashRule.value, '自治体分別・置き場ルール');
+        el.outStation.innerHTML = valOrMissing(el.inStation.value, '最寄駅・アクセス');
+        el.outHostTel.innerHTML = valOrMissing(el.inHostTel.value, '管理連絡先');
+      }
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === 'panel-' + id);
+          });
+        });
+      });
+
+      // Style Direction toggle
+      document.querySelectorAll('[data-dir]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const dir = btn.getAttribute('data-dir');
+          el.popStage.classList.remove('dir-a', 'dir-b');
+          el.popStage.classList.add(dir);
+          document.querySelectorAll('[data-dir]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          showToast(dir === 'dir-b' ? '方向B（明快・取扱説明書調）に切替えました' : '方向A（温暖な旅宿・和紙調）に切替えました');
+        });
+      });
+
+      // Size toggle
+      document.querySelectorAll('[data-size]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const sz = btn.getAttribute('data-size');
+          el.popStage.classList.remove('size-a4', 'size-a6');
+          el.popStage.classList.add(sz);
+          document.querySelectorAll('[data-size]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        });
+      });
+
+      // Monochrome B&W Print Check toggle
+      document.querySelectorAll('[data-mono]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const m = btn.getAttribute('data-mono');
+          el.popStage.classList.toggle('mono-mode', m === 'mono');
+          document.querySelectorAll('[data-mono]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          showToast(m === 'mono' ? '白黒印刷コントラスト確認モードに切替えました' : 'カラー表示に戻しました');
+        });
+      });
+
+      // Live inputs
+      [el.inPropName, el.inModel, el.inQuiet, el.inTrashRule, el.inStation, el.inHostTel].forEach(function (inp) {
+        inp.addEventListener('input', syncPopContent);
+      });
+
+      // Test missing-field guard button
+      let missingDemoActive = false;
+      document.getElementById('btnTestMissing').addEventListener('click', function (evt) {
+        missingDemoActive = !missingDemoActive;
+        if (missingDemoActive) {
+          el.inModel.value = '';
+          el.inTrashRule.value = '';
+          evt.target.textContent = 'サンプル値を復元する';
+          showToast('未入力項目を【要・オーナー様確認】表示に切替えました');
+        } else {
+          el.inModel.value = 'ダイキン AN22ZES-W（リビングルーム設置）';
+          el.inTrashRule.value = '室内の分別箱へ（屋外への持ち出し不要・清掃時回収）';
+          evt.target.textContent = '情報不足時の「要確認」表示を試す';
+          showToast('架空サンプル値を復元しました');
+        }
+        syncPopContent();
+      });
+
+      // Print button
+      document.getElementById('btnPrintAll').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Privacy guard on Intake form
+      const FORBIDDEN_RE = /(パスポート|旅券|passport|暗証番号|解錠|lock\s*code|pin\s*code|鍵番号|パスワード|password|予約番号|ゲスト氏名)/i;
+
+      function checkIntakePrivacy() {
+        const text = el.intakeMemo.value + ' ' + document.getElementById('intakeDevice').value;
+        const match = text.match(FORBIDDEN_RE);
+        if (match) {
+          el.intakeGuardMsg.style.display = 'flex';
+          el.intakeGuardText.innerHTML = '<strong>機密・個人情報ブロック：</strong>「<code>' + esc(match[0]) +
+            '</code>」に該当する語句を検出しました。本サービスでは旅券・ゲスト氏名・予約情報・暗証番号は一切お預かりしません。該当箇所を削除してからご依頼ください。';
+          return false;
+        }
+        el.intakeGuardMsg.style.display = 'none';
+        return true;
+      }
+
+      el.intakeMemo.addEventListener('input', checkIntakePrivacy);
+      document.getElementById('intakeDevice').addEventListener('input', checkIntakePrivacy);
+
+      document.getElementById('btnCheckIntake').addEventListener('click', function () {
+        if (checkIntakePrivacy()) {
+          showToast('問題ありません（禁止項目なし・デモのため送信は行いません）');
+        } else {
+          showToast('機密情報に該当する語句を削除してください');
+        }
+      });
+
+      // QA Checklist counter
+      function updateQaProgress() {
+        const boxes = document.querySelectorAll('.qa-chk');
+        let checked = 0;
+        boxes.forEach(function (b) { if (b.checked) checked++; });
+        el.qaProgress.textContent = '確認済：' + checked + ' / ' + boxes.length;
+      }
+
+      document.querySelectorAll('.qa-chk').forEach(function (b) {
+        b.addEventListener('change', updateQaProgress);
+      });
+
+      // Initial render
+      syncPopContent();
+      updateQaProgress();
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var modal = document.getElementById('trialUpgradeModal');
+      var reasonEl = document.getElementById('trialModalReason');
+      var closeBtn = document.getElementById('trialModalCloseBtn');
+      window.__openTrialUpgrade = function(reason) {
+        if (reason) reasonEl.textContent = reason;
+        modal.classList.add('open');
+      };
+      closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+      modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+      
+    var btnPrint = document.getElementById('btnPrintAll');
+    if (btnPrint) {
+      btnPrint.addEventListener('click', function(e){
+        e.preventDefault(); e.stopImmediatePropagation();
+        window.__openTrialUpgrade('「3枚まとめて印刷 / PDF保存（透かしなし）」は製品版でご利用いただけます。下のボタンから無料サンプルPDFの印刷品質もご確認いただけます。');
+      }, true);
+    }
+    ['inQuiet','inTrashRule','inStation','inHostTel'].forEach(function(id){
+      var inp = document.getElementById(id);
+      if (inp) {
+        inp.readOnly = true;
+        inp.style.background = '#F3EFE6';
+        inp.style.cursor = 'pointer';
+        inp.title = '製品版で自由に編集できます';
+        inp.addEventListener('click', function(){
+          window.__openTrialUpgrade('体験版では「施設名」と「エアコン型番」のリアルタイム反映をお試しいただけます。ゴミ出しルール・静粛時間・最寄駅・連絡先の自由編集と透かしなし印刷は製品版で解除されます。');
+        });
+      }
+    });
+  
+    })();
+  </script>
+</body>
+</html>

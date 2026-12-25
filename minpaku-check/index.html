@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minpaku Report Check — 住宅宿泊事業 定期報告・計算チェッカー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-washi: #F6F4EE;
+      --bg-paper: #FCFBF8;
+      --bg-tint: #EFECE4;
+      --bg-hover: #F3F0E7;
+      --ink-primary: #1E2320;
+      --ink-secondary: #525954;
+      --ink-muted: #767D78;
+      --border-strong: #C9C2B5;
+      --border-hairline: #DED9CE;
+      --border-subtle: #EAE5DC;
+
+      --moss-ink: #25533F;
+      --moss-bg: #EBF2EE;
+      --moss-border: #B9CFC3;
+
+      --vermilion-ink: #A83226;
+      --vermilion-bg: #FBECEB;
+      --vermilion-border: #E5B8B3;
+
+      --ochre-ink: #8C5811;
+      --ochre-bg: #FBF3E2;
+      --ochre-border: #E2CCA0;
+
+      --font-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+      --font-serif: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      --radius-sm: 3px;
+      --radius-md: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-washi);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-feature-settings: "palt" 1;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      background-color: var(--moss-bg);
+      border: 1px solid var(--moss-border);
+      border-radius: var(--radius-sm);
+      color: var(--moss-ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background-color: var(--bg-tint);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 11px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-tab.active {
+      color: var(--ink-primary);
+      font-weight: 600;
+      border-bottom-color: var(--ink-primary);
+      background-color: var(--bg-paper);
+    }
+
+    .nav-meta {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Ledger Section */
+    .ledger-sheet {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .sheet-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: #F7F5EF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 22px;
+      border: 1px solid var(--ink-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      background-color: var(--bg-paper);
+      letter-spacing: 0.04em;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .sheet-note {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+    }
+
+    .sheet-body {
+      padding: 18px 20px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    select, input[type="text"], input[type="date"], input[type="number"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--ink-primary);
+    }
+
+    textarea.csv-paste {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--bg-tint);
+      border-color: var(--ink-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FCFBF8;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #323A35;
+      border-color: #323A35;
+    }
+
+    .btn-moss {
+      background-color: var(--moss-ink);
+      border-color: var(--moss-ink);
+      color: #FCFBF8;
+    }
+
+    .btn-moss:hover:not(:disabled) {
+      background-color: #1D4332;
+      border-color: #1D4332;
+    }
+
+    .btn-danger-outline {
+      color: var(--vermilion-ink);
+      border-color: var(--vermilion-border);
+      background-color: var(--bg-paper);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--vermilion-bg);
+      border-color: var(--vermilion-ink);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .file-input-label {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .file-input-label input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Callouts / Status Banners */
+    .banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.83rem;
+      margin-top: 12px;
+    }
+
+    .banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .banner-moss {
+      background-color: var(--moss-bg);
+      border-color: var(--moss-border);
+      color: var(--moss-ink);
+    }
+
+    .banner-vermilion {
+      background-color: var(--vermilion-bg);
+      border-color: var(--vermilion-border);
+      color: var(--vermilion-ink);
+    }
+
+    .banner-ochre {
+      background-color: var(--ochre-bg);
+      border-color: var(--ochre-border);
+      color: var(--ochre-ink);
+    }
+
+    .banner-neutral {
+      background-color: #F4F1EA;
+      border-color: var(--border-hairline);
+      color: var(--ink-secondary);
+    }
+
+    /* 4 Statutory KPI Ledger Strip */
+    .kpi-ledger {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-paper);
+      margin-bottom: 16px;
+    }
+
+    .kpi-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .kpi-unit {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-left: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      background-color: #FFFFFF;
+    }
+
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      text-align: left;
+    }
+
+    table.ledger-table th {
+      background-color: #F3F0E8;
+      color: var(--ink-primary);
+      font-weight: 600;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    table.ledger-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.ledger-table th:last-child,
+    table.ledger-table td:last-child {
+      border-right: none;
+    }
+
+    table.ledger-table tr.row-error td {
+      background-color: #FDF7F6;
+    }
+
+    table.ledger-table tr.row-warn td {
+      background-color: #FEFBF3;
+    }
+
+    .num-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Status Badges (Icon + Text, never color alone) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-ok {
+      background-color: var(--moss-bg);
+      border-color: var(--moss-border);
+      color: var(--moss-ink);
+    }
+
+    .badge-error {
+      background-color: var(--vermilion-bg);
+      border-color: var(--vermilion-border);
+      color: var(--vermilion-ink);
+    }
+
+    .badge-warn {
+      background-color: var(--ochre-bg);
+      border-color: var(--ochre-border);
+      color: var(--ochre-ink);
+    }
+
+    .badge-out {
+      background-color: #EFECE5;
+      border-color: var(--border-hairline);
+      color: var(--ink-muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      padding: 5px 11px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FCFBF8;
+    }
+
+    /* Mapping Grid */
+    .mapping-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .map-box {
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      background-color: #FFFFFF;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Summary Copy Box */
+    .summary-pre {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    /* Inline Row Edit Panel */
+    .edit-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(30, 35, 32, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .edit-modal-backdrop.open {
+      display: flex;
+    }
+
+    .edit-modal {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .edit-modal-header {
+      padding: 14px 18px;
+      background-color: #F3F0E8;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .edit-modal-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .edit-modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background-color: #F7F5EF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 10px 16px;
+      background-color: var(--ink-primary);
+      color: #FCFBF8;
+      font-size: 0.83rem;
+      border-radius: var(--radius-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 1100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Two-column split for Nationality + Tokyo Tax */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sub-card {
+      border: 1px solid var(--border-hairline);
+      background-color: #FFFFFF;
+      padding: 14px 16px;
+    }
+
+    .sub-card-title {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .error-detail {
+      font-size: 0.77rem;
+      line-height: 1.5;
+    }
+
+    .error-detail strong {
+      font-weight: 600;
+    }
+
+    .source-link {
+      color: var(--moss-ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-primary);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .footer-disclaimer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    /* Responsive: Tablet & Mobile (390px) */
+    @media (max-width: 900px) {
+      .kpi-ledger {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-cell:nth-child(2) {
+        border-right: none;
+      }
+      .kpi-cell:nth-child(1),
+      .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .mapping-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead-inner, .nav-inner, .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .col-4, .col-5, .col-6, .col-7, .col-8 {
+        grid-column: span 12;
+      }
+      .mapping-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-ledger {
+        grid-template-columns: 1fr;
+      }
+      .kpi-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .kpi-cell:last-child {
+        border-bottom: none;
+      }
+      .edit-modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Stylesheet for Accounting PDF Export */
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .nav-bar, .no-print, .toast, .edit-modal-backdrop {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .ledger-sheet {
+        border: 1px solid #999999;
+        break-inside: avoid;
+      }
+      .view-panel {
+        display: none !important;
+      }
+      #view-checker {
+        display: block !important;
+      }
+    }
+  </style>
+
+  <style id="trial-guard-style">
+    .trial-sticky-bar {
+      position: sticky; top: 0; z-index: 9998;
+      background: #1C2321; color: #FAF8F3;
+      border-bottom: 2px solid #C84B31;
+      padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: "Noto Sans JP", sans-serif; font-size: 13px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+    }
+    .trial-sticky-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .trial-pill {
+      background: #C84B31; color: #fff; font-weight: 700; font-size: 11.5px;
+      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em;
+    }
+    .trial-sticky-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .trial-btn-note {
+      color: #FAF8F3; text-decoration: none; border: 1px solid rgba(250,248,243,0.35);
+      padding: 6px 12px; border-radius: 5px; font-size: 12.5px; font-weight: 500;
+    }
+    .trial-btn-note:hover { background: rgba(255,255,255,0.1); }
+    .trial-btn-buy {
+      background: #C84B31; color: #fff; text-decoration: none;
+      padding: 6px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .trial-btn-buy:hover { background: #b03d25; }
+    #exportSummaryPre {
+      position: relative !important;
+    }
+    #exportSummaryPre::after {
+      content: "";
+      position: absolute; inset: 0; pointer-events: none; z-index: 40;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22220%22%20viewBox%3D%220%200%20340%20220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-24%20170%20110)%22%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22102%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22rgba(185%2C28%2C28%2C0.16)%22%3ESAMPLE%E3%83%BB%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E7%89%88%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22600%22%20fill%3D%22rgba(185%2C28%2C28%2C0.14)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E9%80%8F%E3%81%8B%E3%81%97%E8%A7%A3%E9%99%A4%E3%83%BB%E5%85%A8%E6%A9%9F%E8%83%BD%E5%88%A9%E7%94%A8%E5%8F%AF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+      background-repeat: repeat;
+    }
+    .trial-modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15,20,18,0.62);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      font-family: "Noto Sans JP", sans-serif;
+    }
+    .trial-modal-backdrop.open { display: flex; }
+    .trial-modal {
+      background: #FAF8F3; color: #1C2321; max-width: 480px; width: 100%;
+      border: 1px solid #D5CFC2; border-top: 4px solid #C84B31; border-radius: 8px;
+      padding: 24px 24px 20px; box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+    }
+    .trial-modal h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.4; color: #1C2321; }
+    .trial-modal p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: #37413E; }
+    .trial-modal ul { margin: 0 0 18px; padding-left: 20px; font-size: 13px; line-height: 1.75; color: #2B3330; }
+    .trial-modal-btns { display: flex; flex-direction: column; gap: 9px; }
+    .trial-modal-primary {
+      display: block; text-align: center; background: #C84B31; color: #fff;
+      text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 16px; border-radius: 6px;
+    }
+    .trial-modal-secondary {
+      display: block; text-align: center; background: #ECE7DC; color: #1C2321;
+      text-decoration: none; font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 6px;
+      border: 1px solid #CFC8B8;
+    }
+    .trial-modal-close {
+      background: transparent; border: none; color: #646E6A; font-size: 12.5px;
+      cursor: pointer; padding: 6px; margin-top: 2px;
+    }
+    @media print {
+      .trial-sticky-bar, .trial-modal-backdrop { display: none !important; }
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: 99999; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22220%22%20viewBox%3D%220%200%20340%20220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-24%20170%20110)%22%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22102%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22rgba(185%2C28%2C28%2C0.16)%22%3ESAMPLE%E3%83%BB%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E7%89%88%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22600%22%20fill%3D%22rgba(185%2C28%2C28%2C0.14)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E9%80%8F%E3%81%8B%E3%81%97%E8%A7%A3%E9%99%A4%E3%83%BB%E5%85%A8%E6%A9%9F%E8%83%BD%E5%88%A9%E7%94%A8%E5%8F%AF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E");
+        background-repeat: repeat;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="trial-sticky-bar no-print">
+    <div class="trial-sticky-left">
+      <span class="trial-pill">無料体験デモ版</span>
+      <span>登録不要で操作感をお試しいただけます（全サンプル検算＆ご自身のCSV先頭3件まで体験可）</span>
+    </div>
+    <div class="trial-sticky-actions">
+      
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank" rel="noopener">note解説記事を読む</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9500985" target="_blank" rel="noopener">▶ 完全版をダウンロード（買い切り ¥1,980）</a>
+    </div>
+  </div>
+  <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
+    <div class="trial-modal">
+      <h3 id="trialModalTitle">製品版（買い切り・月額0円）のご案内</h3>
+      <p id="trialModalReason">無料体験版では出力機能（コピー・CSV保存・PDF印刷）および4件以上の独自CSV読込が制限されています。</p>
+      <ul>
+        <li>件数無制限でOTA予約CSVを一括検算（月またぎ連泊・赤ブロッカー完全対応）</li><li>民泊制度運営システム転記用サマリーのワンクリックコピー＆検算控えCSV出力</li><li>完全ローカル処理で宿泊者データを外部送信せず安心保管（買い切り ¥1,980）</li>
+      </ul>
+      <div class="trial-modal-btns">
+        <a class="trial-modal-primary" href="https://anshinyoyaku.booth.pm/items/9500985" target="_blank" rel="noopener">▶ BOOTHで完全版を購入する（買い切り ¥1,980）</a>
+        <a class="trial-modal-secondary" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank" rel="noopener">noteの記事で詳しい使い方・サンプルを見る</a>
+        
+        <button type="button" class="trial-modal-close" id="trialModalCloseBtn">デモ画面に戻って操作を続ける</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <h1 class="brand-title">Minpaku Report Check</h1>
+        <span class="brand-sub">住宅宿泊事業 定期報告・計算チェッカー（単機ブラウザ完結）</span>
+      </div>
+      <div class="privacy-pill" title="CSVデータは端末のブラウザメモリ内のみで処理され、外部サーバーへ送信されません">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>端末内処理のみ・サーバー送信なし・旅券番号は読込除外</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-bar no-print" aria-label="メイン切替">
+    <div class="nav-inner">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="checker" role="tab" aria-selected="true">検算ワークシート</button>
+        <button type="button" class="nav-tab" data-tab="rules" role="tab" aria-selected="false">公式根拠・ルール一覧</button>
+        <button type="button" class="nav-tab" data-tab="reminder" role="tab" aria-selected="false">申告期限・カレンダー出力</button>
+      </div>
+      <div class="nav-meta tabular">規則確認日: 2026-12-22（観光庁・東京都主税局）</div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: CHECKER WORKSHEET ==================== -->
+    <section id="view-checker" class="view-panel active">
+
+      <!-- Step 01: Jurisdiction & Reporting Period -->
+      <div class="ledger-sheet">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code tabular">01</span>
+            <h2 class="sheet-title">対象区分・報告期間の設定</h2>
+          </div>
+          <span class="sheet-note">住宅宿泊事業法 第14条（偶数月15日までに前2か月分を報告）</span>
+        </div>
+        <div class="sheet-body">
+          <div class="form-grid">
+            <div class="col-5">
+              <label class="field-label" for="jurisdictionSelect">対象区分・自治体モード</label>
+              <select id="jurisdictionSelect">
+                <option value="national">全国標準（住宅宿泊事業 定期報告4項目のみ）</option>
+                <option value="tokyo2027">東京都（定期報告4項目 ＋ 2027年4月以降 新宿泊税3% 参考試算）</option>
+              </select>
+              <span class="field-hint">※ 自治体独自の制限日数・様式がある場合は届出先窓口の案内を併せてご確認ください。</span>
+            </div>
+            <div class="col-5">
+              <label class="field-label" for="periodSelect">報告対象期間（前2か月）</label>
+              <select id="periodSelect">
+                <option value="2026-10|2026-11|2026-12-15">2026年10月・11月分（報告期限：2026年12月15日）</option>
+                <option value="2026-12|2027-01|2027-02-15">2026年12月・2027年1月分（報告期限：2027年2月15日）</option>
+                <option value="2027-02|2027-03|2027-04-15">2027年2月・3月分（報告期限：2027年4月15日）</option>
+                <option value="2027-04|2027-05|2027-06-15">2027年4月・5月分（報告期限：2027年6月15日・東京新宿泊税適用後）</option>
+                <option value="2027-06|2027-07|2027-08-15">2027年6月・7月分（報告期限：2027年8月15日・東京新宿泊税適用後）</option>
+              </select>
+              <span class="field-hint">1日＝正午〜翌日正午。月跨ぎ宿泊は対象期間内の泊数のみ按分検算します。</span>
+            </div>
+            <div class="col-2" style="grid-column: span 2;">
+              <label class="field-label" for="propertyCodeInput">届出番号（任意）</label>
+              <input type="text" id="propertyCodeInput" value="M130000000（架空）" placeholder="例: M130012345">
+              <span class="field-hint">印刷チェックシート記載用</span>
+            </div>
+          </div>
+
+          <div id="tokyoNoticeBanner" class="banner banner-ochre" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div>
+              <strong>東京都 新宿泊税（令和9年4月1日施行）の適用留意事項：</strong>
+              都内の新法民泊・特区民泊は <strong>2027年4月1日以降</strong>、1人1泊13,000円以上に対して <strong>3%</strong> が課税対象となります（13,000円未満は非課税）。特別徴収義務者の事前登録は <strong>令和8年（2026年）12月末まで</strong> の手続きが案内されています。清掃費・OTA手数料の算入境界は都税事務所へ確認が必要であり、本ツールは参考試算のみ行います。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 02: CSV Input & Synthetic Samples -->
+      <div class="ledger-sheet no-print">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code tabular">02</span>
+            <h2 class="sheet-title">予約CSVの読込・脱敏サンプル選択</h2>
+          </div>
+          <span class="sheet-note">実名・旅券番号を含まない脱敏CSVを推奨（検出時は自動除外）</span>
+        </div>
+        <div class="sheet-body">
+          <div class="btn-row" style="margin-bottom: 12px;">
+            <label class="btn btn-primary file-input-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>CSVファイルを選択</span>
+              <input type="file" id="csvFileInput" accept=".csv,text/csv">
+            </label>
+            <button type="button" class="btn" id="btnSampleStandard">サンプルA：標準＋境界・異常（9件）</button>
+            <button type="button" class="btn" id="btnSampleZero">サンプルB：ゼロ宿泊（0件）</button>
+            <button type="button" class="btn" id="btnSampleTokyo">サンプルC：東京2027宿泊税境界（6件）</button>
+            <button type="button" class="btn btn-danger-outline" id="btnClearData">ローカルデータ全消去</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="col-12">
+              <label class="field-label" for="csvTextarea">CSVテキスト直接貼り付け（または読込内容の確認）</label>
+              <textarea id="csvTextarea" class="csv-paste" placeholder="予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1泊あたり宿泊料金,備考"></textarea>
+              <div class="btn-row" style="margin-top: 8px; justify-content: space-between;">
+                <span class="sheet-note" id="dataStatusText">現在：架空の検証サンプルを読込中（端末メモリ内のみ保持）</span>
+                <button type="button" class="btn btn-sm" id="btnApplyPaste">貼り付けたCSVを再解析</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="piiBanner" class="banner banner-vermilion" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div id="piiBannerText"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 03: Column Mapping -->
+      <div class="ledger-sheet no-print">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code tabular">03</span>
+            <h2 class="sheet-title">列マッピング（フィールド対応付け）</h2>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnAutoMap">見出し名から自動対応</button>
+        </div>
+        <div class="sheet-body">
+          <div class="mapping-grid">
+            <div class="map-box">
+              <label class="field-label" for="mapId">予約ID（重複検知用）</label>
+              <select id="mapId"></select>
+            </div>
+            <div class="map-box">
+              <label class="field-label" for="mapCheckIn">チェックイン日（必須）</label>
+              <select id="mapCheckIn"></select>
+            </div>
+            <div class="map-box">
+              <label class="field-label" for="mapCheckOut">チェックアウト日（必須）</label>
+              <select id="mapCheckOut"></select>
+            </div>
+            <div class="map-box">
+              <label class="field-label" for="mapGuests">宿泊人数（必須）</label>
+              <select id="mapGuests"></select>
+            </div>
+            <div class="map-box">
+              <label class="field-label" for="mapNationality">住所・国籍区分（必須・推測禁止）</label>
+              <select id="mapNationality"></select>
+            </div>
+            <div class="map-box">
+              <label class="field-label" for="mapRate">1人1泊宿泊料金（任意・東京参考用）</label>
+              <select id="mapRate"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 04: Deterministic 4-Item Summary -->
+      <div class="ledger-sheet">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code tabular">04</span>
+            <h2 class="sheet-title">定期報告 4項目 確定集計（決定的ロジック）</h2>
+          </div>
+          <span class="sheet-note tabular" id="summaryPeriodLabel">対象期間：2026年10月1日〜2026年11月30日</span>
+        </div>
+        <div class="sheet-body">
+          <!-- Blocking Gate Alert -->
+          <div id="gateBanner" class="banner" style="margin-top: 0; margin-bottom: 16px;"></div>
+
+          <!-- 4 Statutory KPIs -->
+          <div class="kpi-ledger">
+            <div class="kpi-cell">
+              <div class="kpi-label">
+                <span>① 宿泊させた日数</span>
+                <span class="badge badge-out">重複日除外</span>
+              </div>
+              <div class="kpi-value tabular"><span id="kpiDays">0</span><span class="kpi-unit">日</span></div>
+              <div class="kpi-sub">対象2か月内の実稼働泊日（正午〜翌正午）</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">
+                <span>② 宿泊者数</span>
+                <span class="badge badge-out">実人数</span>
+              </div>
+              <div class="kpi-value tabular"><span id="kpiGuests">0</span><span class="kpi-unit">人</span></div>
+              <div class="kpi-sub">連泊は1人計上（月跨ぎ・再訪は要確認）</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">
+                <span>③ 延べ宿泊者数</span>
+                <span class="badge badge-out">人数 × 泊数</span>
+              </div>
+              <div class="kpi-value tabular"><span id="kpiPersonNights">0</span><span class="kpi-unit">人泊</span></div>
+              <div class="kpi-sub">1日宿泊ごとに1人として合算</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">
+                <span>④ 国籍区分数 / 未確認</span>
+                <span id="kpiBlockBadge" class="badge badge-ok">異常なし</span>
+              </div>
+              <div class="kpi-value tabular"><span id="kpiNatGroups">0</span><span class="kpi-unit">区分</span></div>
+              <div class="kpi-sub" id="kpiSubStatus">有効予約 0件 / 要修正 0件</div>
+            </div>
+          </div>
+
+          <!-- Nationality Breakdown + Tokyo Tax Reference -->
+          <div class="split-grid">
+            <div class="sub-card">
+              <h3 class="sub-card-title">
+                <span>④ 国籍別の宿泊者数の内訳（「宿泊者数」基準）</span>
+                <span class="sheet-note">延べ宿泊者数ではなく実人数</span>
+              </h3>
+              <div class="table-wrap">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>住所・国籍区分</th>
+                      <th class="num-right">宿泊者数（人）</th>
+                      <th class="num-right">参考：延べ（人泊）</th>
+                    </tr>
+                  </thead>
+                  <tbody id="nationalityTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sub-card" id="tokyoTaxCard">
+              <h3 class="sub-card-title">
+                <span>東京都 新宿泊税 参考試算（2027年4月1日施行）</span>
+                <span class="badge badge-warn">参考値・要税務確認</span>
+              </h3>
+              <div id="tokyoTaxContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 05: Row-by-Row Audit Trail -->
+      <div class="ledger-sheet">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code tabular">05</span>
+            <h2 class="sheet-title">逐行検算根拠・異常アラート一覧</h2>
+          </div>
+          <span class="sheet-note">異常行は「対象列・理由・次の対応」を明示し、その場で修正して再検算できます</span>
+        </div>
+        <div class="sheet-body">
+          <div class="filter-bar no-print">
+            <div class="filter-group" role="group" aria-label="行フィルタ">
+              <button type="button" class="filter-chip active" data-filter="all">すべて (<span id="cntAll">0</span>)</button>
+              <button type="button" class="filter-chip" data-filter="error">要修正・ブロッカー (<span id="cntError">0</span>)</button>
+              <button type="button" class="filter-chip" data-filter="warn">要確認・境界 (<span id="cntWarn">0</span>)</button>
+              <button type="button" class="filter-chip" data-filter="ok">正常計上 (<span id="cntOk">0</span>)</button>
+              <button type="button" class="filter-chip" data-filter="out">期間外 (<span id="cntOut">0</span>)</button>
+            </div>
+            <label class="checkbox-row" style="margin-top: 0;" id="warnConfirmWrap">
+              <input type="checkbox" id="chkConfirmWarnings">
+              <span>境界警告（月跨ぎ宿泊等）の目視確認を完了した</span>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>行</th>
+                  <th>状態</th>
+                  <th>予約ID</th>
+                  <th>宿泊期間（IN → OUT）</th>
+                  <th class="num-right">期間内泊数</th>
+                  <th class="num-right">人数</th>
+                  <th class="num-right">延べ人泊</th>
+                  <th>住所・国籍区分</th>
+                  <th>検算根拠 / エラー内容・次の対応</th>
+                  <th class="no-print">操作</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 06: Export & Copy -->
+      <div class="ledger-sheet no-print">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code tabular">06</span>
+            <h2 class="sheet-title">集計テキストコピー・チェックシート出力</h2>
+          </div>
+          <span class="sheet-note">政府システムへの自動送信は行いません。転記・保管用の控えを出力します。</span>
+        </div>
+        <div class="sheet-body">
+          <div class="form-grid">
+            <div class="col-7">
+              <label class="field-label">民泊制度運営システム 転記用サマリー</label>
+              <pre id="exportSummaryPre" class="summary-pre tabular"></pre>
+            </div>
+            <div class="col-5">
+              <label class="field-label">出力アクション</label>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button type="button" class="btn btn-moss" id="btnCopySummary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="btnCopyLabel">確認済サマリーをコピー</span>
+                </button>
+                <button type="button" class="btn btn-primary" id="btnDownloadCsv">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span id="btnCsvLabel">検算シート（CSV）をダウンロード</span>
+                </button>
+                <button type="button" class="btn" id="btnPrintPdf">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>
+                  </svg>
+                  <span>印刷 / PDFチェックシート保存</span>
+                </button>
+              </div>
+              <div id="exportGateHint" class="banner banner-neutral" style="margin-top: 12px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: OFFICIAL RULES ==================== -->
+    <section id="view-rules" class="view-panel">
+      <div class="ledger-sheet">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code">規</span>
+            <h2 class="sheet-title">計算ルール・公式根拠一覧（2026-12-22 時点確認）</h2>
+          </div>
+          <span class="sheet-note">すべての算式は決定的コードで処理され、AIによる数値推定・国籍推測は行いません</span>
+        </div>
+        <div class="sheet-body">
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>公式ルール・本ツールの計算仕様</th>
+                  <th>境界・例外の扱い</th>
+                  <th>一次情報（公式出典）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>報告頻度・期限</strong></td>
+                  <td>届出住宅ごとに、毎年 <strong>2月・4月・6月・8月・10月・12月の15日まで</strong>に、前2か月分を都道府県知事等へ報告（原則：民泊制度運営システム）。</td>
+                  <td>宿泊実績が0件の期間であっても「0日・0人」として定期報告が必要です。</td>
+                  <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html" target="_blank" rel="noopener noreferrer">観光庁 事業者の業務[2]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>① 宿泊させた日数</strong></td>
+                  <td>1年＝4月1日正午〜翌4月1日正午、1日＝正午〜翌日正午。対象2か月内に含まれるユニークな宿泊日（チェックイン日〜チェックアウト前日）の合計日数。</td>
+                  <td>月跨ぎ宿泊（例：11/29〜12/03）は、11/29・11/30を10-11月期、12/01・12/02を12-1月期へ自動按分します。</td>
+                  <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html" target="_blank" rel="noopener noreferrer">観光庁 事業者の業務[2]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>② 宿泊者数</strong></td>
+                  <td>対象期間内に実際に届出住宅に宿泊した宿泊者の総数。同一予約の連泊は1人として計上。</td>
+                  <td>月跨ぎ宿泊は前後どちらの期にも跨るため、重複計上の恐れを「要確認」で警告し、目視確認を求めます。</td>
+                  <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html" target="_blank" rel="noopener noreferrer">観光庁 事業者の業務[2]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>③ 延べ宿泊者数</strong></td>
+                  <td>宿泊者1人が1日宿泊するごとに1人と算定した合計（例：2人が3泊＝6人泊）。<code>期間内泊数 × 宿泊人数</code> の総和。</td>
+                  <td>チェックアウト日がチェックイン日以前、または人数0以下の行は「要修正」として計算除外・確定ブロックします。</td>
+                  <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html" target="_blank" rel="noopener noreferrer">観光庁 事業者の業務[2]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>④ 国籍別の宿泊者数</strong></td>
+                  <td>「宿泊者数」（実人数）の国籍別内訳。日本国内に住所を有する者（日本在住）と国外居住の国籍別に集計。</td>
+                  <td>空欄・不明は <strong>AI等で推測せず</strong>「要修正（ブロッカー）」として赤表示し、確定出力を停止します。</td>
+                  <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html" target="_blank" rel="noopener noreferrer">観光庁 事業者の業務[2]</a></td>
+                </tr>
+                <tr>
+                  <td><strong>罰則（未報告・虚偽）</strong></td>
+                  <td>定期報告をしていない者、または虚偽の報告をした者は <strong>30万円以下の罰金</strong> 対象。</td>
+                  <td>本ツールは法令適合や罰則回避を保証しません。最終提出前に必ず事業者ご自身で原本と照合してください。</td>
+                  <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/attention.html" target="_blank" rel="noopener noreferrer">観光庁 その他留意事項</a></td>
+                </tr>
+                <tr>
+                  <td><strong>東京都 新宿泊税（参考）</strong></td>
+                  <td><strong>令和9年（2027年）4月1日以降</strong>、都内の新法民泊・特区民泊も対象。1人1泊 <strong>13,000円以上は3%</strong>、13,000円未満は非課税。特別徴収義務者登録は令和8年12月末まで推奨。</td>
+                  <td>清掃費・OTA手数料の算入範囲や端数処理は都税事務所確認事項とし、備考に清掃費込み等がある行は自動確定せず「要税務確認」とします。</td>
+                  <td><a class="source-link" href="https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/jigyousha/" target="_blank" rel="noopener noreferrer">東京都主税局 宿泊税</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DEADLINE REMINDER (.ICS) ==================== -->
+    <section id="view-reminder" class="view-panel">
+      <div class="ledger-sheet">
+        <div class="sheet-header">
+          <div class="sheet-title-wrap">
+            <span class="step-code">暦</span>
+            <h2 class="sheet-title">定期報告 申告期限カレンダー（.ics 出力）</h2>
+          </div>
+          <span class="sheet-note">Googleカレンダー・Appleカレンダー・Outlook へ取り込める標準 .ics を端末内で生成します</span>
+        </div>
+        <div class="sheet-body">
+          <div class="table-wrap" style="margin-bottom: 16px;">
+            <table class="ledger-table tabular">
+              <thead>
+                <tr>
+                  <th>報告対象期間（前2か月）</th>
+                  <th>法定報告期限</th>
+                  <th>事前準備リマインド（7日前）</th>
+                  <th>備考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2026年12月・2027年1月分</td>
+                  <td><strong>2027年2月15日（月）</strong></td>
+                  <td>2027年2月8日（月）</td>
+                  <td>ゼロ宿泊でも報告必要</td>
+                </tr>
+                <tr>
+                  <td>2027年2月・3月分</td>
+                  <td><strong>2027年4月15日（木）</strong></td>
+                  <td>2027年4月8日（木）</td>
+                  <td>年度末（4/1正午）180日上限の区切り確認</td>
+                </tr>
+                <tr>
+                  <td>2027年4月・5月分</td>
+                  <td><strong>2027年6月15日（火）</strong></td>
+                  <td>2027年6月8日（火）</td>
+                  <td>東京都：新宿泊税3%（4/1施行）開始期</td>
+                </tr>
+                <tr>
+                  <td>2027年6月・7月分</td>
+                  <td><strong>2027年8月15日（日）</strong></td>
+                  <td>2027年8月8日（日）</td>
+                  <td>繁忙期のため早めの検算推奨</td>
+                </tr>
+                <tr>
+                  <td>2027年8月・9月分</td>
+                  <td><strong>2027年10月15日（金）</strong></td>
+                  <td>2027年10月8日（金）</td>
+                  <td>前2か月分をシステムへ報告</td>
+                </tr>
+                <tr>
+                  <td>2027年10月・11月分</td>
+                  <td><strong>2027年12月15日（水）</strong></td>
+                  <td>2027年12月8日（水）</td>
+                  <td>年末進行前に確認</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnDownloadIcs">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>2027年 定期報告6回分リマインダー（.ics）をダウンロード</span>
+            </button>
+            <span class="sheet-note">※ 行政アカウント連携や自動提出は一切行いません。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-disclaimer">
+      <strong>免責・データ保護に関する明示：</strong>
+      本ツールは住宅宿泊事業者の定期報告（4項目）および東京都新宿泊税（参考試算）の検算補助を目的としたブラウザ完結型チェックツールです。法律・税務の専門的助言や法令適合の保証を行うものではなく、政府システムへの代理提出機能は備えていません。入力されたCSVデータは端末のブラウザメモリ上のみで処理され、外部サーバーへの送信・保存は一切行いません。
+    </footer>
+  </main>
+
+  <!-- Inline Row Quick-Fix Modal -->
+  <div id="editModalBackdrop" class="edit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="edit-modal">
+      <div class="edit-modal-header">
+        <strong id="editModalTitle">行データの修正（ブラウザメモリ内のみ反映）</strong>
+        <button type="button" class="btn btn-sm" id="btnCloseModal">閉じる</button>
+      </div>
+      <div class="edit-modal-body">
+        <div>
+          <label class="field-label" for="editId">予約ID</label>
+          <input type="text" id="editId">
+        </div>
+        <div>
+          <label class="field-label" for="editGuests">宿泊人数（人）</label>
+          <input type="number" id="editGuests" min="0" step="1">
+        </div>
+        <div>
+          <label class="field-label" for="editCheckIn">チェックイン日</label>
+          <input type="date" id="editCheckIn">
+        </div>
+        <div>
+          <label class="field-label" for="editCheckOut">チェックアウト日</label>
+          <input type="date" id="editCheckOut">
+        </div>
+        <div>
+          <label class="field-label" for="editNationality">住所・国籍区分</label>
+          <input type="text" id="editNationality" placeholder="例: 日本国内住所 / アメリカ / 台湾">
+        </div>
+        <div>
+          <label class="field-label" for="editRate">1人1泊宿泊料金（円・任意）</label>
+          <input type="number" id="editRate" min="0" step="100">
+        </div>
+      </div>
+      <div class="edit-modal-footer">
+        <button type="button" class="btn" id="btnCancelModal">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btnSaveModal">修正を反映して再検算</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Synthetic Golden Test Datasets (100% Fictional) ----------
+      const SAMPLES = {
+        standard: {
+          period: '2026-10|2026-11|2026-12-15',
+          jurisdiction: 'national',
+          label: 'サンプルA（標準＋境界・異常9件・架空データ）',
+          csv: [
+            '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1人1泊宿泊料金,備考',
+            'RES-2610-001,2026-10-03,2026-10-06,2,日本国内住所,11500,連泊（3泊×2人＝6人泊）',
+            'RES-2610-002,2026-10-10,2026-10-12,3,アメリカ,15200,通常宿泊（2泊×3人＝6人泊）',
+            'RES-2610-003,2026-10-18,2026-10-21,2,台湾,12800,通常宿泊（3泊×2人＝6人泊）',
+            'RES-2611-004,2026-11-02,2026-11-05,4,韓国,14000,通常宿泊（3泊×4人＝12人泊）',
+            'RES-2611-005,2026-11-29,2026-12-03,2,オーストラリア,16500,月跨ぎ（11/29・30の2泊のみ今期計上）',
+            'RES-2611-006,2026-11-12,2026-11-14,2,,13500,異常例：国籍区分が空欄（推測禁止）',
+            'RES-2611-007,2026-11-19,2026-11-18,1,日本国内住所,12000,異常例：チェックアウト日が逆転',
+            'RES-2610-002,2026-10-10,2026-10-12,3,アメリカ,15200,異常例：予約IDが重複',
+            'RES-2612-008,2026-12-05,2026-12-07,2,シンガポール,15000,期間外（次期12-1月分のため除外）'
+          ].join('\n')
+        },
+        zero: {
+          period: '2026-10|2026-11|2026-12-15',
+          jurisdiction: 'national',
+          label: 'サンプルB（ゼロ宿泊・実績なし）',
+          csv: '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1人1泊宿泊料金,備考\n'
+        },
+        tokyo: {
+          period: '2027-04|2027-05|2027-06-15',
+          jurisdiction: 'tokyo2027',
+          label: 'サンプルC（東京都 2027年4月以降 新宿泊税境界6件・架空データ）',
+          csv: [
+            '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1人1泊宿泊料金,備考',
+            'TKY-2704-01,2027-04-02,2027-04-04,2,日本国内住所,12800,13000円未満のため非課税',
+            'TKY-2704-02,2027-04-08,2027-04-11,2,アメリカ,14500,課税対象（3%参考試算）',
+            'TKY-2704-03,2027-04-15,2027-04-17,3,台湾,13000,境界値ちょうど13000円（課税対象）',
+            'TKY-2705-04,2027-05-01,2027-05-04,2,フランス,18000,清掃費込み合計金額のため要都税事務所確認',
+            'TKY-2705-05,2027-05-12,2027-05-14,1,韓国,,宿泊料金未入力（東京宿泊税要確認）',
+            'TKY-2705-06,2027-05-30,2027-06-02,2,イギリス,15000,月跨ぎ（5/30・31の2泊のみ今期計上）'
+          ].join('\n')
+        }
+      };
+
+      // ---------- Application State ----------
+      const state = {
+        headers: [],
+        rows: [], // array of objects keyed by header name (sensitive cols stripped)
+        strippedColumns: [],
+        mapping: {
+          id: '',
+          checkIn: '',
+          checkOut: '',
+          guests: '',
+          nationality: '',
+          rate: ''
+        },
+        filter: 'all',
+        warningsConfirmed: false,
+        editingRowIdx: null,
+        lastAudit: null
+      };
+
+      // ---------- DOM References ----------
+      const el = {
+        jurisdiction: document.getElementById('jurisdictionSelect'),
+        period: document.getElementById('periodSelect'),
+        propertyCode: document.getElementById('propertyCodeInput'),
+        tokyoNoticeBanner: document.getElementById('tokyoNoticeBanner'),
+        csvFileInput: document.getElementById('csvFileInput'),
+        csvTextarea: document.getElementById('csvTextarea'),
+        dataStatusText: document.getElementById('dataStatusText'),
+        piiBanner: document.getElementById('piiBanner'),
+        piiBannerText: document.getElementById('piiBannerText'),
+        mapId: document.getElementById('mapId'),
+        mapCheckIn: document.getElementById('mapCheckIn'),
+        mapCheckOut: document.getElementById('mapCheckOut'),
+        mapGuests: document.getElementById('mapGuests'),
+        mapNationality: document.getElementById('mapNationality'),
+        mapRate: document.getElementById('mapRate'),
+        summaryPeriodLabel: document.getElementById('summaryPeriodLabel'),
+        gateBanner: document.getElementById('gateBanner'),
+        kpiDays: document.getElementById('kpiDays'),
+        kpiGuests: document.getElementById('kpiGuests'),
+        kpiPersonNights: document.getElementById('kpiPersonNights'),
+        kpiNatGroups: document.getElementById('kpiNatGroups'),
+        kpiBlockBadge: document.getElementById('kpiBlockBadge'),
+        kpiSubStatus: document.getElementById('kpiSubStatus'),
+        nationalityTableBody: document.getElementById('nationalityTableBody'),
+        tokyoTaxCard: document.getElementById('tokyoTaxCard'),
+        tokyoTaxContent: document.getElementById('tokyoTaxContent'),
+        cntAll: document.getElementById('cntAll'),
+        cntError: document.getElementById('cntError'),
+        cntWarn: document.getElementById('cntWarn'),
+        cntOk: document.getElementById('cntOk'),
+        cntOut: document.getElementById('cntOut'),
+        chkConfirmWarnings: document.getElementById('chkConfirmWarnings'),
+        warnConfirmWrap: document.getElementById('warnConfirmWrap'),
+        auditTableBody: document.getElementById('auditTableBody'),
+        exportSummaryPre: document.getElementById('exportSummaryPre'),
+        btnCopySummary: document.getElementById('btnCopySummary'),
+        btnCopyLabel: document.getElementById('btnCopyLabel'),
+        btnDownloadCsv: document.getElementById('btnDownloadCsv'),
+        btnCsvLabel: document.getElementById('btnCsvLabel'),
+        btnPrintPdf: document.getElementById('btnPrintPdf'),
+        exportGateHint: document.getElementById('exportGateHint'),
+        editModalBackdrop: document.getElementById('editModalBackdrop'),
+        editId: document.getElementById('editId'),
+        editGuests: document.getElementById('editGuests'),
+        editCheckIn: document.getElementById('editCheckIn'),
+        editCheckOut: document.getElementById('editCheckOut'),
+        editNationality: document.getElementById('editNationality'),
+        editRate: document.getElementById('editRate'),
+        toast: document.getElementById('toast')
+      };
+
+      // ---------- Utility Functions ----------
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          el.toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Deterministic RFC-4180 CSV parser
+      function parseCsvText(text) {
+        const clean = String(text || '').replace(/^\uFEFF/, '');
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          const next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field.trim());
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field.trim());
+          rows.push(row);
+        }
+        return rows.filter(function (r) {
+          return r.some(function (cell) { return cell !== ''; });
+        });
+      }
+
+      // Strict YYYY-MM-DD / YYYY/MM/DD date parser (UTC noon-safe via integer day index)
+      function parseDateStrict(str) {
+        if (!str) return null;
+        const m = String(str).trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+        if (!m) return null;
+        const y = parseInt(m[1], 10);
+        const mo = parseInt(m[2], 10);
+        const d = parseInt(m[3], 10);
+        const dt = new Date(Date.UTC(y, mo - 1, d));
+        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+          return null;
+        }
+        return dt;
+      }
+
+      function formatDateYmd(dt) {
+        const y = dt.getUTCFullYear();
+        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(dt.getUTCDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function getPeriodBounds(periodVal) {
+        const parts = periodVal.split('|');
+        const [y1, m1] = parts[0].split('-').map(Number);
+        const [y2, m2] = parts[1].split('-').map(Number);
+        const deadline = parts[2];
+        const start = new Date(Date.UTC(y1, m1 - 1, 1));
+        const endExclusive = new Date(Date.UTC(y2, m2, 1)); // first day of next month
+        const endInclusive = new Date(endExclusive.getTime() - 86400000);
+        return {
+          start: start,
+          endExclusive: endExclusive,
+          endInclusive: endInclusive,
+          deadline: deadline,
+          label: formatDateYmd(start) + ' 〜 ' + formatDateYmd(endInclusive),
+          shortKey: parts[0] + '_' + parts[1]
+        };
+      }
+
+      // Detect sensitive PII columns and strip them immediately
+      const SENSITIVE_RE = /(パスポート|旅券|passport|氏名|名前|guest.?name|full.?name|電話|phone|tel|メール|email|住所詳細|address)/i;
+
+      function loadCsvIntoState(csvText, sourceLabel) {
+        const matrix = parseCsvText(csvText);
+        state.strippedColumns = [];
+        state.warningsConfirmed = false;
+        el.chkConfirmWarnings.checked = false;
+
+        if (matrix.length === 0) {
+          state.headers = [];
+          state.rows = [];
+          renderMappingOptions();
+          recalculateAndRender();
+          el.dataStatusText.textContent = sourceLabel + '（データ0件）';
+          return;
+        }
+
+        const rawHeaders = matrix[0];
+        const safeHeaders = [];
+        const safeIndices = [];
+
+        rawHeaders.forEach(function (h, idx) {
+          const name = h || ('列' + (idx + 1));
+          // Do not strip "住所・国籍区分" (statutory nationality/residence category)
+          if (SENSITIVE_RE.test(name) && !/(国籍|区分|nationality|country)/i.test(name)) {
+            state.strippedColumns.push(name);
+          } else {
+            safeHeaders.push(name);
+            safeIndices.push(idx);
+          }
+        });
+
+        state.headers = safeHeaders;
+        state.rows = [];
+        for (let r = 1; r < matrix.length; r++) {
+          const obj = {};
+          safeHeaders.forEach(function (h, sIdx) {
+            obj[h] = matrix[r][safeIndices[sIdx]] || '';
+          });
+          state.rows.push(obj);
+        }
+
+        if (state.strippedColumns.length > 0) {
+          el.piiBanner.style.display = 'flex';
+          el.piiBannerText.innerHTML = '<strong>個人情報保護ガード作動：</strong>旅券番号・氏名等に該当する列（<code>' +
+            escapeHtml(state.strippedColumns.join(', ')) +
+            '</code>）を検出したため、ブラウザメモリへの読込から自動除外しました。定期報告に個人名簿は不要です。';
+        } else {
+          el.piiBanner.style.display = 'none';
+        }
+
+        el.dataStatusText.textContent = sourceLabel + '（' + state.rows.length + '行を読込済・端末メモリ内のみ保持）';
+        autoMapColumns();
+        renderMappingOptions();
+        recalculateAndRender();
+      }
+
+      function autoMapColumns() {
+        const hs = state.headers;
+        function pick(regex) {
+          const found = hs.find(function (h) { return regex.test(h); });
+          return found || '';
+        }
+        state.mapping.id = pick(/(予約id|予約番号|confirmation|booking.?id|^id$)/i);
+        state.mapping.checkIn = pick(/(チェックイン|開始|check.?in|start|入居)/i);
+        state.mapping.checkOut = pick(/(チェックアウト|終了|check.?out|end|退去)/i);
+        state.mapping.guests = pick(/(人数|guest|宿泊者数|adults|pax)/i);
+        state.mapping.nationality = pick(/(国籍|住所.*区分|nationality|country|residence)/i);
+        state.mapping.rate = pick(/(料金|単価|rate|price|宿泊料|amount)/i);
+      }
+
+      function renderMappingOptions() {
+        const selects = [
+          { node: el.mapId, key: 'id' },
+          { node: el.mapCheckIn, key: 'checkIn' },
+          { node: el.mapCheckOut, key: 'checkOut' },
+          { node: el.mapGuests, key: 'guests' },
+          { node: el.mapNationality, key: 'nationality' },
+          { node: el.mapRate, key: 'rate' }
+        ];
+        selects.forEach(function (item) {
+          const options = ['<option value="">（未選択）</option>'].concat(
+            state.headers.map(function (h) {
+              const sel = state.mapping[item.key] === h ? ' selected' : '';
+              return '<option value="' + escapeHtml(h) + '"' + sel + '>' + escapeHtml(h) + '</option>';
+            })
+          );
+          item.node.innerHTML = options.join('');
+        });
+      }
+
+      // ---------- Deterministic Calculation Engine ----------
+      function runAudit() {
+        const bounds = getPeriodBounds(el.period.value);
+        const jurisdiction = el.jurisdiction.value;
+        const m = state.mapping;
+        const remarkHeader = state.headers.find(function (h) { return /(備考|memo|note)/i.test(h); }) || '';
+
+        const seenIds = {};
+        const duplicateIds = {};
+        if (m.id) {
+          state.rows.forEach(function (row) {
+            const val = (row[m.id] || '').trim();
+            if (val) {
+              if (seenIds[val]) duplicateIds[val] = true;
+              seenIds[val] = true;
+            }
+          });
+        }
+
+        const occupiedDateSet = new Set();
+        let totalGuests = 0;
+        let totalPersonNights = 0;
+        const natMap = {}; // { nat: { guests, personNights } }
+
+        // Tokyo tax reference accumulators
+        let tokyoTaxablePersonNights = 0;
+        let tokyoExemptPersonNights = 0;
+        let tokyoUncertainRows = 0;
+        let tokyoEstimatedTaxYen = 0;
+
+        const auditedRows = state.rows.map(function (row, idx) {
+          const rowNum = idx + 2; // CSV line number (header = 1)
+          const resId = m.id ? (row[m.id] || '').trim() : ('ROW-' + rowNum);
+          const rawIn = m.checkIn ? (row[m.checkIn] || '').trim() : '';
+          const rawOut = m.checkOut ? (row[m.checkOut] || '').trim() : '';
+          const rawGuests = m.guests ? (row[m.guests] || '').trim() : '';
+          const rawNat = m.nationality ? (row[m.nationality] || '').trim() : '';
+          const rawRate = m.rate ? (row[m.rate] || '').trim() : '';
+          const rawRemark = remarkHeader ? (row[remarkHeader] || '').trim() : '';
+
+          const errors = [];
+          const warnings = [];
+
+          const dtIn = parseDateStrict(rawIn);
+          const dtOut = parseDateStrict(rawOut);
+          const guestsNum = Number(rawGuests);
+          const rateNum = rawRate === '' ? null : Number(rawRate.replace(/[,¥円\s]/g, ''));
+
+          if (!dtIn) {
+            errors.push({ col: m.checkIn || 'チェックイン日', reason: '日付形式が不正または未入力です（値: "' + rawIn + '"）', action: 'YYYY-MM-DD 形式で入力してください。' });
+          }
+          if (!dtOut) {
+            errors.push({ col: m.checkOut || 'チェックアウト日', reason: '日付形式が不正または未入力です（値: "' + rawOut + '"）', action: 'YYYY-MM-DD 形式で入力してください。' });
+          }
+          if (dtIn && dtOut && dtOut.getTime() <= dtIn.getTime()) {
+            errors.push({ col: 'チェックアウト日', reason: 'チェックアウト日（' + rawOut + '）がチェックイン日（' + rawIn + '）以前です。', action: '正しい退去日に修正してください。' });
+          }
+          if (!rawGuests || !Number.isInteger(guestsNum) || guestsNum <= 0) {
+            errors.push({ col: m.guests || '宿泊人数', reason: '宿泊人数が1以上の整数ではありません（値: "' + rawGuests + '"）', action: '実宿泊人数（正の整数）を入力してください。' });
+          }
+          if (m.id && resId && duplicateIds[resId]) {
+            errors.push({ col: m.id, reason: '予約ID「' + resId + '」がCSV内で重複しています。', action: '重複行を削除するか、別予約であればIDを修正してください。' });
+          }
+
+          let inPeriodNights = 0;
+          let totalStayNights = 0;
+          let crossPeriod = false;
+          const nightDatesInPeriod = [];
+
+          if (dtIn && dtOut && dtOut.getTime() > dtIn.getTime()) {
+            for (let t = dtIn.getTime(); t < dtOut.getTime(); t += 86400000) {
+              totalStayNights++;
+              if (t >= bounds.start.getTime() && t < bounds.endExclusive.getTime()) {
+                inPeriodNights++;
+                nightDatesInPeriod.push(formatDateYmd(new Date(t)));
+              }
+            }
+            if (inPeriodNights > 0 && inPeriodNights < totalStayNights) {
+              crossPeriod = true;
+              warnings.push({
+                col: '宿泊期間',
+                reason: '報告期間を跨ぐ連泊です（全' + totalStayNights + '泊のうち対象期間内は' + inPeriodNights + '泊）。',
+                action: '泊数は期間内のみ自動按分済。宿泊者数（実人数）の前後期重複がないか目視確認してください。'
+              });
+            }
+          }
+
+          // Out-of-period rows (valid dates, 0 nights inside target 2-month window)
+          if (errors.length === 0 && inPeriodNights === 0) {
+            return {
+              idx: idx,
+              rowNum: rowNum,
+              status: 'out',
+              resId: resId,
+              rawIn: rawIn,
+              rawOut: rawOut,
+              inPeriodNights: 0,
+              guests: guestsNum,
+              personNights: 0,
+              nationality: rawNat || '—',
+              rate: rateNum,
+              formula: '対象期間外のため0計上',
+              errors: [],
+              warnings: []
+            };
+          }
+
+          // Nationality check ONLY for rows inside period (or with date errors)
+          if (!rawNat || /^(不明|unknown|n\/a|\?|-)$/i.test(rawNat)) {
+            errors.push({
+              col: m.nationality || '住所・国籍区分',
+              reason: '住所・国籍区分が空欄または不明です（本ツールはAIによる国籍推測を行いません）。',
+              action: '宿泊者名簿の原本を確認し、「日本国内住所」または正確な国籍名を入力してください。'
+            });
+          }
+
+          // Tokyo 2027-04+ accommodation tax check
+          let tokyoTaxNote = '';
+          const isTokyoApplicable = jurisdiction === 'tokyo2027' && bounds.start.getTime() >= Date.UTC(2027, 3, 1);
+          if (isTokyoApplicable && errors.length === 0 && inPeriodNights > 0) {
+            const mentionsCleaning = /(清掃費|クリーニング|cleaning|手数料込|税込不明)/i.test(rawRemark);
+            if (rateNum === null || isNaN(rateNum) || rateNum <= 0) {
+              tokyoUncertainRows++;
+              warnings.push({
+                col: m.rate || '1人1泊宿泊料金',
+                reason: '東京都新宿泊税の判定に必要な1人1泊宿泊料金が未入力です。',
+                action: '素泊まり相当の1人1泊料金を入力するか、都税事務所の基準で個別確認してください。'
+              });
+              tokyoTaxNote = '税試算: 料金未入力（要確認）';
+            } else if (mentionsCleaning) {
+              tokyoUncertainRows++;
+              warnings.push({
+                col: '備考 / 宿泊料金',
+                reason: '清掃費等が含まれる可能性があるため、宿泊税の課税標準を自動確定できません。',
+                action: '東京都主税局の手引き・都税事務所にて「宿泊料金」の算入範囲を確認してください。'
+              });
+              tokyoTaxNote = '税試算: 清掃費境界あり（要税務確認）';
+            } else if (rateNum < 13000) {
+              tokyoExemptPersonNights += inPeriodNights * guestsNum;
+              tokyoTaxNote = '東京宿泊税: 非課税（13,000円未満）';
+            } else {
+              const pn = inPeriodNights * guestsNum;
+              const estTax = Math.floor(rateNum * 0.03) * pn;
+              tokyoTaxablePersonNights += pn;
+              tokyoEstimatedTaxYen += estTax;
+              tokyoTaxNote = '東京宿泊税参考: ¥' + estTax.toLocaleString('ja-JP') + '（3%）';
+            }
+          }
+
+          const status = errors.length > 0 ? 'error' : (warnings.length > 0 ? 'warn' : 'ok');
+          let personNights = 0;
+
+          if (errors.length === 0 && inPeriodNights > 0) {
+            nightDatesInPeriod.forEach(function (d) { occupiedDateSet.add(d); });
+            personNights = inPeriodNights * guestsNum;
+            totalGuests += guestsNum;
+            totalPersonNights += personNights;
+            if (!natMap[rawNat]) natMap[rawNat] = { guests: 0, personNights: 0 };
+            natMap[rawNat].guests += guestsNum;
+            natMap[rawNat].personNights += personNights;
+          }
+
+          return {
+            idx: idx,
+            rowNum: rowNum,
+            status: status,
+            resId: resId,
+            rawIn: rawIn,
+            rawOut: rawOut,
+            inPeriodNights: inPeriodNights,
+            guests: Number.isInteger(guestsNum) ? guestsNum : 0,
+            personNights: personNights,
+            nationality: rawNat || '（未入力）',
+            rate: rateNum,
+            formula: errors.length === 0
+              ? (inPeriodNights + '泊 × ' + guestsNum + '人 = ' + personNights + '人泊' + (tokyoTaxNote ? ' / ' + tokyoTaxNote : ''))
+              : '異常検出のため集計除外',
+            errors: errors,
+            warnings: warnings
+          };
+        });
+
+        const errorCount = auditedRows.filter(function (r) { return r.status === 'error'; }).length;
+        const warnCount = auditedRows.filter(function (r) { return r.status === 'warn'; }).length;
+        const okCount = auditedRows.filter(function (r) { return r.status === 'ok'; }).length;
+        const outCount = auditedRows.filter(function (r) { return r.status === 'out'; }).length;
+
+        return {
+          bounds: bounds,
+          jurisdiction: jurisdiction,
+          isTokyo2027Period: jurisdiction === 'tokyo2027' && bounds.start.getTime() >= Date.UTC(2027, 3, 1),
+          days: occupiedDateSet.size,
+          guests: totalGuests,
+          personNights: totalPersonNights,
+          natEntries: Object.keys(natMap).sort().map(function (k) {
+            return { name: k, guests: natMap[k].guests, personNights: natMap[k].personNights };
+          }),
+          tokyo: {
+            taxablePersonNights: tokyoTaxablePersonNights,
+            exemptPersonNights: tokyoExemptPersonNights,
+            uncertainRows: tokyoUncertainRows,
+            estimatedTaxYen: tokyoEstimatedTaxYen
+          },
+          counts: {
+            all: auditedRows.length,
+            error: errorCount,
+            warn: warnCount,
+            ok: okCount,
+            out: outCount
+          },
+          rows: auditedRows
+        };
+      }
+
+      // ---------- UI Rendering ----------
+      function iconSvg(type) {
+        if (type === 'error') {
+          return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+        }
+        if (type === 'warn') {
+          return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
+        }
+        if (type === 'ok') {
+          return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        }
+        return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+      }
+
+      function recalculateAndRender() {
+        const audit = runAudit();
+        state.lastAudit = audit;
+
+        el.tokyoNoticeBanner.style.display = audit.jurisdiction === 'tokyo2027' ? 'flex' : 'none';
+        el.summaryPeriodLabel.textContent = '対象期間：' + audit.bounds.label + '（報告期限：' + audit.bounds.deadline + '）';
+
+        // KPI values
+        el.kpiDays.textContent = String(audit.days);
+        el.kpiGuests.textContent = String(audit.guests);
+        el.kpiPersonNights.textContent = String(audit.personNights);
+        el.kpiNatGroups.textContent = String(audit.natEntries.length);
+
+        const isZeroStay = audit.counts.all === 0 || (audit.counts.ok + audit.counts.warn + audit.counts.error === 0);
+        const hasErrors = audit.counts.error > 0;
+        const hasUnconfirmedWarnings = audit.counts.warn > 0 && !state.warningsConfirmed;
+        const isConfirmedReady = !hasErrors && !hasUnconfirmedWarnings;
+
+        if (hasErrors) {
+          el.kpiBlockBadge.className = 'badge badge-error';
+          el.kpiBlockBadge.innerHTML = iconSvg('error') + '<span>要修正 ' + audit.counts.error + '件</span>';
+        } else if (hasUnconfirmedWarnings) {
+          el.kpiBlockBadge.className = 'badge badge-warn';
+          el.kpiBlockBadge.innerHTML = iconSvg('warn') + '<span>要目視確認 ' + audit.counts.warn + '件</span>';
+        } else {
+          el.kpiBlockBadge.className = 'badge badge-ok';
+          el.kpiBlockBadge.innerHTML = iconSvg('ok') + '<span>検算完了</span>';
+        }
+
+        el.kpiSubStatus.textContent = '有効計上 ' + (audit.counts.ok + audit.counts.warn) + '件 / 要修正 ' + audit.counts.error + '件 / 期間外 ' + audit.counts.out + '件';
+
+        // Gate Banner
+        if (hasErrors) {
+          el.gateBanner.className = 'banner banner-vermilion';
+          el.gateBanner.innerHTML = iconSvg('error') +
+            '<div><strong>【確定出力ブロック中】要修正の異常行が ' + audit.counts.error + '件 あります。</strong><br>' +
+            '未確認の国籍・日付逆転・重複IDが含まれた状態では「確認済」として出力できません。下の「05 逐行検算根拠」から各行の「修正」ボタンを押すか、元CSVを修正して再読込してください。</div>';
+        } else if (hasUnconfirmedWarnings) {
+          el.gateBanner.className = 'banner banner-ochre';
+          el.gateBanner.innerHTML = iconSvg('warn') +
+            '<div><strong>【目視確認待ち】境界警告（月跨ぎ宿泊・宿泊税境界等）が ' + audit.counts.warn + '件 あります。</strong><br>' +
+            '各行の検算根拠をご確認のうえ、「境界警告の目視確認を完了した」にチェックを入れると「確認済」として出力できます。</div>';
+        } else if (isZeroStay) {
+          el.gateBanner.className = 'banner banner-moss';
+          el.gateBanner.innerHTML = iconSvg('ok') +
+            '<div><strong>【ゼロ宿泊（実績なし）として検算完了】</strong>対象期間の宿泊実績は 0日・0人 です。住宅宿泊事業法では実績が0件の場合も、期限（' + audit.bounds.deadline + '）までに「0」で定期報告を行う義務があります。</div>';
+        } else {
+          el.gateBanner.className = 'banner banner-moss';
+          el.gateBanner.innerHTML = iconSvg('ok') +
+            '<div><strong>【確認済】すべての有効行の検算が完了しました。</strong>下の集計サマリーを民泊制度運営システムへ転記し、控えとしてCSVまたは印刷PDFを保管してください。</div>';
+        }
+
+        // Nationality Breakdown Table
+        if (audit.natEntries.length === 0) {
+          el.nationalityTableBody.innerHTML = '<tr><td colspan="3" style="color:var(--ink-muted);text-align:center;">対象期間内の有効な宿泊者データはありません（0人）</td></tr>';
+        } else {
+          el.nationalityTableBody.innerHTML = audit.natEntries.map(function (item) {
+            return '<tr><td>' + escapeHtml(item.name) + '</td><td class="num-right tabular">' + item.guests + ' 人</td><td class="num-right tabular">' + item.personNights + ' 人泊</td></tr>';
+          }).join('') +
+          '<tr style="background:#F7F5EF;font-weight:600;"><td>合計</td><td class="num-right tabular">' + audit.guests + ' 人</td><td class="num-right tabular">' + audit.personNights + ' 人泊</td></tr>';
+        }
+
+        // Tokyo Accommodation Tax Card
+        if (audit.jurisdiction !== 'tokyo2027') {
+          el.tokyoTaxContent.innerHTML = '<p style="margin:0;font-size:0.82rem;color:var(--ink-secondary);">現在は「全国標準モード」です。東京都内の民泊で 2027年4月1日以降の新宿泊税（3%・13,000円未満非課税）の参考試算を行う場合は、ステップ01で「東京都」を選択してください。</p>';
+        } else if (!audit.isTokyo2027Period) {
+          el.tokyoTaxContent.innerHTML = '<p style="margin:0;font-size:0.82rem;color:var(--ink-secondary);">選択中の期間（' + escapeHtml(audit.bounds.label) + '）は <strong>令和9年（2027年）4月1日以前</strong> のため、新法民泊は東京都宿泊税の課税対象外です。<br>※ 特別徴収義務者登録は令和8年（2026年）12月末までの手続きが案内されています。</p>';
+        } else {
+          el.tokyoTaxContent.innerHTML =
+            '<table class="ledger-table tabular">' +
+            '<tr><th>課税対象（1人1泊 13,000円以上）</th><td class="num-right">' + audit.tokyo.taxablePersonNights + ' 人泊</td></tr>' +
+            '<tr><th>非課税（1人1泊 13,000円未満）</th><td class="num-right">' + audit.tokyo.exemptPersonNights + ' 人泊</td></tr>' +
+            '<tr><th>自動確定除外（清掃費境界・未入力）</th><td class="num-right" style="color:var(--ochre-ink);font-weight:600;">' + audit.tokyo.uncertainRows + ' 件（要都税事務所確認）</td></tr>' +
+            '<tr style="background:#F7F5EF;"><th>参考試算税額（3%・確定分のみ）</th><td class="num-right"><strong>¥' + audit.tokyo.estimatedTaxYen.toLocaleString('ja-JP') + '</strong></td></tr>' +
+            '</table>' +
+            '<p style="margin:8px 0 0;font-size:0.75rem;color:var(--ink-muted);">※ 清掃費・OTAサービス料の算入可否や端数処理は都税事務所へ確認が必要です。本試算は申告額を確定するものではありません。</p>';
+        }
+
+        // Filter Counters
+        el.cntAll.textContent = String(audit.counts.all);
+        el.cntError.textContent = String(audit.counts.error);
+        el.cntWarn.textContent = String(audit.counts.warn);
+        el.cntOk.textContent = String(audit.counts.ok);
+        el.cntOut.textContent = String(audit.counts.out);
+        el.warnConfirmWrap.style.display = audit.counts.warn > 0 ? 'flex' : 'none';
+
+        // Audit Table Rows
+        const visibleRows = audit.rows.filter(function (r) {
+          return state.filter === 'all' || r.status === state.filter;
+        });
+
+        if (visibleRows.length === 0) {
+          el.auditTableBody.innerHTML = '<tr><td colspan="10" style="color:var(--ink-muted);text-align:center;padding:18px;">該当する行はありません。</td></tr>';
+        } else {
+          el.auditTableBody.innerHTML = visibleRows.map(function (r) {
+            const rowCls = r.status === 'error' ? 'row-error' : (r.status === 'warn' ? 'row-warn' : '');
+            let badgeHtml = '';
+            if (r.status === 'error') badgeHtml = '<span class="badge badge-error">' + iconSvg('error') + '要修正</span>';
+            else if (r.status === 'warn') badgeHtml = '<span class="badge badge-warn">' + iconSvg('warn') + '要確認</span>';
+            else if (r.status === 'ok') badgeHtml = '<span class="badge badge-ok">' + iconSvg('ok') + '正常</span>';
+            else badgeHtml = '<span class="badge badge-out">' + iconSvg('out') + '期間外</span>';
+
+            let detailHtml = '<div class="error-detail">' + escapeHtml(r.formula) + '</div>';
+            if (r.errors.length > 0) {
+              detailHtml += r.errors.map(function (e) {
+                return '<div class="error-detail" style="color:var(--vermilion-ink);margin-top:4px;">' +
+                  '<strong>[' + escapeHtml(e.col) + ']</strong> ' + escapeHtml(e.reason) + '<br>→ ' + escapeHtml(e.action) + '</div>';
+              }).join('');
+            }
+            if (r.warnings.length > 0) {
+              detailHtml += r.warnings.map(function (w) {
+                return '<div class="error-detail" style="color:var(--ochre-ink);margin-top:4px;">' +
+                  '<strong>[' + escapeHtml(w.col) + ']</strong> ' + escapeHtml(w.reason) + '<br>→ ' + escapeHtml(w.action) + '</div>';
+              }).join('');
+            }
+
+            return '<tr class="' + rowCls + '">' +
+              '<td class="tabular">' + r.rowNum + '</td>' +
+              '<td>' + badgeHtml + '</td>' +
+              '<td class="tabular">' + escapeHtml(r.resId) + '</td>' +
+              '<td class="tabular" style="white-space:nowrap;">' + escapeHtml(r.rawIn || '—') + ' → ' + escapeHtml(r.rawOut || '—') + '</td>' +
+              '<td class="num-right tabular">' + r.inPeriodNights + ' 泊</td>' +
+              '<td class="num-right tabular">' + r.guests + ' 人</td>' +
+              '<td class="num-right tabular">' + r.personNights + ' 人泊</td>' +
+              '<td>' + escapeHtml(r.nationality) + '</td>' +
+              '<td>' + detailHtml + '</td>' +
+              '<td class="no-print"><button type="button" class="btn btn-sm" data-edit-idx="' + r.idx + '">修正</button></td>' +
+              '</tr>';
+          }).join('');
+        }
+
+        // Export Summary Text
+        const statusTag = isConfirmedReady ? '【確認済チェックシート】' : '【下書き・未確認項目あり（提出不可）】';
+        const natLines = audit.natEntries.length === 0
+          ? '  ・該当なし（0人）'
+          : audit.natEntries.map(function (n) { return '  ・' + n.name + '：' + n.guests + ' 人'; }).join('\n');
+
+        const summaryLines = [
+          statusTag,
+          '届出番号：' + (el.propertyCode.value.trim() || '未記入'),
+          '報告対象期間：' + audit.bounds.label + '（報告期限：' + audit.bounds.deadline + '）',
+          '----------------------------------------',
+          '1. 届出住宅に人を宿泊させた日数：' + audit.days + ' 日',
+          '2. 宿泊者数：' + audit.guests + ' 人',
+          '3. 延べ宿泊者数：' + audit.personNights + ' 人泊',
+          '4. 国籍別の宿泊者数の内訳：',
+          natLines,
+          '----------------------------------------',
+          '検算ステータス：正常 ' + audit.counts.ok + '件 / 要確認 ' + audit.counts.warn + '件 / 要修正 ' + audit.counts.error + '件',
+          '根拠出典：観光庁 民泊制度ポータル（2026-12-22時点確認）'
+        ];
+        if (audit.isTokyo2027Period) {
+          summaryLines.push('東京都 新宿泊税（参考・要都税事務所確認）：課税 ' + audit.tokyo.taxablePersonNights + '人泊 / 非課税 ' + audit.tokyo.exemptPersonNights + '人泊 / 要確認 ' + audit.tokyo.uncertainRows + '件 / 参考税額 ¥' + audit.tokyo.estimatedTaxYen.toLocaleString('ja-JP'));
+        }
+        el.exportSummaryPre.textContent = summaryLines.join('\n');
+
+        // Export Gate Buttons
+        if (isConfirmedReady) {
+          el.btnCopyLabel.textContent = '確認済サマリーをコピー';
+          el.btnCsvLabel.textContent = '確認済チェックシート（CSV）を出力';
+          el.exportGateHint.className = 'banner banner-moss';
+          el.exportGateHint.innerHTML = iconSvg('ok') + '<div>確定ステータスで出力可能です。政府システムへの転記後、原本と照合してください。</div>';
+        } else {
+          el.btnCopyLabel.textContent = '下書き（未確認あり）としてコピー';
+          el.btnCsvLabel.textContent = '下書き検算シート（CSV）を出力';
+          el.exportGateHint.className = 'banner banner-vermilion';
+          el.exportGateHint.innerHTML = iconSvg('error') + '<div>未修正エラーまたは未確認の境界警告が残っているため、「下書き（提出不可）」表記で出力されます。</div>';
+        }
+      }
+
+      // ---------- Actions & Event Listeners ----------
+      // Tabs
+      document.querySelectorAll('.nav-tab').forEach(function (tabBtn) {
+        tabBtn.addEventListener('click', function () {
+          const target = tabBtn.getAttribute('data-tab');
+          document.querySelectorAll('.nav-tab').forEach(function (b) {
+            const active = b === tabBtn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.view-panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === 'view-' + target);
+          });
+        });
+      });
+
+      // Period / Jurisdiction / Property Code changes
+      el.jurisdiction.addEventListener('change', recalculateAndRender);
+      el.period.addEventListener('change', function () {
+        state.warningsConfirmed = false;
+        el.chkConfirmWarnings.checked = false;
+        recalculateAndRender();
+      });
+      el.propertyCode.addEventListener('input', recalculateAndRender);
+
+      // Mapping dropdowns
+      [
+        [el.mapId, 'id'],
+        [el.mapCheckIn, 'checkIn'],
+        [el.mapCheckOut, 'checkOut'],
+        [el.mapGuests, 'guests'],
+        [el.mapNationality, 'nationality'],
+        [el.mapRate, 'rate']
+      ].forEach(function (pair) {
+        pair[0].addEventListener('change', function () {
+          state.mapping[pair[1]] = pair[0].value;
+          recalculateAndRender();
+        });
+      });
+
+      document.getElementById('btnAutoMap').addEventListener('click', function () {
+        autoMapColumns();
+        renderMappingOptions();
+        recalculateAndRender();
+        showToast('見出し名から列マッピングを自動設定しました');
+      });
+
+      // Sample buttons
+      function applySample(key) {
+        const s = SAMPLES[key];
+        el.period.value = s.period;
+        el.jurisdiction.value = s.jurisdiction;
+        el.csvTextarea.value = s.csv;
+        loadCsvIntoState(s.csv, s.label);
+        showToast(s.label + 'を読み込みました');
+      }
+
+      document.getElementById('btnSampleStandard').addEventListener('click', function () { applySample('standard'); });
+      document.getElementById('btnSampleZero').addEventListener('click', function () { applySample('zero'); });
+      document.getElementById('btnSampleTokyo').addEventListener('click', function () { applySample('tokyo'); });
+
+      // Clear local data
+      document.getElementById('btnClearData').addEventListener('click', function () {
+        el.csvTextarea.value = '';
+        el.csvFileInput.value = '';
+        loadCsvIntoState('', 'ローカルデータを全消去しました');
+        showToast('ブラウザメモリ内のCSVデータを完全に消去しました');
+      });
+
+      // Paste apply
+      document.getElementById('btnApplyPaste').addEventListener('click', function () {
+        loadCsvIntoState(el.csvTextarea.value, '貼り付けCSV');
+        showToast('CSVテキストを再解析しました');
+      });
+
+      // File upload
+      el.csvFileInput.addEventListener('change', function (evt) {
+        const file = evt.target.files && evt.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const content = String(e.target.result || '');
+          el.csvTextarea.value = content;
+          loadCsvIntoState(content, 'ファイル「' + file.name + '」');
+          showToast('ファイル「' + file.name + '」を読み込みました');
+        };
+        reader.readAsText(file, 'UTF-8');
+      });
+
+      // Filter chips
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.filter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(function (c) {
+            c.classList.toggle('active', c === chip);
+          });
+          recalculateAndRender();
+        });
+      });
+
+      // Warning confirmation checkbox
+      el.chkConfirmWarnings.addEventListener('change', function () {
+        state.warningsConfirmed = el.chkConfirmWarnings.checked;
+        recalculateAndRender();
+      });
+
+      // Delegated row edit button
+      el.auditTableBody.addEventListener('click', function (evt) {
+        const btn = evt.target.closest('button[data-edit-idx]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-edit-idx'), 10);
+        const row = state.rows[idx];
+        if (!row) return;
+        state.editingRowIdx = idx;
+        const m = state.mapping;
+        el.editId.value = m.id ? (row[m.id] || '') : '';
+        el.editCheckIn.value = m.checkIn ? (row[m.checkIn] || '') : '';
+        el.editCheckOut.value = m.checkOut ? (row[m.checkOut] || '') : '';
+        el.editGuests.value = m.guests ? (row[m.guests] || '') : '';
+        el.editNationality.value = m.nationality ? (row[m.nationality] || '') : '';
+        el.editRate.value = m.rate ? (row[m.rate] || '') : '';
+        el.editModalBackdrop.classList.add('open');
+      });
+
+      function closeEditModal() {
+        el.editModalBackdrop.classList.remove('open');
+        state.editingRowIdx = null;
+      }
+
+      document.getElementById('btnCloseModal').addEventListener('click', closeEditModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeEditModal);
+      document.getElementById('btnSaveModal').addEventListener('click', function () {
+        if (state.editingRowIdx === null) return;
+        const row = state.rows[state.editingRowIdx];
+        const m = state.mapping;
+        if (m.id) row[m.id] = el.editId.value.trim();
+        if (m.checkIn) row[m.checkIn] = el.editCheckIn.value.trim();
+        if (m.checkOut) row[m.checkOut] = el.editCheckOut.value.trim();
+        if (m.guests) row[m.guests] = el.editGuests.value.trim();
+        if (m.nationality) row[m.nationality] = el.editNationality.value.trim();
+        if (m.rate) row[m.rate] = el.editRate.value.trim();
+        closeEditModal();
+        recalculateAndRender();
+        showToast('行データを修正し、4項目を再検算しました');
+      });
+
+      // Copy summary
+      el.btnCopySummary.addEventListener('click', function () {
+        const text = el.exportSummaryPre.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('集計サマリーをクリップボードにコピーしました');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('集計サマリーをクリップボードにコピーしました');
+        } catch (e) {
+          showToast('コピーに失敗しました。テキスト欄を手動選択してください');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Download audit CSV
+      el.btnDownloadCsv.addEventListener('click', function () {
+        const audit = state.lastAudit;
+        if (!audit) return;
+        const isConfirmed = audit.counts.error === 0 && (audit.counts.warn === 0 || state.warningsConfirmed);
+        const prefix = isConfirmed ? 'CONFIRMED' : 'DRAFT_UNVERIFIED';
+
+        function csvCell(v) {
+          const s = String(v == null ? '' : v);
+          return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        }
+
+        const lines = [
+          ['ステータス', isConfirmed ? '確認済' : '下書き（未確認項目あり）'].map(csvCell).join(','),
+          ['届出番号', el.propertyCode.value.trim()].map(csvCell).join(','),
+          ['対象期間', audit.bounds.label].map(csvCell).join(','),
+          ['1_宿泊させた日数(日)', audit.days].map(csvCell).join(','),
+          ['2_宿泊者数(人)', audit.guests].map(csvCell).join(','),
+          ['3_延べ宿泊者数(人泊)', audit.personNights].map(csvCell).join(','),
+          '',
+          ['行', '状態', '予約ID', 'チェックイン', 'チェックアウト', '期間内泊数', '人数', '延べ人泊', '住所・国籍区分', '検算根拠・警告'].map(csvCell).join(',')
+        ];
+
+        audit.rows.forEach(function (r) {
+          const note = [r.formula].concat(
+            r.errors.map(function (e) { return '[要修正:' + e.col + '] ' + e.reason; }),
+            r.warnings.map(function (w) { return '[要確認:' + w.col + '] ' + w.reason; })
+          ).join(' | ');
+          lines.push([r.rowNum, r.status, r.resId, r.rawIn, r.rawOut, r.inPeriodNights, r.guests, r.personNights, r.nationality, note].map(csvCell).join(','));
+        });
+
+        triggerDownload('\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;', 'minpaku_check_' + audit.bounds.shortKey + '_' + prefix + '.csv');
+        showToast('検算チェックシート（CSV）を出力しました');
+      });
+
+      // Print / Save PDF
+      el.btnPrintPdf.addEventListener('click', function () {
+        window.print();
+      });
+
+      // Download .ics calendar reminders
+      document.getElementById('btnDownloadIcs').addEventListener('click', function () {
+        const events = [
+          { dt: '20270215', period: '2026年12月・2027年1月分' },
+          { dt: '20270415', period: '2027年2月・3月分' },
+          { dt: '20270615', period: '2027年4月・5月分（東京新宿泊税適用後）' },
+          { dt: '20270815', period: '2027年6月・7月分' },
+          { dt: '20271015', period: '2027年8月・9月分' },
+          { dt: '20271215', period: '2027年10月・11月分' }
+        ];
+        const icsLines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Minpaku Report Check//JP',
+          'CALSCALE:GREGORIAN',
+          'X-WR-CALNAME:住宅宿泊事業 定期報告期限'
+        ];
+        events.forEach(function (ev, i) {
+          icsLines.push(
+            'BEGIN:VEVENT',
+            'UID:minpaku-deadline-' + ev.dt + '-' + i + '@local',
+            'DTSTART;VALUE=DATE:' + ev.dt,
+            'SUMMARY:【期限】民泊定期報告（' + ev.period + '）',
+            'DESCRIPTION:住宅宿泊事業法第14条 定期報告の法定期限です。ゼロ宿泊でも報告が必要です。公式：https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html',
+            'BEGIN:VALARM',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:民泊定期報告の7日前リマインド',
+            'TRIGGER:-P7D',
+            'END:VALARM',
+            'END:VEVENT'
+          );
+        });
+        icsLines.push('END:VCALENDAR');
+        triggerDownload(icsLines.join('\r\n'), 'text/calendar;charset=utf-8;', 'minpaku_deadlines_2027.ics');
+        showToast('2027年 定期報告リマインダー（.ics）をダウンロードしました');
+      });
+
+      function triggerDownload(content, mime, filename) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      // Initialize with Standard Golden Sample
+      applySample('standard');
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var modal = document.getElementById('trialUpgradeModal');
+      var reasonEl = document.getElementById('trialModalReason');
+      var closeBtn = document.getElementById('trialModalCloseBtn');
+      window.__openTrialUpgrade = function(reason) {
+        if (reason) reasonEl.textContent = reason;
+        modal.classList.add('open');
+      };
+      closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+      modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+      
+    ['btnCopySummary','btnDownloadCsv','btnPrintPdf'].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) {
+        b.addEventListener('click', function(e){
+          e.preventDefault(); e.stopImmediatePropagation();
+          window.__openTrialUpgrade('転記用サマリーのコピー・検算控えCSVダウンロード・PDF印刷は製品版（買い切り ¥1,980）でご利用いただけます。');
+        }, true);
+      }
+    });
+    function capCsvText(raw) {
+      var lines = String(raw || '').split(/\r?\n/).filter(function(l){ return l.trim() !== ''; });
+      if (lines.length > 4) {
+        setTimeout(function(){
+          window.__openTrialUpgrade('ご自身のCSVデータを読み込みました（無料体験版のため先頭3件のみ検算しています）。全件一括検算は製品版（買い切り ¥1,980）でご利用いただけます。');
+        }, 150);
+        return lines.slice(0, 4).join('\n');
+      }
+      return raw;
+    }
+    var pasteBtn = document.getElementById('btnApplyPaste');
+    var csvTa = document.getElementById('csvTextarea');
+    if (pasteBtn && csvTa) {
+      pasteBtn.addEventListener('click', function(){
+        csvTa.value = capCsvText(csvTa.value);
+      }, true);
+    }
+    var fileInp = document.getElementById('csvFileInput');
+    if (fileInp) {
+      fileInp.addEventListener('change', function(evt){
+        var f = evt.target.files && evt.target.files[0];
+        if (!f) return;
+        evt.preventDefault(); evt.stopImmediatePropagation();
+        var r = new FileReader();
+        r.onload = function(ev){
+          var capped = capCsvText(String(ev.target.result || ''));
+          if (csvTa) csvTa.value = capped;
+          if (pasteBtn) pasteBtn.click();
+        };
+        r.readAsText(f, 'UTF-8');
+      }, true);
+    }
+  
+    })();
+  </script>
+</body>
+</html>
