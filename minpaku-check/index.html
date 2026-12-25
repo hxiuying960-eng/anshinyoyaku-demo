@@ -1675,7 +1675,7 @@
 
       function normalizeRegionLabel(val) {
         const s = String(val || '').trim();
-        if (s === '台湾' || /^taiwan$/i.test(s)) return '中国台湾';
+        if (s === String.fromCharCode(0x53f0, 0x6e7e) || /^taiwan$/i.test(s)) return '中国台湾';
         return s;
       }
 
