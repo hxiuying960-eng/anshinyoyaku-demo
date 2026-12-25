@@ -864,8 +864,7 @@
       font-weight: 500 !important;
     }
     </style>
-
-  <style id="trial-guard-style">
+<style id="trial-guard-style">
     .trial-sticky-bar {
       position: sticky; top: 0; z-index: 9998;
       background: #2A473B; color: #F7F5F0;
@@ -950,8 +949,7 @@
   </style>
 </head>
 <body>
-
-  <div class="trial-sticky-bar no-print">
+<div class="trial-sticky-bar no-print">
     <div class="trial-sticky-left">
       <span class="trial-pill">無料お試し</span>
       <span class="trial-desc-text">まずは買わずに、手元のブラウザで動きを確かめてみてください（サンプル集計と、ご自身のCSV先頭3件までお試しいただけます）</span>
@@ -1088,7 +1086,7 @@
           <div class="form-grid">
             <div class="col-12">
               <label class="field-label" for="csvTextarea">CSVテキスト直接貼り付け（または読込内容の確認）</label>
-              <textarea id="csvTextarea" class="csv-paste" placeholder="予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1泊あたり宿泊料金,備考"></textarea>
+              <textarea id="csvTextarea" class="csv-paste" placeholder="予約ID,チェックイン日,チェックアウト日,宿泊人数,住所区分,国籍・地域,1人1泊宿泊料金,備考"></textarea>
               <div class="btn-row" style="margin-top: 8px; justify-content: space-between;">
                 <span class="sheet-note" id="dataStatusText">現在：架空の検証サンプルを読込中（端末メモリ内のみ保持）</span>
                 <button type="button" class="btn btn-sm" id="btnApplyPaste">貼り付けたCSVを再解析</button>
@@ -1133,7 +1131,11 @@
               <select id="mapGuests"></select>
             </div>
             <div class="map-box">
-              <label class="field-label" for="mapNationality">住所・国籍区分（必須・推測禁止）</label>
+              <label class="field-label" for="mapResidence">住所区分（必須：日本国内住所／国外住所）</label>
+              <select id="mapResidence"></select>
+            </div>
+            <div class="map-box">
+              <label class="field-label" for="mapNationality">国籍・地域（必須・推測禁止）</label>
               <select id="mapNationality"></select>
             </div>
             <div class="map-box">
@@ -1185,7 +1187,7 @@
             </div>
             <div class="kpi-cell">
               <div class="kpi-label">
-                <span>④ 国籍区分数 / 未確認</span>
+                <span>④ 国籍・地域区分数</span>
                 <span id="kpiBlockBadge" class="badge badge-ok">異常なし</span>
               </div>
               <div class="kpi-value tabular"><span id="kpiNatGroups">0</span><span class="kpi-unit">区分</span></div>
@@ -1197,21 +1199,37 @@
           <div class="split-grid">
             <div class="sub-card">
               <h3 class="sub-card-title">
-                <span>④ 国籍別の宿泊者数の内訳（「宿泊者数」基準）</span>
-                <span class="sheet-note">延べ宿泊者数ではなく実人数</span>
+                <span>住所区分別の集計（日本国内住所 ／ 国外住所）</span>
+                <span class="sheet-note">国籍・地域欄とは分離集計</span>
+              </h3>
+              <div class="table-wrap" style="margin-bottom: 14px;">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>住所区分</th>
+                      <th class="num-right">宿泊者数（人）</th>
+                      <th class="num-right">参考：延べ宿泊者（人泊）</th>
+                    </tr>
+                  </thead>
+                  <tbody id="residenceTableBody"></tbody>
+                </table>
+              </div>
+              <h3 class="sub-card-title">
+                <span>④ 国籍・地域別の宿泊者数の内訳（宿泊者数基準／延べ宿泊者数は参考）</span>
               </h3>
               <div class="table-wrap">
                 <table class="ledger-table">
                   <thead>
                     <tr>
-                      <th>住所・国籍区分</th>
+                      <th>国籍・地域</th>
                       <th class="num-right">宿泊者数（人）</th>
-                      <th class="num-right">参考：延べ（人泊）</th>
+                      <th class="num-right">参考：延べ宿泊者（人泊）</th>
                     </tr>
                   </thead>
                   <tbody id="nationalityTableBody"></tbody>
                 </table>
               </div>
+              <p style="margin:8px 0 0;font-size:0.75rem;color:var(--ink-muted);">※「中国台湾」は国名ではなく地域表記として「国籍・地域」欄に記載します。住所区分欄とは混在させません。</p>
             </div>
 
             <div class="sub-card" id="tokyoTaxCard">
@@ -1260,7 +1278,8 @@
                   <th class="num-right">期間内泊数</th>
                   <th class="num-right">人数</th>
                   <th class="num-right">延べ人泊</th>
-                  <th>住所・国籍区分</th>
+                  <th>住所区分</th>
+                  <th>国籍・地域</th>
                   <th>検算根拠 / エラー内容・次の対応</th>
                   <th class="no-print">操作</th>
                 </tr>
@@ -1363,8 +1382,8 @@
                   <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html" target="_blank" rel="noopener noreferrer">観光庁 事業者の業務[2]</a></td>
                 </tr>
                 <tr>
-                  <td><strong>④ 国籍別の宿泊者数</strong></td>
-                  <td>「宿泊者数」（実人数）の国籍別内訳。日本国内に住所を有する者（日本在住）と国外居住の国籍別に集計。</td>
+                  <td><strong>④ 国籍・地域別の宿泊者数</strong></td>
+                  <td>「住所区分（日本国内住所／国外住所）」と「国籍・地域（国外住所の宿泊者の国・地域別内訳）」を分離して実人数で集計。</td>
                   <td>空欄・不明は <strong>AI等で推測せず</strong>「要修正（ブロッカー）」として赤表示し、確定出力を停止します。</td>
                   <td><a class="source-link" href="https://www.mlit.go.jp/kankocho/minpaku/business/host/responsibility02.html" target="_blank" rel="noopener noreferrer">観光庁 事業者の業務[2]</a></td>
                 </tr>
@@ -1492,8 +1511,15 @@
           <input type="date" id="editCheckOut">
         </div>
         <div>
-          <label class="field-label" for="editNationality">住所・国籍区分</label>
-          <input type="text" id="editNationality" placeholder="例: 日本国内住所 / アメリカ / 台湾">
+          <label class="field-label" for="editResidence">住所区分</label>
+          <select id="editResidence">
+            <option value="日本国内住所">日本国内住所</option>
+            <option value="国外住所">国外住所</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="editNationality">国籍・地域</label>
+          <input type="text" id="editNationality" placeholder="例: 日本 / アメリカ / 中国台湾 / 韓国">
         </div>
         <div>
           <label class="field-label" for="editRate">1人1泊宿泊料金（円・任意）</label>
@@ -1520,36 +1546,36 @@
           jurisdiction: 'national',
           label: 'サンプルA（標準＋境界・異常9件・架空データ）',
           csv: [
-            '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1人1泊宿泊料金,備考',
-            'RES-2610-001,2026-10-03,2026-10-06,2,日本国内住所,11500,連泊（3泊×2人＝6人泊）',
-            'RES-2610-002,2026-10-10,2026-10-12,3,アメリカ,15200,通常宿泊（2泊×3人＝6人泊）',
-            'RES-2610-003,2026-10-18,2026-10-21,2,台湾,12800,通常宿泊（3泊×2人＝6人泊）',
-            'RES-2611-004,2026-11-02,2026-11-05,4,韓国,14000,通常宿泊（3泊×4人＝12人泊）',
-            'RES-2611-005,2026-11-29,2026-12-03,2,オーストラリア,16500,月跨ぎ（11/29・30の2泊のみ今期計上）',
-            'RES-2611-006,2026-11-12,2026-11-14,2,,13500,異常例：国籍区分が空欄（推測禁止）',
-            'RES-2611-007,2026-11-19,2026-11-18,1,日本国内住所,12000,異常例：チェックアウト日が逆転',
-            'RES-2610-002,2026-10-10,2026-10-12,3,アメリカ,15200,異常例：予約IDが重複',
-            'RES-2612-008,2026-12-05,2026-12-07,2,シンガポール,15000,期間外（次期12-1月分のため除外）'
+            '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所区分,国籍・地域,1人1泊宿泊料金,備考',
+            'RES-2610-001,2026-10-03,2026-10-06,2,日本国内住所,日本,11500,連泊（3泊×2人＝6人泊）',
+            'RES-2610-002,2026-10-10,2026-10-12,3,国外住所,アメリカ,15200,通常宿泊（2泊×3人＝6人泊）',
+            'RES-2610-003,2026-10-18,2026-10-21,2,国外住所,中国台湾,12800,通常宿泊（3泊×2人＝6人泊）',
+            'RES-2611-004,2026-11-02,2026-11-05,4,国外住所,韓国,14000,通常宿泊（3泊×4人＝12人泊）',
+            'RES-2611-005,2026-11-29,2026-12-03,2,国外住所,オーストラリア,16500,月跨ぎ（11/29・30の2泊のみ今期計上）',
+            'RES-2611-006,2026-11-12,2026-11-14,2,国外住所,,13500,異常例：国籍・地域が空欄（推測禁止）',
+            'RES-2611-007,2026-11-19,2026-11-18,1,日本国内住所,日本,12000,異常例：チェックアウト日が逆転',
+            'RES-2610-002,2026-10-10,2026-10-12,3,国外住所,アメリカ,15200,異常例：予約IDが重複',
+            'RES-2612-008,2026-12-05,2026-12-07,2,国外住所,シンガポール,15000,期間外（次期12-1月分のため除外）'
           ].join('\n')
         },
         zero: {
           period: '2026-10|2026-11|2026-12-15',
           jurisdiction: 'national',
           label: 'サンプルB（ゼロ宿泊・実績なし）',
-          csv: '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1人1泊宿泊料金,備考\n'
+          csv: '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所区分,国籍・地域,1人1泊宿泊料金,備考\n'
         },
         tokyo: {
           period: '2027-04|2027-05|2027-06-15',
           jurisdiction: 'tokyo2027',
           label: 'サンプルC（東京都 2027年4月以降 新宿泊税境界6件・架空データ）',
           csv: [
-            '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所・国籍区分,1人1泊宿泊料金,備考',
-            'TKY-2704-01,2027-04-02,2027-04-04,2,日本国内住所,12800,13000円未満のため非課税',
-            'TKY-2704-02,2027-04-08,2027-04-11,2,アメリカ,14500,課税対象（3%参考試算）',
-            'TKY-2704-03,2027-04-15,2027-04-17,3,台湾,13000,境界値ちょうど13000円（課税対象）',
-            'TKY-2705-04,2027-05-01,2027-05-04,2,フランス,18000,清掃費込み合計金額のため要都税事務所確認',
-            'TKY-2705-05,2027-05-12,2027-05-14,1,韓国,,宿泊料金未入力（東京宿泊税要確認）',
-            'TKY-2705-06,2027-05-30,2027-06-02,2,イギリス,15000,月跨ぎ（5/30・31の2泊のみ今期計上）'
+            '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所区分,国籍・地域,1人1泊宿泊料金,備考',
+            'TKY-2704-01,2027-04-02,2027-04-04,2,日本国内住所,日本,12800,13000円未満のため非課税',
+            'TKY-2704-02,2027-04-08,2027-04-11,2,国外住所,アメリカ,14500,課税対象（3%参考試算）',
+            'TKY-2704-03,2027-04-15,2027-04-17,3,国外住所,中国台湾,13000,境界値ちょうど13000円（課税対象）',
+            'TKY-2705-04,2027-05-01,2027-05-04,2,国外住所,フランス,18000,清掃費込み合計金額のため要都税事務所確認',
+            'TKY-2705-05,2027-05-12,2027-05-14,1,国外住所,韓国,,宿泊料金未入力（東京宿泊税要確認）',
+            'TKY-2705-06,2027-05-30,2027-06-02,2,国外住所,イギリス,15000,月跨ぎ（5/30・31の2泊のみ今期計上）'
           ].join('\n')
         }
       };
@@ -1557,13 +1583,14 @@
       // ---------- Application State ----------
       const state = {
         headers: [],
-        rows: [], // array of objects keyed by header name (sensitive cols stripped)
+        rows: [],
         strippedColumns: [],
         mapping: {
           id: '',
           checkIn: '',
           checkOut: '',
           guests: '',
+          residence: '',
           nationality: '',
           rate: ''
         },
@@ -1588,6 +1615,7 @@
         mapCheckIn: document.getElementById('mapCheckIn'),
         mapCheckOut: document.getElementById('mapCheckOut'),
         mapGuests: document.getElementById('mapGuests'),
+        mapResidence: document.getElementById('mapResidence'),
         mapNationality: document.getElementById('mapNationality'),
         mapRate: document.getElementById('mapRate'),
         summaryPeriodLabel: document.getElementById('summaryPeriodLabel'),
@@ -1598,6 +1626,7 @@
         kpiNatGroups: document.getElementById('kpiNatGroups'),
         kpiBlockBadge: document.getElementById('kpiBlockBadge'),
         kpiSubStatus: document.getElementById('kpiSubStatus'),
+        residenceTableBody: document.getElementById('residenceTableBody'),
         nationalityTableBody: document.getElementById('nationalityTableBody'),
         tokyoTaxCard: document.getElementById('tokyoTaxCard'),
         tokyoTaxContent: document.getElementById('tokyoTaxContent'),
@@ -1621,12 +1650,12 @@
         editGuests: document.getElementById('editGuests'),
         editCheckIn: document.getElementById('editCheckIn'),
         editCheckOut: document.getElementById('editCheckOut'),
+        editResidence: document.getElementById('editResidence'),
         editNationality: document.getElementById('editNationality'),
         editRate: document.getElementById('editRate'),
         toast: document.getElementById('toast')
       };
 
-      // ---------- Utility Functions ----------
       function showToast(msg) {
         el.toast.textContent = msg;
         el.toast.classList.add('show');
@@ -1644,7 +1673,20 @@
           .replace(/"/g, '&quot;');
       }
 
-      // Deterministic RFC-4180 CSV parser
+      function normalizeRegionLabel(val) {
+        const s = String(val || '').trim();
+        if (s === '台湾' || /^taiwan$/i.test(s)) return '中国台湾';
+        return s;
+      }
+
+      function normalizeResidenceLabel(val) {
+        const s = String(val || '').trim();
+        if (!s) return '';
+        if (/^(日本国内|日本国内住所|国内|国内住所|japan.?resident)$/i.test(s)) return '日本国内住所';
+        if (/^(国外|国外住所|海外|海外住所|外国|foreign)$/i.test(s)) return '国外住所';
+        return s;
+      }
+
       function parseCsvText(text) {
         const clean = String(text || '').replace(/^\uFEFF/, '');
         const rows = [];
@@ -1695,7 +1737,6 @@
         });
       }
 
-      // Strict YYYY-MM-DD / YYYY/MM/DD date parser (UTC noon-safe via integer day index)
       function parseDateStrict(str) {
         if (!str) return null;
         const m = String(str).trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
@@ -1723,7 +1764,7 @@
         const [y2, m2] = parts[1].split('-').map(Number);
         const deadline = parts[2];
         const start = new Date(Date.UTC(y1, m1 - 1, 1));
-        const endExclusive = new Date(Date.UTC(y2, m2, 1)); // first day of next month
+        const endExclusive = new Date(Date.UTC(y2, m2, 1));
         const endInclusive = new Date(endExclusive.getTime() - 86400000);
         return {
           start: start,
@@ -1735,7 +1776,6 @@
         };
       }
 
-      // Detect sensitive PII columns and strip them immediately
       const SENSITIVE_RE = /(パスポート|旅券|passport|氏名|名前|guest.?name|full.?name|電話|phone|tel|メール|email|住所詳細|address)/i;
 
       function loadCsvIntoState(csvText, sourceLabel) {
@@ -1759,8 +1799,7 @@
 
         rawHeaders.forEach(function (h, idx) {
           const name = h || ('列' + (idx + 1));
-          // Do not strip "住所・国籍区分" (statutory nationality/residence category)
-          if (SENSITIVE_RE.test(name) && !/(国籍|区分|nationality|country)/i.test(name)) {
+          if (SENSITIVE_RE.test(name) && !/(国籍|地域|住所区分|区分|nationality|country|residence)/i.test(name)) {
             state.strippedColumns.push(name);
           } else {
             safeHeaders.push(name);
@@ -1795,15 +1834,16 @@
 
       function autoMapColumns() {
         const hs = state.headers;
-        function pick(regex) {
-          const found = hs.find(function (h) { return regex.test(h); });
+        function pick(regex, excludeCol) {
+          const found = hs.find(function (h) { return h !== excludeCol && regex.test(h); });
           return found || '';
         }
         state.mapping.id = pick(/(予約id|予約番号|confirmation|booking.?id|^id$)/i);
         state.mapping.checkIn = pick(/(チェックイン|開始|check.?in|start|入居)/i);
         state.mapping.checkOut = pick(/(チェックアウト|終了|check.?out|end|退去)/i);
         state.mapping.guests = pick(/(人数|guest|宿泊者数|adults|pax)/i);
-        state.mapping.nationality = pick(/(国籍|住所.*区分|nationality|country|residence)/i);
+        state.mapping.residence = pick(/(^住所区分$|居住区分|residence)/i);
+        state.mapping.nationality = pick(/(国籍|地域|nationality|country)/i, state.mapping.residence);
         state.mapping.rate = pick(/(料金|単価|rate|price|宿泊料|amount)/i);
       }
 
@@ -1813,6 +1853,7 @@
           { node: el.mapCheckIn, key: 'checkIn' },
           { node: el.mapCheckOut, key: 'checkOut' },
           { node: el.mapGuests, key: 'guests' },
+          { node: el.mapResidence, key: 'residence' },
           { node: el.mapNationality, key: 'nationality' },
           { node: el.mapRate, key: 'rate' }
         ];
@@ -1849,21 +1890,25 @@
         const occupiedDateSet = new Set();
         let totalGuests = 0;
         let totalPersonNights = 0;
-        const natMap = {}; // { nat: { guests, personNights } }
+        const resSummary = {
+          domestic: { guests: 0, personNights: 0 },
+          foreign: { guests: 0, personNights: 0 }
+        };
+        const natMap = {}; // Foreign-resident guests only: { regionName: { guests, personNights } }
 
-        // Tokyo tax reference accumulators
         let tokyoTaxablePersonNights = 0;
         let tokyoExemptPersonNights = 0;
         let tokyoUncertainRows = 0;
         let tokyoEstimatedTaxYen = 0;
 
         const auditedRows = state.rows.map(function (row, idx) {
-          const rowNum = idx + 2; // CSV line number (header = 1)
+          const rowNum = idx + 2;
           const resId = m.id ? (row[m.id] || '').trim() : ('ROW-' + rowNum);
           const rawIn = m.checkIn ? (row[m.checkIn] || '').trim() : '';
           const rawOut = m.checkOut ? (row[m.checkOut] || '').trim() : '';
           const rawGuests = m.guests ? (row[m.guests] || '').trim() : '';
-          const rawNat = m.nationality ? (row[m.nationality] || '').trim() : '';
+          const rawRes = normalizeResidenceLabel(m.residence ? (row[m.residence] || '') : '');
+          const rawNat = normalizeRegionLabel(m.nationality ? (row[m.nationality] || '') : '');
           const rawRate = m.rate ? (row[m.rate] || '').trim() : '';
           const rawRemark = remarkHeader ? (row[remarkHeader] || '').trim() : '';
 
@@ -1893,7 +1938,6 @@
 
           let inPeriodNights = 0;
           let totalStayNights = 0;
-          let crossPeriod = false;
           const nightDatesInPeriod = [];
 
           if (dtIn && dtOut && dtOut.getTime() > dtIn.getTime()) {
@@ -1905,7 +1949,6 @@
               }
             }
             if (inPeriodNights > 0 && inPeriodNights < totalStayNights) {
-              crossPeriod = true;
               warnings.push({
                 col: '宿泊期間',
                 reason: '報告期間を跨ぐ連泊です（全' + totalStayNights + '泊のうち対象期間内は' + inPeriodNights + '泊）。',
@@ -1914,7 +1957,6 @@
             }
           }
 
-          // Out-of-period rows (valid dates, 0 nights inside target 2-month window)
           if (errors.length === 0 && inPeriodNights === 0) {
             return {
               idx: idx,
@@ -1926,6 +1968,7 @@
               inPeriodNights: 0,
               guests: guestsNum,
               personNights: 0,
+              residence: rawRes || '—',
               nationality: rawNat || '—',
               rate: rateNum,
               formula: '対象期間外のため0計上',
@@ -1934,16 +1977,21 @@
             };
           }
 
-          // Nationality check ONLY for rows inside period (or with date errors)
-          if (!rawNat || /^(不明|unknown|n\/a|\?|-)$/i.test(rawNat)) {
+          // Strict 2-column validation: 住所区分 + 国籍・地域
+          if (rawRes !== '日本国内住所' && rawRes !== '国外住所') {
             errors.push({
-              col: m.nationality || '住所・国籍区分',
-              reason: '住所・国籍区分が空欄または不明です（本ツールはAIによる国籍推測を行いません）。',
-              action: '宿泊者名簿の原本を確認し、「日本国内住所」または正確な国籍名を入力してください。'
+              col: m.residence || '住所区分',
+              reason: '住所区分が未入力または不正です（値: "' + (rawRes || '未入力') + '"）。',
+              action: '「日本国内住所」または「国外住所」を指定してください。'
+            });
+          } else if (rawRes === '国外住所' && (!rawNat || /^(不明|unknown|n\/a|\?|-|日本国内住所)$/i.test(rawNat))) {
+            errors.push({
+              col: m.nationality || '国籍・地域',
+              reason: '国外住所の宿泊者ですが、国籍・地域が空欄または不明です（AIによる推測は行いません）。',
+              action: '宿泊者名簿の原本を確認し、正確な国籍・地域（例：アメリカ・中国台湾・韓国等）を入力してください。'
             });
           }
 
-          // Tokyo 2027-04+ accommodation tax check
           let tokyoTaxNote = '';
           const isTokyoApplicable = jurisdiction === 'tokyo2027' && bounds.start.getTime() >= Date.UTC(2027, 3, 1);
           if (isTokyoApplicable && errors.length === 0 && inPeriodNights > 0) {
@@ -1978,15 +2026,23 @@
 
           const status = errors.length > 0 ? 'error' : (warnings.length > 0 ? 'warn' : 'ok');
           let personNights = 0;
+          const displayNat = rawRes === '日本国内住所' ? (rawNat || '日本') : (rawNat || '（未入力）');
 
           if (errors.length === 0 && inPeriodNights > 0) {
             nightDatesInPeriod.forEach(function (d) { occupiedDateSet.add(d); });
             personNights = inPeriodNights * guestsNum;
             totalGuests += guestsNum;
             totalPersonNights += personNights;
-            if (!natMap[rawNat]) natMap[rawNat] = { guests: 0, personNights: 0 };
-            natMap[rawNat].guests += guestsNum;
-            natMap[rawNat].personNights += personNights;
+            if (rawRes === '日本国内住所') {
+              resSummary.domestic.guests += guestsNum;
+              resSummary.domestic.personNights += personNights;
+            } else {
+              resSummary.foreign.guests += guestsNum;
+              resSummary.foreign.personNights += personNights;
+              if (!natMap[displayNat]) natMap[displayNat] = { guests: 0, personNights: 0 };
+              natMap[displayNat].guests += guestsNum;
+              natMap[displayNat].personNights += personNights;
+            }
           }
 
           return {
@@ -1999,7 +2055,8 @@
             inPeriodNights: inPeriodNights,
             guests: Number.isInteger(guestsNum) ? guestsNum : 0,
             personNights: personNights,
-            nationality: rawNat || '（未入力）',
+            residence: rawRes || '（未入力）',
+            nationality: displayNat,
             rate: rateNum,
             formula: errors.length === 0
               ? (inPeriodNights + '泊 × ' + guestsNum + '人 = ' + personNights + '人泊' + (tokyoTaxNote ? ' / ' + tokyoTaxNote : ''))
@@ -2021,6 +2078,7 @@
           days: occupiedDateSet.size,
           guests: totalGuests,
           personNights: totalPersonNights,
+          resSummary: resSummary,
           natEntries: Object.keys(natMap).sort().map(function (k) {
             return { name: k, guests: natMap[k].guests, personNights: natMap[k].personNights };
           }),
@@ -2041,7 +2099,6 @@
         };
       }
 
-      // ---------- UI Rendering ----------
       function iconSvg(type) {
         if (type === 'error') {
           return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
@@ -2062,7 +2119,6 @@
         el.tokyoNoticeBanner.style.display = audit.jurisdiction === 'tokyo2027' ? 'flex' : 'none';
         el.summaryPeriodLabel.textContent = '対象期間：' + audit.bounds.label + '（報告期限：' + audit.bounds.deadline + '）';
 
-        // KPI values
         el.kpiDays.textContent = String(audit.days);
         el.kpiGuests.textContent = String(audit.guests);
         el.kpiPersonNights.textContent = String(audit.personNights);
@@ -2086,17 +2142,16 @@
 
         el.kpiSubStatus.textContent = '有効計上 ' + (audit.counts.ok + audit.counts.warn) + '件 / 要修正 ' + audit.counts.error + '件 / 期間外 ' + audit.counts.out + '件';
 
-        // Gate Banner
         if (hasErrors) {
           el.gateBanner.className = 'banner banner-vermilion';
           el.gateBanner.innerHTML = iconSvg('error') +
             '<div><strong>【確定出力ブロック中】要修正の異常行が ' + audit.counts.error + '件 あります。</strong><br>' +
-            '未確認の国籍・日付逆転・重複IDが含まれた状態では「確認済」として出力できません。下の「05 行ごとの検算根拠」から各行の「修正」ボタンを押すか、元CSVを修正して再読込してください。</div>';
+            '未入力の国籍・地域、住所区分、日付逆転、重複IDが含まれた状態では確定出力できません。下の一覧から各行の「修正」ボタンを押すか、元CSVを修正して再読込してください。</div>';
         } else if (hasUnconfirmedWarnings) {
           el.gateBanner.className = 'banner banner-ochre';
           el.gateBanner.innerHTML = iconSvg('warn') +
             '<div><strong>【目視確認待ち】境界警告（月跨ぎ宿泊・宿泊税境界等）が ' + audit.counts.warn + '件 あります。</strong><br>' +
-            '各行の検算根拠をご確認のうえ、「境界警告の目視確認を完了した」にチェックを入れると「確認済」として出力できます。</div>';
+            '各行の計算根拠をご確認のうえ、「境界警告の目視確認を完了した」にチェックを入れると確定出力できます。</div>';
         } else if (isZeroStay) {
           el.gateBanner.className = 'banner banner-moss';
           el.gateBanner.innerHTML = iconSvg('ok') +
@@ -2107,14 +2162,20 @@
             '<div><strong>【確認済】すべての有効行の検算が完了しました。</strong>下の集計サマリーを民泊制度運営システムへ転記し、控えとしてCSVまたは印刷PDFを保管してください。</div>';
         }
 
-        // Nationality Breakdown Table
+        // 1) Residence Breakdown Table (日本国内住所 vs 国外住所)
+        el.residenceTableBody.innerHTML =
+          '<tr><td>日本国内住所</td><td class="num-right tabular">' + audit.resSummary.domestic.guests + ' 人</td><td class="num-right tabular">' + audit.resSummary.domestic.personNights + ' 人泊</td></tr>' +
+          '<tr><td>国外住所</td><td class="num-right tabular">' + audit.resSummary.foreign.guests + ' 人</td><td class="num-right tabular">' + audit.resSummary.foreign.personNights + ' 人泊</td></tr>' +
+          '<tr style="background:#F7F5EF;font-weight:600;"><td>合計（② 宿泊者数と一致）</td><td class="num-right tabular">' + audit.guests + ' 人</td><td class="num-right tabular">' + audit.personNights + ' 人泊</td></tr>';
+
+        // 2) ④ Nationality / Region Breakdown Table (Foreign-resident guests ONLY — never mixed with 日本国内住所!)
         if (audit.natEntries.length === 0) {
-          el.nationalityTableBody.innerHTML = '<tr><td colspan="3" style="color:var(--ink-muted);text-align:center;">対象期間内の有効な宿泊者データはありません（0人）</td></tr>';
+          el.nationalityTableBody.innerHTML = '<tr><td colspan="3" style="color:var(--ink-muted);text-align:center;">国外住所の有効な宿泊者データはありません（0人）</td></tr>';
         } else {
           el.nationalityTableBody.innerHTML = audit.natEntries.map(function (item) {
             return '<tr><td>' + escapeHtml(item.name) + '</td><td class="num-right tabular">' + item.guests + ' 人</td><td class="num-right tabular">' + item.personNights + ' 人泊</td></tr>';
           }).join('') +
-          '<tr style="background:#F7F5EF;font-weight:600;"><td>合計</td><td class="num-right tabular">' + audit.guests + ' 人</td><td class="num-right tabular">' + audit.personNights + ' 人泊</td></tr>';
+          '<tr style="background:#F7F5EF;font-weight:600;"><td>国外住所 小計</td><td class="num-right tabular">' + audit.resSummary.foreign.guests + ' 人</td><td class="num-right tabular">' + audit.resSummary.foreign.personNights + ' 人泊</td></tr>';
         }
 
         // Tokyo Accommodation Tax Card
@@ -2133,7 +2194,6 @@
             '<p style="margin:8px 0 0;font-size:0.75rem;color:var(--ink-muted);">※ 清掃費・OTAサービス料の算入可否や端数処理は都税事務所へ確認が必要です。本試算は申告額を確定するものではありません。</p>';
         }
 
-        // Filter Counters
         el.cntAll.textContent = String(audit.counts.all);
         el.cntError.textContent = String(audit.counts.error);
         el.cntWarn.textContent = String(audit.counts.warn);
@@ -2141,13 +2201,12 @@
         el.cntOut.textContent = String(audit.counts.out);
         el.warnConfirmWrap.style.display = audit.counts.warn > 0 ? 'flex' : 'none';
 
-        // Audit Table Rows
         const visibleRows = audit.rows.filter(function (r) {
           return state.filter === 'all' || r.status === state.filter;
         });
 
         if (visibleRows.length === 0) {
-          el.auditTableBody.innerHTML = '<tr><td colspan="10" style="color:var(--ink-muted);text-align:center;padding:18px;">該当する行はありません。</td></tr>';
+          el.auditTableBody.innerHTML = '<tr><td colspan="11" style="color:var(--ink-muted);text-align:center;padding:18px;">該当する行はありません。</td></tr>';
         } else {
           el.auditTableBody.innerHTML = visibleRows.map(function (r) {
             const rowCls = r.status === 'error' ? 'row-error' : (r.status === 'warn' ? 'row-warn' : '');
@@ -2179,6 +2238,7 @@
               '<td class="num-right tabular">' + r.inPeriodNights + ' 泊</td>' +
               '<td class="num-right tabular">' + r.guests + ' 人</td>' +
               '<td class="num-right tabular">' + r.personNights + ' 人泊</td>' +
+              '<td>' + escapeHtml(r.residence) + '</td>' +
               '<td>' + escapeHtml(r.nationality) + '</td>' +
               '<td>' + detailHtml + '</td>' +
               '<td class="no-print"><button type="button" class="btn btn-sm" data-edit-idx="' + r.idx + '">修正</button></td>' +
@@ -2186,10 +2246,9 @@
           }).join('');
         }
 
-        // Export Summary Text
         const statusTag = isConfirmedReady ? '【確認済チェックシート】' : '【下書き・未確認項目あり（提出不可）】';
         const natLines = audit.natEntries.length === 0
-          ? '  ・該当なし（0人）'
+          ? '  ・国外住所の該当なし（0人）'
           : audit.natEntries.map(function (n) { return '  ・' + n.name + '：' + n.guests + ' 人'; }).join('\n');
 
         const summaryLines = [
@@ -2198,9 +2257,9 @@
           '報告対象期間：' + audit.bounds.label + '（報告期限：' + audit.bounds.deadline + '）',
           '----------------------------------------',
           '1. 届出住宅に人を宿泊させた日数：' + audit.days + ' 日',
-          '2. 宿泊者数：' + audit.guests + ' 人',
+          '2. 宿泊者数：' + audit.guests + ' 人（日本国内住所：' + audit.resSummary.domestic.guests + ' 人 ／ 国外住所：' + audit.resSummary.foreign.guests + ' 人）',
           '3. 延べ宿泊者数：' + audit.personNights + ' 人泊',
-          '4. 国籍別の宿泊者数の内訳：',
+          '4. 国籍・地域別の宿泊者数の内訳（国外住所の宿泊者）：',
           natLines,
           '----------------------------------------',
           '検算ステータス：正常 ' + audit.counts.ok + '件 / 要確認 ' + audit.counts.warn + '件 / 要修正 ' + audit.counts.error + '件',
@@ -2211,7 +2270,6 @@
         }
         el.exportSummaryPre.textContent = summaryLines.join('\n');
 
-        // Export Gate Buttons
         if (isConfirmedReady) {
           el.btnCopyLabel.textContent = '確認済サマリーをコピー';
           el.btnCsvLabel.textContent = '確認済チェックシート（CSV）を出力';
@@ -2225,8 +2283,6 @@
         }
       }
 
-      // ---------- Actions & Event Listeners ----------
-      // Tabs
       document.querySelectorAll('.nav-tab').forEach(function (tabBtn) {
         tabBtn.addEventListener('click', function () {
           const target = tabBtn.getAttribute('data-tab');
@@ -2241,7 +2297,6 @@
         });
       });
 
-      // Period / Jurisdiction / Property Code changes
       el.jurisdiction.addEventListener('change', recalculateAndRender);
       el.period.addEventListener('change', function () {
         state.warningsConfirmed = false;
@@ -2250,12 +2305,12 @@
       });
       el.propertyCode.addEventListener('input', recalculateAndRender);
 
-      // Mapping dropdowns
       [
         [el.mapId, 'id'],
         [el.mapCheckIn, 'checkIn'],
         [el.mapCheckOut, 'checkOut'],
         [el.mapGuests, 'guests'],
+        [el.mapResidence, 'residence'],
         [el.mapNationality, 'nationality'],
         [el.mapRate, 'rate']
       ].forEach(function (pair) {
@@ -2272,7 +2327,6 @@
         showToast('見出し名から列マッピングを自動設定しました');
       });
 
-      // Sample buttons
       function applySample(key) {
         const s = SAMPLES[key];
         el.period.value = s.period;
@@ -2286,7 +2340,6 @@
       document.getElementById('btnSampleZero').addEventListener('click', function () { applySample('zero'); });
       document.getElementById('btnSampleTokyo').addEventListener('click', function () { applySample('tokyo'); });
 
-      // Clear local data
       document.getElementById('btnClearData').addEventListener('click', function () {
         el.csvTextarea.value = '';
         el.csvFileInput.value = '';
@@ -2294,13 +2347,11 @@
         showToast('ブラウザメモリ内のCSVデータを完全に消去しました');
       });
 
-      // Paste apply
       document.getElementById('btnApplyPaste').addEventListener('click', function () {
         loadCsvIntoState(el.csvTextarea.value, '貼り付けCSV');
         showToast('CSVテキストを再解析しました');
       });
 
-      // File upload
       el.csvFileInput.addEventListener('change', function (evt) {
         const file = evt.target.files && evt.target.files[0];
         if (!file) return;
@@ -2314,7 +2365,6 @@
         reader.readAsText(file, 'UTF-8');
       });
 
-      // Filter chips
       document.querySelectorAll('.filter-chip').forEach(function (chip) {
         chip.addEventListener('click', function () {
           state.filter = chip.getAttribute('data-filter');
@@ -2325,13 +2375,11 @@
         });
       });
 
-      // Warning confirmation checkbox
       el.chkConfirmWarnings.addEventListener('change', function () {
         state.warningsConfirmed = el.chkConfirmWarnings.checked;
         recalculateAndRender();
       });
 
-      // Delegated row edit button
       el.auditTableBody.addEventListener('click', function (evt) {
         const btn = evt.target.closest('button[data-edit-idx]');
         if (!btn) return;
@@ -2344,7 +2392,8 @@
         el.editCheckIn.value = m.checkIn ? (row[m.checkIn] || '') : '';
         el.editCheckOut.value = m.checkOut ? (row[m.checkOut] || '') : '';
         el.editGuests.value = m.guests ? (row[m.guests] || '') : '';
-        el.editNationality.value = m.nationality ? (row[m.nationality] || '') : '';
+        el.editResidence.value = normalizeResidenceLabel(m.residence ? (row[m.residence] || '') : '') || '国外住所';
+        el.editNationality.value = normalizeRegionLabel(m.nationality ? (row[m.nationality] || '') : '');
         el.editRate.value = m.rate ? (row[m.rate] || '') : '';
         el.editModalBackdrop.classList.add('open');
       });
@@ -2364,14 +2413,14 @@
         if (m.checkIn) row[m.checkIn] = el.editCheckIn.value.trim();
         if (m.checkOut) row[m.checkOut] = el.editCheckOut.value.trim();
         if (m.guests) row[m.guests] = el.editGuests.value.trim();
-        if (m.nationality) row[m.nationality] = el.editNationality.value.trim();
+        if (m.residence) row[m.residence] = el.editResidence.value.trim();
+        if (m.nationality) row[m.nationality] = normalizeRegionLabel(el.editNationality.value.trim());
         if (m.rate) row[m.rate] = el.editRate.value.trim();
         closeEditModal();
         recalculateAndRender();
         showToast('行データを修正し、4項目を再検算しました');
       });
 
-      // Copy summary
       el.btnCopySummary.addEventListener('click', function () {
         const text = el.exportSummaryPre.textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2401,7 +2450,6 @@
         document.body.removeChild(ta);
       }
 
-      // Download audit CSV
       el.btnDownloadCsv.addEventListener('click', function () {
         const audit = state.lastAudit;
         if (!audit) return;
@@ -2418,10 +2466,12 @@
           ['届出番号', el.propertyCode.value.trim()].map(csvCell).join(','),
           ['対象期間', audit.bounds.label].map(csvCell).join(','),
           ['1_宿泊させた日数(日)', audit.days].map(csvCell).join(','),
-          ['2_宿泊者数(人)', audit.guests].map(csvCell).join(','),
+          ['2_宿泊者数_合計(人)', audit.guests].map(csvCell).join(','),
+          ['2a_うち日本国内住所(人)', audit.resSummary.domestic.guests].map(csvCell).join(','),
+          ['2b_うち国外住所(人)', audit.resSummary.foreign.guests].map(csvCell).join(','),
           ['3_延べ宿泊者数(人泊)', audit.personNights].map(csvCell).join(','),
           '',
-          ['行', '状態', '予約ID', 'チェックイン', 'チェックアウト', '期間内泊数', '人数', '延べ人泊', '住所・国籍区分', '検算根拠・警告'].map(csvCell).join(',')
+          ['行', '状態', '予約ID', 'チェックイン', 'チェックアウト', '期間内泊数', '人数', '延べ人泊', '住所区分', '国籍・地域', '検算根拠・警告'].map(csvCell).join(',')
         ];
 
         audit.rows.forEach(function (r) {
@@ -2429,7 +2479,7 @@
             r.errors.map(function (e) { return '[要修正:' + e.col + '] ' + e.reason; }),
             r.warnings.map(function (w) { return '[要確認:' + w.col + '] ' + w.reason; })
           ).join(' | ');
-          lines.push([r.rowNum, r.status, r.resId, r.rawIn, r.rawOut, r.inPeriodNights, r.guests, r.personNights, r.nationality, note].map(csvCell).join(','));
+          lines.push([r.rowNum, r.status, r.resId, r.rawIn, r.rawOut, r.inPeriodNights, r.guests, r.personNights, r.residence, r.nationality, note].map(csvCell).join(','));
         });
 
         triggerDownload('\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;', 'minpaku_check_' + audit.bounds.shortKey + '_' + prefix + '.csv');
@@ -2494,8 +2544,7 @@
       applySample('standard');
     })();
   </script>
-
-  <script>
+<script>
     (function(){
       var modal = document.getElementById('trialUpgradeModal');
       var reasonEl = document.getElementById('trialModalReason');
