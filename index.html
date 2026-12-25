@@ -3,86 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>安心予約サポート｜小さな店舗・現場の実務道具箱（30秒無料体験デモ一覧）</title>
+  <title>小さな店舗と現場の、静かな実務道具｜安心予約サポート</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #FAF8F3; color: #1C2321; font-family: "Noto Sans JP", sans-serif; line-height: 1.7; padding: 36px 18px 64px; }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    header { border-bottom: 2px solid #1C2321; padding-bottom: 20px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
-    .stamp { display: inline-block; border: 2px solid #C84B31; color: #C84B31; font-family: "Shippori Mincho", serif; font-weight: 700; padding: 2px 10px; font-size: 13px; margin-bottom: 8px; }
-    h1 { font-family: "Shippori Mincho", serif; font-size: 26px; letter-spacing: 0.02em; }
-    .sub { font-size: 14px; color: #4A5450; margin-top: 4px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
-    .card { background: #FFFFFF; border: 1px solid #D8D2C5; border-radius: 8px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
-    .tag { display: inline-block; background: #EFECE4; color: #2E3A36; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; }
-    .card h2 { word-break: keep-all; overflow-wrap: anywhere; font-size: 18px; line-height: 1.45; margin-bottom: 10px; color: #1C2321; }
-    .card p { font-size: 13.5px; color: #4A5450; margin-bottom: 16px; }
-    .price { font-size: 13px; font-weight: 700; color: #1C2321; margin-bottom: 14px; padding-top: 10px; border-top: 1px dashed #DFD9CC; }
-    .btns { display: flex; flex-direction: column; gap: 8px; }
-    .btn-demo { display: block; text-align: center; background: #1C2321; color: #FAF8F3; text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 10px; border-radius: 5px; }
-    .btn-demo:hover { background: #2f3b37; }
-    .btn-sub { display: block; text-align: center; background: #FAF8F3; color: #1C2321; border: 1px solid #C8C1B2; text-decoration: none; font-size: 12.5px; font-weight: 600; padding: 8px; border-radius: 5px; }
-    footer { margin-top: 44px; font-size: 12.5px; color: #646E6A; text-align: center; border-top: 1px solid #E2DDD2; padding-top: 20px; }
+    body {
+      background: #F9F7F2; color: #222825;
+      font-family: "Inter", "Noto Sans JP", sans-serif;
+      font-feature-settings: "palt" 1, "kern" 1;
+      line-height: 1.85; letter-spacing: 0.03em;
+      padding: 64px 24px 88px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid #D8D3C6;
+      padding-bottom: 36px; margin-bottom: 48px;
+    }
+    .eyebrow {
+      font-family: "Inter", sans-serif; font-size: 11.5px; letter-spacing: 0.14em;
+      color: #6A726D; text-transform: uppercase; margin-bottom: 14px;
+    }
+    h1 {
+      font-family: "Shippori Mincho", serif; font-weight: 500;
+      font-size: 30px; line-height: 1.45; letter-spacing: 0.06em; color: #1C2220;
+    }
+    .lead {
+      font-size: 14px; color: #4E5753; margin-top: 14px; max-width: 620px;
+    }
+    .list { display: flex; flex-direction: column; gap: 32px; }
+    .item {
+      background: #FFFFFF; border: 1px solid #E2DDD1;
+      padding: 32px 34px;
+      display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+    }
+    .num {
+      font-family: "Cormorant Garamond", serif; font-size: 15px; letter-spacing: 0.1em;
+      color: #7A7467; margin-bottom: 6px;
+    }
+    .item h2 {
+      font-family: "Shippori Mincho", serif; font-weight: 600;
+      font-size: 21px; line-height: 1.5; letter-spacing: 0.04em; margin-bottom: 10px;
+      word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .item p { font-size: 13.5px; color: #4E5753; margin-bottom: 14px; max-width: 540px; }
+    .meta { font-size: 12px; color: #6E7671; letter-spacing: 0.04em; }
+    .actions { display: flex; flex-direction: column; gap: 10px; min-width: 210px; }
+    .btn-main {
+      display: block; text-align: center; text-decoration: none;
+      padding: 11px 18px; font-size: 13px; font-weight: 500; color: #F9F7F2;
+      border-radius: 2px; letter-spacing: 0.04em;
+    }
+    .c1 { background: #36434A; }
+    .c2 { background: #2A473B; }
+    .c3 { background: #223B30; }
+    .btn-quiet {
+      display: block; text-align: center; text-decoration: none;
+      padding: 8px 14px; font-size: 12px; color: #3A423E;
+      border: 1px solid #D5CFC2; border-radius: 2px;
+    }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid #E2DDD1;
+      font-size: 12px; color: #6E7671; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: #3A423E; text-decoration: none; border-bottom: 1px solid #B8B2A6; }
+    @media (max-width: 680px) {
+      body { padding: 36px 16px 56px; }
+      h1 { font-size: 24px; }
+      .item { grid-template-columns: 1fr; padding: 24px 20px; gap: 20px; }
+      .actions { width: 100%; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <span class="stamp">登録不要・完全ローカル処理</span>
-        <h1>小さな店舗・現場の実務道具箱｜無料体験デモ一覧</h1>
-        <p class="sub">ご購入前に、お使いのパソコン・スマホのブラウザで実際の動きを30秒でお試しいただけます。</p>
-      </div>
+      <div class="eyebrow">TOOLS FOR SMALL SHOPS &amp; CRAFTSMEN</div>
+      <h1>小さな店舗と現場の、静かな実務道具</h1>
+      <p class="lead">月額のクラウド契約を増やさず、ネットにも繋がず、手元のパソコンのブラウザだけで静かに動く買い切りの道具をつくっています。まずは登録なしで、実際の画面を触ってみてください。</p>
     </header>
-    <div class="grid">
-      <article class="card">
+
+    <div class="list">
+      <article class="item">
         <div>
-          <span class="tag">民泊・ゲストハウス向け</span>
-          <h2>① 旅宿現場案内セット（日英バイリンガルPOP 3枚作成）</h2>
-          <p>外国人ゲストからの質問が多い「エアコン操作・ゴミ分別・静粛時間＆緊急連絡先」をA4/A6実寸で即作成。和紙調・取扱説明書調の2スタイル切替対応。</p>
+          <div class="num">TOOL 01  /  民泊・小さな宿</div>
+          <h2>貼るだけで伝わる「宿の案内札」3枚組</h2>
+          <p>深夜に届きがちな「エアコンのリモコンが分からない」「ゴミはどこへ？」を減らす、日英併記の案内シート。宿の雰囲気にあわせて和紙調と説明書調を切り替えられます。</p>
+          <div class="meta">A4・A6 実寸印刷  ／  ネット接続不要  ／  買い切り 2,980円</div>
         </div>
-        <div>
-          <div class="price">製品版：買い切り ¥2,980（月額0円）</div>
-          <div class="btns">
-            <a class="btn-demo" href="./ryoshuku-pop/">▶ 30秒オンライン体験デモを開く</a>
-            <a class="btn-sub" href="./ryoshuku-pop/sample-3sheets.pdf" target="_blank">無料サンプルPDF（3枚見本）を見る</a>
-            <a class="btn-sub" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank">note解説記事・購入案内へ</a>
-          </div>
-        </div>
-      </article>
-      <article class="card">
-        <div>
-          <span class="tag">住宅宿泊事業・民泊ホスト向け</span>
-          <h2>② Minpaku Report Check（定期報告4項目 自動検算）</h2>
-          <p>2か月ごとの定期報告（宿泊日数・宿泊者数・延べ人泊・国籍内訳）をCSVから自動集計。月またぎ連泊の自動振分・異常行の赤ブロック・東京2027宿泊税境界に対応。</p>
-        </div>
-        <div>
-          <div class="price">製品版：買い切り ¥1,980（月額0円）</div>
-          <div class="btns">
-            <a class="btn-demo" href="./minpaku-check/">▶ 30秒オンライン体験デモを開く</a>
-            <a class="btn-sub" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank">note解説記事・購入案内へ</a>
-          </div>
+        <div class="actions">
+          <a class="btn-main c1" href="./ryoshuku-pop/">ブラウザで触ってみる →</a>
+          <a class="btn-quiet" href="./ryoshuku-pop/sample-3sheets.pdf" target="_blank">印刷見本PDFをひらく</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank">noteの解説を読む</a>
         </div>
       </article>
-      <article class="card">
+
+      <article class="item">
         <div>
-          <span class="tag">小規模工務店・一人親方・リフォーム向け</span>
-          <h2>③ 工事写真台帳ワークシート（A4・3枚/頁＆CSV出力）</h2>
-          <p>現場写真をドラッグするだけでズレないA4工事写真台帳（3枚/頁）とExcel用CSVを作成。未入力箇所は自動で「要確認」を保持する安心設計。</p>
+          <div class="num">TOOL 02  /  住宅宿泊事業・民泊ホスト</div>
+          <h2>民泊「定期報告4項目」の検算帳</h2>
+          <p>偶数月15日の報告前に、予約CSVを入れるだけで「宿泊日数・実人数・延べ人泊・国籍内訳」を確かな計算式で集計。月またぎの連泊や、数字が合わない行だけを静かに知らせます。</p>
+          <div class="meta">東京2027宿泊税の境界試算対応  ／  外部送信なし  ／  買い切り 1,980円</div>
         </div>
+        <div class="actions">
+          <a class="btn-main c2" href="./minpaku-check/">ブラウザで触ってみる →</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank">noteの解説を読む</a>
+        </div>
+      </article>
+
+      <article class="item">
         <div>
-          <div class="price">製品版：買い切り ¥2,980（月額0円）</div>
-          <div class="btns">
-            <a class="btn-demo" href="./koji-daicho/">▶ 30秒オンライン体験デモを開く</a>
-            <a class="btn-sub" href="https://note.com/anshinyoyaku/n/ned01d136f731" target="_blank">note解説記事・購入案内へ</a>
-          </div>
+          <div class="num">TOOL 03  /  小規模工務店・一人親方・リフォーム</div>
+          <h2>エクセルでズレない「A4工事写真台帳」</h2>
+          <p>現場から戻って写真をドラッグするだけ。エクセルのように重くなって固まったり、3枚目の写真が次ページにはみ出すストレスなく、1ページ3枚組の台帳とCSVが整います。</p>
+          <div class="meta">A4・3枚組レイアウト  ／  未入力箇所の誤記防止  ／  買い切り 2,980円</div>
+        </div>
+        <div class="actions">
+          <a class="btn-main c3" href="./koji-daicho/">ブラウザで触ってみる →</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/ned01d136f731" target="_blank">noteの解説を読む</a>
         </div>
       </article>
     </div>
-    <footer>安心予約サポート｜小さな店舗の実務道具箱 — 入力データはブラウザ内でのみ処理され、外部サーバーへ一切送信されません。</footer>
+
+    <footer>
+      <span>安心予約サポート ｜ 小さな店舗の実務道具箱</span>
+      <span><a href="https://note.com/anshinyoyaku" target="_blank">note</a>　／　<a href="https://anshinyoyaku.booth.pm/" target="_blank">BOOTHショップ</a></span>
+    </footer>
   </div>
 </body>
 </html>
