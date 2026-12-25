@@ -679,6 +679,11 @@
       .form-grid, .flow-grid, .price-grid { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 680px) {
+      .seg-btn, .tab-btn, .btn { white-space: nowrap; }
+      .tabs { flex-wrap: wrap; }
+    }
+    @page { size: A4 portrait; margin: 10mm; }
     @media print {
       body { background: #FFFFFF; }
       .topbar, .nav-strip, .no-print, .toast, .footer-note { display: none !important; }
@@ -690,8 +695,10 @@
         page-break-after: always;
         break-after: page;
         border: 1px solid #999999;
-        min-height: 250mm;
-        margin: 0 0 10mm;
+        min-height: 265mm;
+        max-height: 274mm;
+        margin: 0;
+        box-sizing: border-box;
       }
       .pop-sheet:last-child { page-break-after: auto; break-after: auto; }
     }
@@ -702,34 +709,41 @@
       position: sticky; top: 0; z-index: 9998;
       background: #1C2321; color: #FAF8F3;
       border-bottom: 2px solid #C84B31;
-      padding: 10px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       font-family: "Noto Sans JP", sans-serif; font-size: 13px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.18);
     }
     .trial-sticky-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .trial-pill {
       background: #C84B31; color: #fff; font-weight: 700; font-size: 11.5px;
-      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em; white-space: nowrap;
     }
     .trial-sticky-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .trial-btn-note {
       color: #FAF8F3; text-decoration: none; border: 1px solid rgba(250,248,243,0.35);
-      padding: 6px 12px; border-radius: 5px; font-size: 12.5px; font-weight: 500;
+      padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 500; white-space: nowrap;
     }
     .trial-btn-note:hover { background: rgba(255,255,255,0.1); }
     .trial-btn-buy {
       background: #C84B31; color: #fff; text-decoration: none;
-      padding: 6px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      padding: 6px 13px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2); white-space: nowrap;
     }
     .trial-btn-buy:hover { background: #b03d25; }
-    .pop-sheet {
-      position: relative !important;
+    .trial-buy-short { display: none; }
+    @media (max-width: 640px) {
+      .trial-sticky-bar {
+        padding: 6px 10px; flex-wrap: nowrap; gap: 6px;
+      }
+      .trial-desc-text, .trial-btn-note { display: none !important; }
+      .trial-buy-full { display: none; }
+      .trial-buy-short { display: inline; }
+      .trial-btn-buy { padding: 5px 10px; font-size: 12px; }
     }
+    .pop-sheet { position: relative !important; }
     .pop-sheet::after {
-      content: "";
-      position: absolute; inset: 0; pointer-events: none; z-index: 40;
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40;
       background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22220%22%20viewBox%3D%220%200%20340%20220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-24%20170%20110)%22%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22102%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22rgba(185%2C28%2C28%2C0.16)%22%3ESAMPLE%E3%83%BB%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E7%89%88%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22600%22%20fill%3D%22rgba(185%2C28%2C28%2C0.14)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E9%80%8F%E3%81%8B%E3%81%97%E8%A7%A3%E9%99%A4%E3%83%BB%E5%85%A8%E6%A9%9F%E8%83%BD%E5%88%A9%E7%94%A8%E5%8F%AF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E");
       background-repeat: repeat;
     }
@@ -777,12 +791,12 @@
   <div class="trial-sticky-bar no-print">
     <div class="trial-sticky-left">
       <span class="trial-pill">無料体験デモ版</span>
-      <span>登録不要で操作感をお試しいただけます（施設名・型番の入力＆スタイル切替を体験可／SAMPLE透かしあり）</span>
+      <span class="trial-desc-text">登録不要で操作感をお試しいただけます（施設名・型番の入力＆スタイル切替を体験可／SAMPLE透かしあり）</span>
     </div>
     <div class="trial-sticky-actions">
-      <a class="trial-btn-note" href="./sample-3sheets.pdf" target="_blank" rel="noopener">無料サンプルPDFを見る</a>
-      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank" rel="noopener">note解説記事を読む</a>
-      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9500737" target="_blank" rel="noopener">▶ 完全版をダウンロード（買い切り ¥2,980）</a>
+      <a class="trial-btn-note" href="./sample-3sheets.pdf" target="_blank" rel="noopener">無料サンプルPDF</a>
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank" rel="noopener">note解説記事</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9500737" target="_blank" rel="noopener"><span class="trial-buy-full">▶ 完全版をダウンロード（買い切り ¥2,980）</span><span class="trial-buy-short">▶ 製品版 ¥2,980</span></a>
     </div>
   </div>
   <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
@@ -820,8 +834,7 @@
     <div class="nav-inner">
       <div class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-tab="studio" role="tab" aria-selected="true">3枚セット実寸POPサンプル</button>
-        
-        <button type="button" class="tab-btn" data-tab="qa" role="tab" aria-selected="false">日英用語集・人工復核チェック</button>
+        <button type="button" class="tab-btn" data-tab="qa" role="tab" aria-selected="false">日英用語集・印刷前チェック</button>
       </div>
       <div class="nav-meta tabular">日英2言語対応｜A4・A6実寸レイアウト</div>
     </div>
@@ -834,7 +847,7 @@
 
       <div class="deck no-print">
         <div class="deck-head">
-          <h2 class="deck-title"><span class="step-badge">設</span>スタイル切替＆施設情報のリアルタイム反映</h2>
+          <h2 class="deck-title"><span class="step-badge">01</span>デザイン切替＆施設情報のリアルタイム入力</h2>
           <button type="button" class="btn btn-primary" id="btnPrintAll">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect>
@@ -936,7 +949,7 @@
                 <text x="100" y="117" font-size="7.5" text-anchor="middle" fill="#515753">風量/自動</text>
 
                 <!-- Leader Lines & Numbered Callouts -->
-                <polyline points="74,81 154,81 154,32 168,32" fill="none" stroke="#1C201E" stroke-width="1"/>
+                <polyline points="53,70 53,64 154,64 154,32 168,32" fill="none" stroke="#1C201E" stroke-width="1.1"/>
                 <circle cx="176" cy="32" r="9" fill="#1C201E"/>
                 <text x="176" y="35.5" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
                 <text x="191" y="31" font-size="9" font-weight="700" fill="#1C201E">運転/停止</text>
@@ -948,7 +961,7 @@
                 <text x="191" y="80" font-size="9" font-weight="700" fill="#1C201E">運転切換</text>
                 <text x="191" y="90" font-size="8" fill="#515753">Cool(冷房) / Heat(暖房)</text>
 
-                <polyline points="74,114 148,114 148,124 168,124" fill="none" stroke="#1C201E" stroke-width="1"/>
+                <polyline points="53,126 53,135 154,135 154,124 168,124" fill="none" stroke="#1C201E" stroke-width="1.1"/>
                 <circle cx="176" cy="124" r="9" fill="#1C201E"/>
                 <text x="176" y="127.5" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
                 <text x="191" y="123" font-size="9" font-weight="700" fill="#1C201E">温度調整</text>
@@ -1154,112 +1167,11 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 1-PAGE SERVICE FLOW & INTAKE ==================== -->
-    <section id="panel-flow" class="panel">
-      <div class="deck">
-        <div class="deck-head">
-          <h2 class="deck-title"><span class="step-badge">流</span>固定範囲リモート制作フロー（目安：5営業日・1回完結）</h2>
-          <span class="nav-meta">アカウント連携なし・SaaS月額なし</span>
-        </div>
-        <div class="deck-body">
-          <div class="flow-grid">
-            <div class="flow-step">
-              <span class="step-badge tabular">01</span>
-              <h3>写真・型番・ルール送付</h3>
-              <p>設備写真（1〜3枚）、型番または説明書URL、伝えたい日本語ルールをお送りいただきます。旅券・氏名・暗証番号は不要です。</p>
-            </div>
-            <div class="flow-step">
-              <span class="step-badge tabular">02</span>
-              <h3>日英翻訳・実拍図解初稿</h3>
-              <p>観光庁・東京都文例とメーカー説明書を基準に、AI下書き＋人手校正で日英テキストとA4/A6レイアウト初稿を作成します。</p>
-            </div>
-            <div class="flow-step">
-              <span class="step-badge tabular">03</span>
-              <h3>オーナー様確認・1回修正</h3>
-              <p>未確認箇所（<code>要確認</code>）と表現のニュアンスをオーナー様に最終確認いただき、文字・版式を1回まで修正します。</p>
-            </div>
-            <div class="flow-step">
-              <span class="step-badge tabular">04</span>
-              <h3>印刷用PDF＋源稿納品</h3>
-              <p>自宅・コンビニ印刷対応のA4/A6 PDFと、後から文言を変えられる編集用源稿を納品します。</p>
-            </div>
-          </div>
-
-          <h3 style="font-size:0.9rem;margin:18px 0 8px;">価格テスト仮説（インタビュー検証用・市場確定価格ではありません）</h3>
-          <div class="price-grid">
-            <div class="price-card">
-              <div style="font-size:0.76rem;color:var(--ink-sub);font-weight:600;">テスト案 A｜ライト検証パック</div>
-              <div class="price-num tabular">¥4,980 <span style="font-size:0.8rem;font-weight:400;">/ 1施設（税込・仮説）</span></div>
-              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.8rem;color:var(--ink-sub);">
-                <li>現場POP 3枚（設備操作・ごみ分別・静粛/緊急連絡先）</li>
-                <li>日英2言語・A4またはA6印刷用PDF＋編集源稿</li>
-                <li>文字/版式修正 1回込み・目安5営業日</li>
-              </ul>
-            </div>
-            <div class="price-card">
-              <div style="font-size:0.76rem;color:var(--ink-sub);font-weight:600;">テスト案 B｜実拍写真ラベリング重視パック</div>
-              <div class="price-num tabular">¥9,800 <span style="font-size:0.8rem;font-weight:400;">/ 1施設（税込・仮説）</span></div>
-              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.8rem;color:var(--ink-sub);">
-                <li>テスト案Aのすべて＋実拍リモコン/給湯器への矢印引き出し線加工</li>
-                <li>施設の内装色・ロゴに合わせた配色調整＋A4/A6両サイズ同梱</li>
-                <li>※ 法的適合・事故防止の保証は含まれません</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Privacy-Guarded Intake Form Simulator -->
-      <div class="deck">
-        <div class="deck-head">
-          <h2 class="deck-title"><span class="step-badge">受</span>ヒアリング入力チェック（機密情報ブロック体験）</h2>
-          <span class="nav-meta">デモ用：送信・保存は一切行いません</span>
-        </div>
-        <div class="deck-body">
-          <div class="form-grid">
-            <div class="field">
-              <label for="intakeDevice">対象設備と型番・説明書URL</label>
-              <input type="text" id="intakeDevice" placeholder="例：ダイキン エアコン ARC478A30 / 給湯器 リンナイ">
-            </div>
-            <div class="field">
-              <label for="intakeSize">希望サイズ・貼付場所</label>
-              <select id="intakeSize">
-                <option>A4 縦（玄関・リビングのファイル収納）</option>
-                <option>A6 縦（エアコン・給湯器リモコン横へ貼付）</option>
-                <option>A4＋A6 併用</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="intakeStyle">希望テイスト</label>
-              <select id="intakeStyle">
-                <option>方向B：明快・取扱説明書エディトリアル調</option>
-                <option>方向A：温暖な旅宿・和紙しおり調</option>
-              </select>
-            </div>
-          </div>
-          <div class="field" style="margin-top:12px;">
-            <label for="intakeMemo">伝えたい日本語ルール・特記事項（試しに「暗証番号 1234」や「パスポート」と入力すると警告が出ます）</label>
-            <textarea id="intakeMemo" rows="3" placeholder="例：22時以降は洗濯機禁止、ごみは室内分別箱へ。暗証番号やゲスト氏名は入力しないでください。"></textarea>
-          </div>
-          <div id="intakeGuardMsg" class="notice notice-vermilion" style="display:none;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-            <div id="intakeGuardText"></div>
-          </div>
-          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-moss" id="btnCheckIntake">入力内容の安全チェックを実行（送信なし）</button>
-            <span class="hint" style="margin:0;">※ プロトタイプのため外部送信やアカウント作成は行いません。</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ==================== TAB 3: GLOSSARY & QA AUDIT ==================== -->
     <section id="panel-qa" class="panel">
       <div class="deck">
         <div class="deck-head">
-          <h2 class="deck-title"><span class="step-badge">語</span>日英対訳・現場POP標準用語表（人手校閲用）</h2>
+          <h2 class="deck-title"><span class="step-badge">02</span>日英対訳・現場POP標準フレーズ一覧</h2>
           <span class="nav-meta">根拠：観光庁民泊ポータル・東京都多言語文例集</span>
         </div>
         <div class="deck-body">
@@ -1290,7 +1202,7 @@
                   <td>ごみ補足</td>
                   <td>分別に迷った場合はキッチン横に置いてください</td>
                   <td>Not sure? Leave items beside the kitchen counter—our staff will sort them.</td>
-                  <td>禁止調だけでなく逃げ道を書くと誤投棄が減る（Retra等実務参照）</td>
+                  <td>禁止表現だけでなく代替案を添えると誤投棄が減ります</td>
                 </tr>
                 <tr>
                   <td>静粛配慮</td>
@@ -1312,21 +1224,21 @@
 
       <div class="deck">
         <div class="deck-head">
-          <h2 class="deck-title"><span class="step-badge">検</span>納品前 人工復核チェックリスト（全10項目）</h2>
+          <h2 class="deck-title"><span class="step-badge">03</span>印刷・掲示前の目視確認チェックリスト（全10項目）</h2>
           <span class="scope-pill tabular" id="qaProgress">確認済：0 / 10</span>
         </div>
         <div class="deck-body">
           <div class="qa-list" id="qaList">
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>1. <strong>実寸印刷確認：</strong>A4またはA6の原寸で印刷し、1m離れた距離でも見出しが3秒以内に読める。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>2. <strong>モノクロ印刷耐性：</strong>白黒印刷（または本画面のモノクロ切替）でも警告枠・アイコン・文字のコントラストが明確。</span></label>
-            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>3. <strong>スマホ縮略視認性：</strong>スマートフォン幅（390px）で確認しても文字潰れや横はみ出しがない。</span></label>
-            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>4. <strong>機器型番・説明書照合：</strong>ボタン名・矢印の位置がオーナー提供の型番/実写真と1対1で一致している（推測なし）。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>3. <strong>スマホ画面での視認性：</strong>スマートフォン幅（390px）で確認しても文字潰れや横はみ出しがない。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>4. <strong>機器型番・説明書照合：</strong>ボタン名・矢印の位置が設置機器の実物リモコン表記と一致している。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>5. <strong>安全表現の境界：</strong>ガス・火災・緊急対応について自創の手順を入れず、公式案内/メーカー原文のみ記載している。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>6. <strong>未提供情報の明示：</strong>自治体分別日や避難場所など未確認項目を勝手に入れず「要・オーナー様確認」で止めている。</span></label>
-            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>7. <strong>日英組版・断行：</strong>英語の不要な単語途中改行や日本語句読点のぶら下がり乱れがない（すべて実フォント排版）。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>7. <strong>日英組版・断行：</strong>英語の不要な単語途中改行や日本語句読点のぶら下がり乱れがない（読みやすい文字組版）。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>8. <strong>QRコード余白・読取：</strong>QR配置時は周囲4セル以上の余白を確保し、実機スマホで遷移先を確認済。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>9. <strong>個人情報ゼロ確認：</strong>パスポート番号・ゲスト氏名・予約情報・スマートロック暗証番号が含まれていない。</span></label>
-            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>10. <strong>素材権利記録：</strong>使用フォント（Noto Sans JP / Shippori Mincho：SIL OFL）および自作SVGアイコンの権利を記録済。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>10. <strong>素材権利記録：</strong>掲示場所（リモコン横・ゴミ箱上・玄関）と用紙サイズ（A4またはA6）が合っている。</span></label>
           </div>
         </div>
       </div>
@@ -1469,33 +1381,6 @@
         window.print();
       });
 
-      // Privacy guard on Intake form
-      const FORBIDDEN_RE = /(パスポート|旅券|passport|暗証番号|解錠|lock\s*code|pin\s*code|鍵番号|パスワード|password|予約番号|ゲスト氏名)/i;
-
-      function checkIntakePrivacy() {
-        const text = el.intakeMemo.value + ' ' + document.getElementById('intakeDevice').value;
-        const match = text.match(FORBIDDEN_RE);
-        if (match) {
-          el.intakeGuardMsg.style.display = 'flex';
-          el.intakeGuardText.innerHTML = '<strong>機密・個人情報ブロック：</strong>「<code>' + esc(match[0]) +
-            '</code>」に該当する語句を検出しました。本サービスでは旅券・ゲスト氏名・予約情報・暗証番号は一切お預かりしません。該当箇所を削除してからご依頼ください。';
-          return false;
-        }
-        el.intakeGuardMsg.style.display = 'none';
-        return true;
-      }
-
-      el.intakeMemo.addEventListener('input', checkIntakePrivacy);
-      document.getElementById('intakeDevice').addEventListener('input', checkIntakePrivacy);
-
-      document.getElementById('btnCheckIntake').addEventListener('click', function () {
-        if (checkIntakePrivacy()) {
-          showToast('問題ありません（禁止項目なし・デモのため送信は行いません）');
-        } else {
-          showToast('機密情報に該当する語句を削除してください');
-        }
-      });
-
       // QA Checklist counter
       function updateQaProgress() {
         const boxes = document.querySelectorAll('.qa-chk');
@@ -1526,26 +1411,26 @@
       closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
       modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
       
-    var btnPrint = document.getElementById('btnPrintAll');
-    if (btnPrint) {
-      btnPrint.addEventListener('click', function(e){
-        e.preventDefault(); e.stopImmediatePropagation();
-        window.__openTrialUpgrade('「3枚まとめて印刷 / PDF保存（透かしなし）」は製品版でご利用いただけます。下のボタンから無料サンプルPDFの印刷品質もご確認いただけます。');
-      }, true);
-    }
-    ['inQuiet','inTrashRule','inStation','inHostTel'].forEach(function(id){
-      var inp = document.getElementById(id);
-      if (inp) {
-        inp.readOnly = true;
-        inp.style.background = '#F3EFE6';
-        inp.style.cursor = 'pointer';
-        inp.title = '製品版で自由に編集できます';
-        inp.addEventListener('click', function(){
-          window.__openTrialUpgrade('体験版では「施設名」と「エアコン型番」のリアルタイム反映をお試しいただけます。ゴミ出しルール・静粛時間・最寄駅・連絡先の自由編集と透かしなし印刷は製品版で解除されます。');
-        });
+      var btnPrint = document.getElementById('btnPrintAll');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', function(e){
+          e.preventDefault(); e.stopImmediatePropagation();
+          window.__openTrialUpgrade('「3枚まとめて印刷 / PDF保存（透かしなし）」は製品版でご利用いただけます。下のボタンから無料サンプルPDFの印刷品質もご確認いただけます。');
+        }, true);
       }
-    });
-  
+      ['inQuiet','inTrashRule','inStation','inHostTel'].forEach(function(id){
+        var inp = document.getElementById(id);
+        if (inp) {
+          inp.readOnly = true;
+          inp.style.background = '#F3EFE6';
+          inp.style.cursor = 'pointer';
+          inp.title = '製品版で自由に編集できます';
+          inp.addEventListener('click', function(){
+            window.__openTrialUpgrade('体験版では「施設名」と「エアコン型番」のリアルタイム反映をお試しいただけます。ゴミ出しルール・静粛時間・最寄駅・連絡先の自由編集と透かしなし印刷は製品版で解除されます。');
+          });
+        }
+      });
+    
     })();
   </script>
 </body>

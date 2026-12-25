@@ -384,7 +384,7 @@
     margin-top: 4px; font-size: 9px; color: #555;
   }
   .hanko-boxes { display: flex; border: 1px solid #222623; font-size: 8.5px; }
-  .hanko-box { width: 15mm; text-align: center; border-right: 1px solid #222623; }
+  .hanko-box { width: 16.5mm; text-align: center; border-right: 1px solid #222623; }
   .hanko-box:last-child { border-right: none; }
   .hanko-box .hb-h { background: #F2EFE8; border-bottom: 1px solid #222623; padding: 1px 0; }
   .hanko-box .hb-b { height: 10.5mm; display: flex; align-items: center; justify-content: center; color: var(--seal); font-family: var(--font-serif); font-weight: 700; }
@@ -398,6 +398,9 @@
   .toast.show { opacity: 1; }
 
   @media (max-width: 900px) {
+    .tb-title p, .view-tab { word-break: keep-all; overflow-wrap: anywhere; }
+    .a4-info-bar { grid-template-columns: 1fr; }
+    .a4-info-bar > div { border-right: none; border-bottom: 1px solid #222623; white-space: normal; }
     .tb-inner { grid-template-columns: 1fr; }
     .tb-actions { border-left: none; border-top: 1px solid var(--rule); }
     .tb-btn { flex: 1; justify-content: center; padding: 10px 8px; }
@@ -425,34 +428,41 @@
       position: sticky; top: 0; z-index: 9998;
       background: #1C2321; color: #FAF8F3;
       border-bottom: 2px solid #C84B31;
-      padding: 10px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       font-family: "Noto Sans JP", sans-serif; font-size: 13px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.18);
     }
     .trial-sticky-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .trial-pill {
       background: #C84B31; color: #fff; font-weight: 700; font-size: 11.5px;
-      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em; white-space: nowrap;
     }
     .trial-sticky-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .trial-btn-note {
       color: #FAF8F3; text-decoration: none; border: 1px solid rgba(250,248,243,0.35);
-      padding: 6px 12px; border-radius: 5px; font-size: 12.5px; font-weight: 500;
+      padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 500; white-space: nowrap;
     }
     .trial-btn-note:hover { background: rgba(255,255,255,0.1); }
     .trial-btn-buy {
       background: #C84B31; color: #fff; text-decoration: none;
-      padding: 6px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      padding: 6px 13px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2); white-space: nowrap;
     }
     .trial-btn-buy:hover { background: #b03d25; }
-    .photo-wrap, .a4-sheet {
-      position: relative !important;
+    .trial-buy-short { display: none; }
+    @media (max-width: 640px) {
+      .trial-sticky-bar {
+        padding: 6px 10px; flex-wrap: nowrap; gap: 6px;
+      }
+      .trial-desc-text, .trial-btn-note { display: none !important; }
+      .trial-buy-full { display: none; }
+      .trial-buy-short { display: inline; }
+      .trial-btn-buy { padding: 5px 10px; font-size: 12px; }
     }
-    .photo-wrap, .a4-sheet::after {
-      content: "";
-      position: absolute; inset: 0; pointer-events: none; z-index: 40;
+    .photo-plate, .a4-sheet { position: relative !important; }
+    .photo-plate, .a4-sheet::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40;
       background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22220%22%20viewBox%3D%220%200%20340%20220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-24%20170%20110)%22%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22102%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22rgba(185%2C28%2C28%2C0.16)%22%3ESAMPLE%E3%83%BB%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E7%89%88%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22600%22%20fill%3D%22rgba(185%2C28%2C28%2C0.14)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E9%80%8F%E3%81%8B%E3%81%97%E8%A7%A3%E9%99%A4%E3%83%BB%E5%85%A8%E6%A9%9F%E8%83%BD%E5%88%A9%E7%94%A8%E5%8F%AF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E");
       background-repeat: repeat;
     }
@@ -500,12 +510,12 @@
   <div class="trial-sticky-bar no-print">
     <div class="trial-sticky-left">
       <span class="trial-pill">無料体験デモ版</span>
-      <span>登録不要で操作感をお試しいただけます（写真3枚（A4・1頁分）の編集＆プレビューまで体験可）</span>
+      <span class="trial-desc-text">登録不要で操作感をお試しいただけます（写真3枚（A4・1頁分）の編集＆プレビューまで体験可）</span>
     </div>
     <div class="trial-sticky-actions">
       
-      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/ned01d136f731" target="_blank" rel="noopener">note解説記事を読む</a>
-      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9501070" target="_blank" rel="noopener">▶ 完全版をダウンロード（買い切り ¥2,980）</a>
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/ned01d136f731" target="_blank" rel="noopener">note解説記事</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9501070" target="_blank" rel="noopener"><span class="trial-buy-full">▶ 完全版をダウンロード（買い切り ¥2,980）</span><span class="trial-buy-short">▶ 製品版 ¥2,980</span></a>
     </div>
   </div>
   <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
@@ -530,7 +540,7 @@
       <div class="yacho-seal">写真<br>台帳</div>
       <div class="tb-title">
         <h1>工事写真台帳</h1>
-        <p>小規模工班向け・現場写真整理＆A4印刷ワークシート</p>
+        <p>小規模工務店・一人親方向け｜現場写真整理＆A4台帳ワークシート</p>
       </div>
     </div>
     <div class="tb-actions">
@@ -543,7 +553,7 @@
 
 <div class="container">
   <div class="notice-line">
-    <div><strong>対象範囲：</strong>民間リフォーム・下請け工班の簡易台帳用（<strong>公共工事の電子納品・電子小黒板基準には非対応</strong>）。未入力・未照合の項目は黄色「要確認」で停止表示します。</div>
+    <div><strong>対象範囲：</strong>民間リフォーム・小規模工事の簡易台帳用（<strong>公共工事の電子納品・電子小黒板基準には非対応</strong>）。未入力・未照合の項目は黄色「要確認」で停止表示します。</div>
     <div class="notice-tag">完全ローカル処理・外部送信ゼロ</div>
   </div>
 
@@ -575,7 +585,7 @@
           <input id="metaProject" type="text" value="世田谷区 302号室 内装改修工事（架空）">
         </div>
         <div class="meta-cell">
-          <label>請負者・工班名</label>
+          <label>施工者・会社名</label>
           <input id="metaContractor" type="text" value="株式会社 緑川内装工業">
         </div>
         <div class="meta-cell">
@@ -737,7 +747,7 @@ function renderEdit() {
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span class="row-no">写真 No.${String(idx + 1).padStart(2, "0")}</span>
             <span class="status-mark ${warn ? 'warn' : 'ok'}">${warn ? '要確認' : '確認済'}</span>
-            ${rec.note && warn ? `<span style="font-size:11.5px;color:var(--amber-ink);">${esc(rec.note)}</span>` : ''}
+            <span class="row-head-note" style="font-size:11.5px;color:var(--amber-ink);display:${rec.note && warn ? 'inline' : 'none'};">${esc(rec.note || '')}</span>
           </div>
           <div class="row-ops">
             <button type="button" class="op-btn" data-act="up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>上へ</button>
@@ -850,10 +860,10 @@ function renderPrint() {
       </div>
       <div>${entriesHtml || '<div style="padding:40px;text-align:center;border:1px solid #222623;color:#666;">写真データがありません</div>'}</div>
       <div class="a4-foot">
-        <div>※ 民間・小規模工班向け簡易台帳（公共工事の電子納品・電子小黒板基準には非対応）</div>
+        <div>※ 民間リフォーム・小規模工事向け簡易台帳（公共工事の電子納品・電子小黒板基準には非対応）</div>
         <div class="hanko-boxes">
           <div class="hanko-box"><div class="hb-h">監督員</div><div class="hb-b"></div></div>
-          <div class="hanko-box"><div class="hb-h">現場代理</div><div class="hb-b"></div></div>
+          <div class="hanko-box"><div class="hb-h">現場代理人</div><div class="hb-b"></div></div>
           <div class="hanko-box"><div class="hb-h">担当</div><div class="hb-b">検</div></div>
         </div>
       </div>
@@ -867,20 +877,50 @@ elList.addEventListener("input", (e) => {
   const idx = Number(t.dataset.idx);
   const field = t.dataset.field;
   if (Number.isNaN(idx) || !field) return;
-  records[idx][field] = t.value;
+  const rec = records[idx];
+  rec[field] = t.value;
+  if (["trade","location","date","actualDim"].includes(field) && !rec[field].trim()) {
+    rec.reviewed = false;
+  }
   updateStats();
   const card = t.closest(".ledger-row");
   if (card) {
-    const warn = isNeedsReview(records[idx]);
+    const warn = isNeedsReview(rec);
     card.classList.toggle("needs-review", warn);
     const mark = card.querySelector(".status-mark");
     if (mark) {
       mark.className = "status-mark " + (warn ? "warn" : "ok");
       mark.textContent = warn ? "要確認" : "確認済";
     }
+    const headNote = card.querySelector(".row-head-note");
+    if (headNote) {
+      headNote.textContent = rec.note || "";
+      headNote.style.display = (warn && rec.note) ? "inline" : "none";
+    }
+    const kbs = card.querySelectorAll(".kokuban .kb-v");
+    if (kbs.length === 4) {
+      kbs[0].textContent = rec.trade || "未入力";
+      kbs[1].textContent = rec.location || "要確認";
+      kbs[2].textContent = formatDateDisplay(rec.date);
+      kbs[3].textContent = rec.actualDim || "要確認";
+    }
+    const stampBtn = card.querySelector(".stamp-toggle");
+    if (stampBtn) {
+      stampBtn.classList.toggle("stamped", !!rec.reviewed);
+      const sp = stampBtn.querySelector("span:last-child");
+      if (sp) sp.textContent = rec.reviewed ? "目視照合・工種確認済（クリックで解除）" : "目視照合・工種確認を完了する（押印）";
+    }
     const wrap = t.closest(".r-cell");
     if (wrap && ["trade","location","date","actualDim"].includes(field)) {
-      wrap.classList.toggle("missing", !records[idx][field]);
+      const isEmpty = !rec[field].trim();
+      wrap.classList.toggle("missing", isEmpty);
+      const lbl = wrap.querySelector("label");
+      const flag = lbl ? lbl.querySelector(".req-flag") : null;
+      if (isEmpty && lbl && !flag) {
+        lbl.insertAdjacentHTML("beforeend", '<span class="req-flag">要確認</span>');
+      } else if (!isEmpty && flag) {
+        flag.remove();
+      }
     }
   }
   if (activeTab === "print") renderPrint();
@@ -896,9 +936,15 @@ elList.addEventListener("click", (e) => {
     renderEdit();
     showToast(`工種を「${btn.dataset.val}」に設定しました`);
   } else if (act === "toggleReview") {
-    records[idx].reviewed = !records[idx].reviewed;
+    const r = records[idx];
+    if (!r.reviewed && (!r.trade.trim() || !r.location.trim() || !r.date.trim() || !r.actualDim.trim())) {
+      showToast("工種・施工箇所・撮影日・実測寸法をすべて入力してから押印してください");
+      return;
+    }
+    r.reviewed = !r.reviewed;
     renderEdit();
-    showToast(records[idx].reviewed ? "目視確認を押印しました" : "確認を解除しました");
+    if (activeTab === "print") renderPrint();
+    showToast(r.reviewed ? "目視確認を押印しました" : "確認を解除しました");
   } else if (act === "up" && idx > 0) {
     [records[idx - 1], records[idx]] = [records[idx], records[idx - 1]];
     renderEdit();
@@ -1037,39 +1083,39 @@ renderEdit();
       closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
       modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
       
-    ['btnPrintA4','btnExportCsv'].forEach(function(id){
-      var b = document.getElementById(id);
-      if (b) {
-        b.addEventListener('click', function(e){
-          e.preventDefault(); e.stopImmediatePropagation();
-          window.__openTrialUpgrade('SAMPLE透かしなしのA4台帳印刷（PDF保存）およびExcel用CSV書き出しは、製品版（買い切り ¥2,980）でご利用いただけます。');
+      ['btnPrintA4','btnExportCsv'].forEach(function(id){
+        var b = document.getElementById(id);
+        if (b) {
+          b.addEventListener('click', function(e){
+            e.preventDefault(); e.stopImmediatePropagation();
+            window.__openTrialUpgrade('SAMPLE透かしなしのA4台帳印刷（PDF保存）およびExcel用CSV書き出しは、製品版（買い切り ¥2,980）でご利用いただけます。');
+          }, true);
+        }
+      });
+      var dz = document.getElementById('dropzone');
+      var fi = document.getElementById('fileInput');
+      if (dz) {
+        dz.addEventListener('drop', function(e){
+          var cards = document.querySelectorAll('.ledger-row').length;
+          var incoming = (e.dataTransfer && e.dataTransfer.files) ? e.dataTransfer.files.length : 0;
+          if (cards + incoming > 3) {
+            e.preventDefault(); e.stopImmediatePropagation();
+            window.__openTrialUpgrade('無料体験版では合計3枚（A4・1ページ分）までお試しいただけます（※一度「全消去」を押すとご自身の写真3枚で試せます）。枚数無制限版は製品版をご利用ください。');
+          }
         }, true);
       }
-    });
-    var dz = document.getElementById('dropzone');
-    var fi = document.getElementById('fileInput');
-    if (dz) {
-      dz.addEventListener('drop', function(e){
-        var cards = document.querySelectorAll('.ledger-row').length;
-        var incoming = (e.dataTransfer && e.dataTransfer.files) ? e.dataTransfer.files.length : 0;
-        if (cards + incoming > 3) {
-          e.preventDefault(); e.stopImmediatePropagation();
-          window.__openTrialUpgrade('無料体験版では合計3枚（A4・1ページ分）までお試しいただけます（※一度「全消去」を押すとご自身の写真3枚で試せます）。枚数無制限版は製品版をご利用ください。');
-        }
-      }, true);
-    }
-    if (fi) {
-      fi.addEventListener('change', function(e){
-        var cards = document.querySelectorAll('.ledger-row').length;
-        var incoming = e.target.files ? e.target.files.length : 0;
-        if (cards + incoming > 3) {
-          e.preventDefault(); e.stopImmediatePropagation();
-          e.target.value = '';
-          window.__openTrialUpgrade('無料体験版では合計3枚（A4・1ページ分）までお試しいただけます（※一度「全消去」を押すとご自身の写真3枚で試せます）。枚数無制限版は製品版をご利用ください。');
-        }
-      }, true);
-    }
-  
+      if (fi) {
+        fi.addEventListener('change', function(e){
+          var cards = document.querySelectorAll('.ledger-row').length;
+          var incoming = e.target.files ? e.target.files.length : 0;
+          if (cards + incoming > 3) {
+            e.preventDefault(); e.stopImmediatePropagation();
+            e.target.value = '';
+            window.__openTrialUpgrade('無料体験版では合計3枚（A4・1ページ分）までお試しいただけます（※一度「全消去」を押すとご自身の写真3枚で試せます）。枚数無制限版は製品版をご利用ください。');
+          }
+        }, true);
+      }
+    
     })();
   </script>
 </body>

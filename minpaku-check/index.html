@@ -775,6 +775,8 @@
     }
 
     @media (max-width: 640px) {
+      .nav-tabs { flex-wrap: wrap; }
+      .nav-tab { font-size: 12px; padding: 8px 10px; }
       .masthead-inner, .nav-inner, .container {
         padding-left: 14px;
         padding-right: 14px;
@@ -832,34 +834,41 @@
       position: sticky; top: 0; z-index: 9998;
       background: #1C2321; color: #FAF8F3;
       border-bottom: 2px solid #C84B31;
-      padding: 10px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
       font-family: "Noto Sans JP", sans-serif; font-size: 13px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.18);
     }
     .trial-sticky-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .trial-pill {
       background: #C84B31; color: #fff; font-weight: 700; font-size: 11.5px;
-      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 4px; letter-spacing: 0.04em; white-space: nowrap;
     }
     .trial-sticky-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .trial-btn-note {
       color: #FAF8F3; text-decoration: none; border: 1px solid rgba(250,248,243,0.35);
-      padding: 6px 12px; border-radius: 5px; font-size: 12.5px; font-weight: 500;
+      padding: 5px 11px; border-radius: 5px; font-size: 12px; font-weight: 500; white-space: nowrap;
     }
     .trial-btn-note:hover { background: rgba(255,255,255,0.1); }
     .trial-btn-buy {
       background: #C84B31; color: #fff; text-decoration: none;
-      padding: 6px 14px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      padding: 6px 13px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2); white-space: nowrap;
     }
     .trial-btn-buy:hover { background: #b03d25; }
-    #exportSummaryPre {
-      position: relative !important;
+    .trial-buy-short { display: none; }
+    @media (max-width: 640px) {
+      .trial-sticky-bar {
+        padding: 6px 10px; flex-wrap: nowrap; gap: 6px;
+      }
+      .trial-desc-text, .trial-btn-note { display: none !important; }
+      .trial-buy-full { display: none; }
+      .trial-buy-short { display: inline; }
+      .trial-btn-buy { padding: 5px 10px; font-size: 12px; }
     }
+    #exportSummaryPre { position: relative !important; }
     #exportSummaryPre::after {
-      content: "";
-      position: absolute; inset: 0; pointer-events: none; z-index: 40;
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40;
       background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22340%22%20height%3D%22220%22%20viewBox%3D%220%200%20340%20220%22%3E%0A%20%20%20%20%20%20%3Cg%20transform%3D%22rotate(-24%20170%20110)%22%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22102%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22rgba(185%2C28%2C28%2C0.16)%22%3ESAMPLE%E3%83%BB%E7%84%A1%E6%96%99%E4%BD%93%E9%A8%93%E7%89%88%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22170%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22600%22%20fill%3D%22rgba(185%2C28%2C28%2C0.14)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E9%80%8F%E3%81%8B%E3%81%97%E8%A7%A3%E9%99%A4%E3%83%BB%E5%85%A8%E6%A9%9F%E8%83%BD%E5%88%A9%E7%94%A8%E5%8F%AF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%2Fsvg%3E");
       background-repeat: repeat;
     }
@@ -907,12 +916,12 @@
   <div class="trial-sticky-bar no-print">
     <div class="trial-sticky-left">
       <span class="trial-pill">無料体験デモ版</span>
-      <span>登録不要で操作感をお試しいただけます（全サンプル検算＆ご自身のCSV先頭3件まで体験可）</span>
+      <span class="trial-desc-text">登録不要で操作感をお試しいただけます（全サンプル検算＆ご自身のCSV先頭3件まで体験可）</span>
     </div>
     <div class="trial-sticky-actions">
       
-      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank" rel="noopener">note解説記事を読む</a>
-      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9500985" target="_blank" rel="noopener">▶ 完全版をダウンロード（買い切り ¥1,980）</a>
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank" rel="noopener">note解説記事</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9500985" target="_blank" rel="noopener"><span class="trial-buy-full">▶ 完全版をダウンロード（買い切り ¥1,980）</span><span class="trial-buy-short">▶ 製品版 ¥1,980</span></a>
     </div>
   </div>
   <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
@@ -1019,9 +1028,9 @@
         <div class="sheet-header">
           <div class="sheet-title-wrap">
             <span class="step-code tabular">02</span>
-            <h2 class="sheet-title">予約CSVの読込・脱敏サンプル選択</h2>
+            <h2 class="sheet-title">予約CSVの読込・匿名化サンプル選択</h2>
           </div>
-          <span class="sheet-note">実名・旅券番号を含まない脱敏CSVを推奨（検出時は自動除外）</span>
+          <span class="sheet-note">氏名・旅券番号を含まないCSVを推奨（検出時は自動で読込除外）</span>
         </div>
         <div class="sheet-body">
           <div class="btn-row" style="margin-bottom: 12px;">
@@ -1183,7 +1192,7 @@
         <div class="sheet-header">
           <div class="sheet-title-wrap">
             <span class="step-code tabular">05</span>
-            <h2 class="sheet-title">逐行検算根拠・異常アラート一覧</h2>
+            <h2 class="sheet-title">行ごとの検算根拠・異常アラート一覧</h2>
           </div>
           <span class="sheet-note">異常行は「対象列・理由・次の対応」を明示し、その場で修正して再検算できます</span>
         </div>
@@ -2044,7 +2053,7 @@
           el.gateBanner.className = 'banner banner-vermilion';
           el.gateBanner.innerHTML = iconSvg('error') +
             '<div><strong>【確定出力ブロック中】要修正の異常行が ' + audit.counts.error + '件 あります。</strong><br>' +
-            '未確認の国籍・日付逆転・重複IDが含まれた状態では「確認済」として出力できません。下の「05 逐行検算根拠」から各行の「修正」ボタンを押すか、元CSVを修正して再読込してください。</div>';
+            '未確認の国籍・日付逆転・重複IDが含まれた状態では「確認済」として出力できません。下の「05 行ごとの検算根拠」から各行の「修正」ボタンを押すか、元CSVを修正して再読込してください。</div>';
         } else if (hasUnconfirmedWarnings) {
           el.gateBanner.className = 'banner banner-ochre';
           el.gateBanner.innerHTML = iconSvg('warn') +
@@ -2460,48 +2469,48 @@
       closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
       modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
       
-    ['btnCopySummary','btnDownloadCsv','btnPrintPdf'].forEach(function(id){
-      var b = document.getElementById(id);
-      if (b) {
-        b.addEventListener('click', function(e){
-          e.preventDefault(); e.stopImmediatePropagation();
-          window.__openTrialUpgrade('転記用サマリーのコピー・検算控えCSVダウンロード・PDF印刷は製品版（買い切り ¥1,980）でご利用いただけます。');
+      ['btnCopySummary','btnDownloadCsv','btnPrintPdf'].forEach(function(id){
+        var b = document.getElementById(id);
+        if (b) {
+          b.addEventListener('click', function(e){
+            e.preventDefault(); e.stopImmediatePropagation();
+            window.__openTrialUpgrade('転記用サマリーのコピー・検算控えCSVダウンロード・PDF印刷は製品版（買い切り ¥1,980）でご利用いただけます。');
+          }, true);
+        }
+      });
+      function capCsvText(raw) {
+        var lines = String(raw || '').split(/\r?\n/).filter(function(l){ return l.trim() !== ''; });
+        if (lines.length > 4) {
+          setTimeout(function(){
+            window.__openTrialUpgrade('ご自身のCSVデータを読み込みました（無料体験版のため先頭3件のみ検算しています）。全件一括検算は製品版（買い切り ¥1,980）でご利用いただけます。');
+          }, 150);
+          return lines.slice(0, 4).join('\n');
+        }
+        return raw;
+      }
+      var pasteBtn = document.getElementById('btnApplyPaste');
+      var csvTa = document.getElementById('csvTextarea');
+      if (pasteBtn && csvTa) {
+        pasteBtn.addEventListener('click', function(){
+          csvTa.value = capCsvText(csvTa.value);
         }, true);
       }
-    });
-    function capCsvText(raw) {
-      var lines = String(raw || '').split(/\r?\n/).filter(function(l){ return l.trim() !== ''; });
-      if (lines.length > 4) {
-        setTimeout(function(){
-          window.__openTrialUpgrade('ご自身のCSVデータを読み込みました（無料体験版のため先頭3件のみ検算しています）。全件一括検算は製品版（買い切り ¥1,980）でご利用いただけます。');
-        }, 150);
-        return lines.slice(0, 4).join('\n');
+      var fileInp = document.getElementById('csvFileInput');
+      if (fileInp) {
+        fileInp.addEventListener('change', function(evt){
+          var f = evt.target.files && evt.target.files[0];
+          if (!f) return;
+          evt.preventDefault(); evt.stopImmediatePropagation();
+          var r = new FileReader();
+          r.onload = function(ev){
+            var capped = capCsvText(String(ev.target.result || ''));
+            if (csvTa) csvTa.value = capped;
+            if (pasteBtn) pasteBtn.click();
+          };
+          r.readAsText(f, 'UTF-8');
+        }, true);
       }
-      return raw;
-    }
-    var pasteBtn = document.getElementById('btnApplyPaste');
-    var csvTa = document.getElementById('csvTextarea');
-    if (pasteBtn && csvTa) {
-      pasteBtn.addEventListener('click', function(){
-        csvTa.value = capCsvText(csvTa.value);
-      }, true);
-    }
-    var fileInp = document.getElementById('csvFileInput');
-    if (fileInp) {
-      fileInp.addEventListener('change', function(evt){
-        var f = evt.target.files && evt.target.files[0];
-        if (!f) return;
-        evt.preventDefault(); evt.stopImmediatePropagation();
-        var r = new FileReader();
-        r.onload = function(ev){
-          var capped = capCsvText(String(ev.target.result || ''));
-          if (csvTa) csvTa.value = capped;
-          if (pasteBtn) pasteBtn.click();
-        };
-        r.readAsText(f, 'UTF-8');
-      }, true);
-    }
-  
+    
     })();
   </script>
 </body>
