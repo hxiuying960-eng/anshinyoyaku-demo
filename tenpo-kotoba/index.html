@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店舗のことばと案内 v2｜原価率・価格改定と四語テーブルカードの道具箱</title>
+  <style>
+    :root {
+      --washi: #FAF7F1;
+      --washi-deep: #F2ECE1;
+      --gofun: #FFFFFF;
+      --sumi: #23201D;
+      --sumi-soft: #433E39;
+      --nibi: #6B645B;
+      --rule: #DFD7C8;
+      --rule-strong: #C8Beae;
+
+      /* Rich Japanese Culinary Palette */
+      --bengara: #A64B33;       /* 弁柄・赤陶：主色・原価注意 */
+      --bengara-deep: #8A3B26;
+      --bengara-soft: #FCEFEA;
+      --bengara-line: #E6BFB3;
+
+      --aiiro: #294354;         /* 藍鉄：四語カード・知性 */
+      --aiiro-deep: #1D313E;
+      --aiiro-soft: #EEF3F6;
+      --aiiro-line: #C3D3DC;
+
+      --tokiwa: #2F5D48;        /* 常盤緑・老竹：健全粗利・LINE接客 */
+      --tokiwa-soft: #ECF4F0;
+      --tokiwa-line: #BCD6C9;
+
+      --kohaku: #A87022;        /* 琥珀・芥子：境界注意・装飾アクセント */
+      --kohaku-soft: #FCF5E7;
+      --kohaku-line: #E5CFA6;
+
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "MS PMincho", Georgia, serif;
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "Consolas", "MS Gothic", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--washi);
+      background-image: radial-gradient(rgba(166, 75, 51, 0.035) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--sumi);
+      font-family: var(--font-sans);
+      line-height: 1.72;
+      letter-spacing: 0.02em;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-serif { font-family: var(--font-serif); }
+    .hidden { display: none !important; }
+
+    /* Artisan 4-color top ribbon */
+    .noren-stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--bengara) 0%, var(--bengara) 40%, var(--kohaku) 40%, var(--kohaku) 62%, var(--tokiwa) 62%, var(--tokiwa) 82%, var(--aiiro) 82%, var(--aiiro) 100%);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background: rgba(253, 251, 247, 0.96);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .container {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0 12px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .hanko {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--bengara);
+      background: var(--bengara-soft);
+      color: var(--bengara);
+      border-radius: 4px;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .site-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--sumi);
+      line-height: 1.35;
+    }
+    .site-sub {
+      font-size: 11.5px;
+      color: var(--nibi);
+      margin-top: 2px;
+    }
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--tokiwa);
+      background: var(--tokiwa-soft);
+      border: 1px solid var(--tokiwa-line);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--tokiwa);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-item {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 14px 11px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--nibi);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      border-radius: 6px 6px 0 0;
+    }
+    .nav-item:hover {
+      color: var(--sumi);
+      background: rgba(166, 75, 51, 0.04);
+    }
+    .nav-item.active[data-tab="cost_calc"] {
+      color: var(--bengara);
+      font-weight: 600;
+      border-bottom-color: var(--bengara);
+      background: rgba(166, 75, 51, 0.055);
+    }
+    .nav-item.active[data-tab="table_card"] {
+      color: var(--aiiro);
+      font-weight: 600;
+      border-bottom-color: var(--aiiro);
+      background: rgba(41, 67, 84, 0.055);
+    }
+    .nav-item.active[data-tab="line_gbp"] {
+      color: var(--tokiwa);
+      font-weight: 600;
+      border-bottom-color: var(--tokiwa);
+      background: rgba(47, 93, 72, 0.055);
+    }
+
+    /* Main Workspace */
+    main.workspace {
+      flex: 1;
+      padding-top: 30px;
+      padding-bottom: 48px;
+    }
+    .tab-panel > * + * { margin-top: 26px; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 3px;
+      margin-bottom: 7px;
+    }
+    .kicker-bengara { color: var(--bengara); background: var(--bengara-soft); border: 1px solid var(--bengara-line); }
+    .kicker-aiiro { color: var(--aiiro); background: var(--aiiro-soft); border: 1px solid var(--aiiro-line); }
+    .kicker-tokiwa { color: var(--tokiwa); background: var(--tokiwa-soft); border: 1px solid var(--tokiwa-line); }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--sumi);
+      line-height: 1.4;
+    }
+    .sec-desc {
+      font-size: 13px;
+      color: var(--nibi);
+      max-width: 680px;
+      margin-top: 6px;
+      line-height: 1.75;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--gofun);
+      color: var(--sumi);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--sumi); background: var(--washi); }
+    .btn-bengara { background: var(--bengara); border-color: var(--bengara); color: #FFFFFF; }
+    .btn-bengara:hover { background: var(--bengara-deep); border-color: var(--bengara-deep); color: #FFFFFF; }
+    .btn-bengara-outline { background: var(--gofun); border-color: var(--bengara); color: var(--bengara); }
+    .btn-bengara-outline:hover { background: var(--bengara-soft); }
+    .btn-aiiro { background: var(--aiiro); border-color: var(--aiiro); color: #FFFFFF; }
+    .btn-aiiro:hover { background: var(--aiiro-deep); border-color: var(--aiiro-deep); color: #FFFFFF; }
+    .btn-tokiwa { background: var(--tokiwa); border-color: var(--tokiwa); color: #FFFFFF; }
+    .btn-tokiwa:hover { background: #244938; border-color: #244938; color: #FFFFFF; }
+    .link-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bengara);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .link-btn.aiiro { color: var(--aiiro); }
+    .link-btn.tokiwa { color: var(--tokiwa); }
+
+    /* KPI Summary Strip (Rich Color Contrast) */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--gofun);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--bengara);
+      border-radius: 7px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(35, 32, 29, 0.03);
+    }
+    .kpi-card.tone-tokiwa { border-left-color: var(--tokiwa); background: linear-gradient(180deg, #FFFFFF 0%, #F6FAF8 100%); }
+    .kpi-card.tone-kohaku { border-left-color: var(--kohaku); background: linear-gradient(180deg, #FFFFFF 0%, #FDF9F0 100%); }
+    .kpi-card.tone-bengara { border-left-color: var(--bengara); background: linear-gradient(180deg, #FFFFFF 0%, #FDF5F2 100%); }
+    .kpi-card.tone-aiiro { border-left-color: var(--aiiro); background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FA 100%); }
+    .kpi-label { font-size: 11.5px; color: var(--nibi); font-weight: 500; }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 600;
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+      color: var(--sumi);
+    }
+    .kpi-note { font-size: 11px; color: var(--nibi); margin-top: 3px; }
+
+    /* Cards & Inputs */
+    .card-panel {
+      background: var(--gofun);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(35, 32, 29, 0.03);
+    }
+    .field-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sumi-soft);
+      margin-bottom: 5px;
+    }
+    .input-calm {
+      width: 100%;
+      background: #FDFCF9;
+      border: 1px solid #D8D0C2;
+      border-radius: 5px;
+      padding: 8px 11px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--sumi);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-calm:focus {
+      outline: none;
+      border-color: var(--bengara);
+      box-shadow: 0 0 0 2px rgba(166, 75, 51, 0.12);
+      background: #FFFFFF;
+    }
+
+    /* Cost Table */
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 18px;
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+    }
+    .ledger-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .ledger-table th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 11.5px;
+      color: var(--nibi);
+      background: #F8F4EC;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 9px 8px;
+      white-space: nowrap;
+    }
+    .ledger-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #ECE6DA;
+      vertical-align: middle;
+    }
+    .ledger-table tr:hover td { background: #FCF9F4; }
+    .in-name { width: 158px; }
+    .in-num { width: 78px; text-align: right; }
+    .in-pack { width: 66px; text-align: right; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-alert {
+      background: var(--bengara-soft);
+      color: var(--bengara);
+      border: 1px solid var(--bengara-line);
+    }
+    .pill-ok {
+      background: var(--tokiwa-soft);
+      color: var(--tokiwa);
+      border: 1px solid var(--tokiwa-line);
+    }
+    .pill-plus {
+      background: var(--aiiro-soft);
+      color: var(--aiiro);
+      border: 1px solid var(--aiiro-line);
+      font-weight: 500;
+    }
+    .del-btn {
+      appearance: none;
+      background: none;
+      border: 1px solid transparent;
+      color: var(--nibi);
+      font-size: 11.5px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .del-btn:hover { color: var(--bengara); border-color: var(--bengara-line); background: var(--bengara-soft); }
+
+    .disclaimer-box {
+      margin-top: 14px;
+      padding: 10px 13px;
+      background: #F9F5ED;
+      border-left: 3px solid var(--kohaku);
+      border-radius: 4px;
+      font-size: 11.5px;
+      color: var(--sumi-soft);
+      line-height: 1.68;
+    }
+
+    /* Split Grids */
+    .split-7-5 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .split-5-7 {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .preview-caption {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--nibi);
+      font-weight: 500;
+    }
+
+    /* Stationery Printable Frames */
+    .stationery-frame {
+      background: #FFFEFC;
+      border: 1px solid #D5CCBC;
+      border-radius: 4px;
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(35, 32, 29, 0.03), 0 14px 32px -14px rgba(35, 32, 29, 0.10);
+    }
+    .a4-inner-border {
+      border: 1.5px solid #B59C7B;
+      padding: 4px;
+    }
+    .a4-inner-line {
+      border: 1px solid #E5DDD0;
+      padding: 28px 32px;
+    }
+    .notice-heading-wrap {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #E3DBD0;
+      position: relative;
+    }
+    .notice-heading-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      color: var(--bengara);
+      margin-bottom: 4px;
+    }
+    .notice-heading {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--sumi);
+    }
+    .notice-textarea {
+      width: 100%;
+      margin-top: 20px;
+      background: transparent;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 2.05;
+      letter-spacing: 0.03em;
+      color: var(--sumi);
+      resize: vertical;
+    }
+    .notice-textarea:focus { outline: none; }
+    .print-only-notice { display: none; }
+
+    /* Instagram Card */
+    .ig-card {
+      background: var(--gofun);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .ig-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid #EAE4D8;
+      margin-bottom: 12px;
+    }
+    .ig-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bengara-soft);
+      border: 1px solid var(--bengara-line);
+      color: var(--bengara);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ig-textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--sumi);
+      resize: vertical;
+    }
+    .ig-textarea:focus { outline: none; }
+
+    /* Tab 01: 4-Language Table Card */
+    .double-rule { border: 1.5px solid #8E9CA5; padding: 4px; }
+    .double-rule-inner { border: 1px solid #D9E0E4; padding: 26px 28px; }
+    .tc-head {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tc-welcome {
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      color: var(--aiiro);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .tc-shop {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--sumi);
+      margin: 5px 0 4px;
+    }
+    .tc-sub { font-size: 11.5px; color: var(--nibi); }
+    .tc-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #EAE4D9;
+    }
+    .tc-item:last-child { border-bottom: none; }
+    .tc-jp-row {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      margin-bottom: 6px;
+    }
+    .tc-num {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--bengara);
+      background: var(--bengara-soft);
+      padding: 1px 6px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .tc-jp-text {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--sumi);
+    }
+    .tc-langs {
+      padding-left: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--sumi-soft);
+    }
+    .lang-tag {
+      display: inline-block;
+      width: 44px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 0 5px;
+      border-radius: 3px;
+      margin-right: 7px;
+      text-align: center;
+    }
+    .lt-en { background: var(--aiiro-soft); color: var(--aiiro); }
+    .lt-zh { background: var(--kohaku-soft); color: var(--kohaku); }
+    .lt-ko { background: var(--tokiwa-soft); color: var(--tokiwa); }
+    .tc-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #EAE4D8;
+      margin-top: 14px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--aiiro);
+    }
+
+    /* Tab 03: LINE & Google Maps */
+    .line-stage {
+      background: #DFECE4;
+      border: 1px solid var(--tokiwa-line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .line-bubble {
+      background: #FFFFFF;
+      border-radius: 12px 12px 12px 3px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      line-height: 1.72;
+      color: var(--sumi);
+      white-space: pre-wrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      margin-bottom: 12px;
+    }
+    .rich-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #FDFCF9;
+      border: 1px solid var(--rule-strong);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .rm-cell {
+      padding: 11px 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 500;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      color: var(--sumi);
+    }
+    .rm-cell:nth-child(3n) { border-right: none; }
+    .rm-cell:nth-child(n+4) { border-bottom: none; }
+    .rm-cell.primary { background: var(--tokiwa); color: #FFFFFF; font-weight: 600; }
+
+    .gbp-card {
+      background: var(--gofun);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .mono-out {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* Footer & Toast */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      background: #F6F1E7;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--nibi);
+      line-height: 1.8;
+    }
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: var(--sumi);
+      color: #FAF7F1;
+      font-size: 12.5px;
+      padding: 9px 18px;
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Responsive Mobile (375px zero horizontal overflow!) */
+    @media (max-width: 920px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+      .field-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .split-7-5, .split-5-7, .split-6-6 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .site-title { font-size: 16.5px; }
+      .sec-title { font-size: 19px; }
+      .field-grid-4, .field-grid-2 { grid-template-columns: 1fr; }
+      .card-panel { padding: 16px 14px; }
+      .stationery-frame { padding: 10px; }
+      .a4-inner-line, .double-rule-inner { padding: 18px 14px; }
+      .tc-langs { padding-left: 0; }
+      .nav-item { padding: 9px 10px; font-size: 12px; }
+    }
+
+    /* Print Stylesheet (A4 Notice / A5 Table Card clean output) */
+    @media print {
+      .noren-stripe, .site-header, .site-footer, .no-print, .toast-box { display: none !important; }
+      body { background: #FFFFFF !important; background-image: none !important; }
+      main.workspace, .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .split-7-5, .split-5-7 { display: block !important; }
+      .stationery-frame.print-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+      }
+      .notice-textarea { display: none !important; }
+      .print-only-notice {
+        display: block !important;
+        margin-top: 22px;
+        font-family: var(--font-serif);
+        font-size: 15px;
+        line-height: 2.15;
+        white-space: pre-wrap;
+        color: #000000;
+      }
+    }
+  </style>
+
+  <style id="trial-guard-style">
+    .trial-sticky-bar {
+      position: sticky; top: 0; z-index: 9998;
+      background: #8E3F2A; color: #FAF7F2;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+      padding: 8px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; font-weight: 400; letter-spacing: 0.03em;
+    }
+    .trial-sticky-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .trial-pill {
+      border: 1px solid rgba(250,247,242,0.5); color: #FAF7F2; font-weight: 600; font-size: 11px;
+      padding: 2px 9px; border-radius: 2px; letter-spacing: 0.06em; white-space: nowrap;
+    }
+    .trial-sticky-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .trial-btn-note {
+      color: #F4ECE4; text-decoration: none; border-bottom: 1px solid rgba(244,236,228,0.48);
+      padding: 3px 2px; font-size: 12px; white-space: nowrap;
+    }
+    .trial-btn-note:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+    .trial-btn-buy {
+      background: #FAF7F2; color: #7C3320; text-decoration: none;
+      padding: 5px 14px; border-radius: 3px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .trial-btn-buy:hover { background: #FFFFFF; }
+    .trial-buy-short { display: none; }
+    @media (max-width: 640px) {
+      .trial-sticky-bar { padding: 6px 12px; flex-wrap: nowrap; gap: 8px; }
+      .trial-desc-text, .trial-btn-note { display: none !important; }
+      .trial-buy-full { display: none; }
+      .trial-buy-short { display: inline; }
+      .trial-btn-buy { padding: 4px 10px; font-size: 11.5px; }
+    }
+    .print-sheet, #printAreaTableCard, #printAreaA4Notice { position: relative !important; }
+    #printAreaTableCard::after, #printAreaA4Notice::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22230%22%20viewBox%3D%220%200%20360%20230%22%3E%3Cg%20transform%3D%22rotate(-22%20180%20115)%22%3E%3Ctext%20x%3D%22180%22%20y%3D%22105%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2221%22%20font-weight%3D%22500%22%20letter-spacing%3D%223%22%20fill%3D%22rgba(142%2C63%2C42%2C0.13)%22%3E%E8%A6%8B%E6%9C%AC%20%E3%83%BB%20%E3%81%8A%E8%A9%A6%E3%81%97%E7%94%BB%E9%9D%A2%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2211%22%20fill%3D%22rgba(142%2C63%2C42%2C0.12)%22%3E%E8%A3%BD%E5%93%81%E7%89%88%E3%81%A7%E3%81%AF%E9%80%8F%E3%81%8B%E3%81%97%E3%81%8C%E6%B6%88%E3%81%88%E3%80%81%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E6%A9%9F%E8%83%BD%E3%82%92%E3%81%8A%E4%BD%BF%E3%81%84%E3%81%84%E3%81%9F%E3%81%A0%E3%81%91%E3%81%BE%E3%81%99%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      background-repeat: repeat;
+    }
+    .trial-modal-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(28,24,22,0.52);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .trial-modal-backdrop.open { display: flex; }
+    .trial-modal {
+      background: #FAF8F4; color: #26211E; max-width: 460px; width: 100%;
+      border: 1px solid #DDD4C7; border-radius: 4px;
+      padding: 28px 28px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.16);
+    }
+    .trial-modal h3 {
+      margin: 0 0 12px; font-size: 18.5px; font-weight: 600; line-height: 1.5; letter-spacing: 0.04em;
+    }
+    .trial-modal p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.8; color: #4E4540; }
+    .trial-modal ul { margin: 0 0 22px; padding-left: 18px; font-size: 13px; line-height: 1.85; color: #2F2925; }
+    .trial-modal-btns { display: flex; flex-direction: column; gap: 10px; }
+    .trial-modal-primary {
+      display: block; text-align: center; background: #A64B33; color: #FAF7F2;
+      text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 11px 16px; border-radius: 3px;
+    }
+    .trial-modal-secondary {
+      display: block; text-align: center; background: transparent; color: #26211E;
+      text-decoration: none; font-weight: 500; font-size: 12.5px; padding: 9px 14px; border-radius: 3px;
+      border: 1px solid #CFC5B7;
+    }
+    .trial-modal-close {
+      background: transparent; border: none; color: #6E655E; font-size: 12px;
+      cursor: pointer; padding: 6px; margin-top: 4px;
+    }
+    @media print {
+      .trial-sticky-bar, .trial-modal-backdrop { display: none !important; }
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: 99999; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22230%22%20viewBox%3D%220%200%20360%20230%22%3E%3Cg%20transform%3D%22rotate(-22%20180%20115)%22%3E%3Ctext%20x%3D%22180%22%20y%3D%22105%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2221%22%20font-weight%3D%22500%22%20letter-spacing%3D%223%22%20fill%3D%22rgba(142%2C63%2C42%2C0.15)%22%3E%E8%A6%8B%E6%9C%AC%20%E3%83%BB%20%E3%81%8A%E8%A9%A6%E3%81%97%E7%94%BB%E9%9D%A2%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        background-repeat: repeat;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="trial-sticky-bar no-print">
+    <div class="trial-sticky-left">
+      <span class="trial-pill">無料お試し</span>
+      <span class="trial-desc-text">原価率・宅配手数料の試算、A4「価格改定のお知らせ」、四語テーブルカードの切替をそのままお試しいただけます</span>
+    </div>
+    <div class="trial-sticky-actions">
+      <a class="trial-btn-note" href="./sample-a4-notice.pdf" target="_blank" rel="noopener">A4印刷見本PDF</a>
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku" target="_blank" rel="noopener">noteの解説を読む</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9519351" target="_blank" rel="noopener"><span class="trial-buy-full">製品版を見る（買い切り ¥1,980） →</span><span class="trial-buy-short">製品版 ¥1,980 →</span></a>
+    </div>
+  </div>
+  <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
+    <div class="trial-modal">
+      <h3>製品版のご案内（買い切り ¥1,980 ・ 月額料金なし）</h3>
+      <p id="trialModalReason">お試し画面では紙面に「見本」の透かしが入り、印刷・CSV保存に鍵がかかっています。</p>
+      <ul>
+        <li>透かしなしで A4「価格改定のお知らせ」と A5「四語ご案内カード」をきれいに印刷・PDF保存できます</li>
+        <li>メニューの原価・宅配粗利の一覧をエクセル用 CSV（BOMつきUTF-8）で書き出せます</li>
+        <li>ネット接続不要・外部送信ゼロで、手元のパソコンだけでずっと使えます</li>
+      </ul>
+      <div class="trial-modal-btns">
+        <a class="trial-modal-primary" href="https://anshinyoyaku.booth.pm/items/9519351" target="_blank" rel="noopener">BOOTHで製品版を受け取る（¥1,980） →</a>
+        <a class="trial-modal-secondary" href="https://note.com/anshinyoyaku" target="_blank" rel="noopener">noteで詳しい使い方を読む</a>
+        <a class="trial-modal-secondary" href="./sample-a4-notice.pdf" target="_blank" rel="noopener">A4「価格改定のお知らせ」見本PDFをひらく</a>
+        <button type="button" class="trial-modal-close" id="trialModalCloseBtn">お試し画面にもどる</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="noren-stripe no-print"></div>
+
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-row">
+          <span class="hanko" aria-hidden="true">整</span>
+          <div>
+            <h1 class="site-title">店舗のことばと案内 v2</h1>
+            <p class="site-sub">飲食店・個人店のための原価見直し・価格改定ポスター・四語テーブルカード道具箱</p>
+          </div>
+        </div>
+        <span class="offline-pill"><span class="offline-dot"></span>オフライン動作・外部送信ゼロ</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主要メニュー">
+        <button type="button" data-tab="cost_calc" class="nav-item active">02｜原価帳簿・価格改定</button>
+        <button type="button" data-tab="table_card" class="nav-item">01｜四語ご案内カード（A5）</button>
+        <button type="button" data-tab="line_gbp" class="nav-item">03｜LINE・Googleマップ接客</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace container">
+
+    <!-- ==================== TAB 02 (DEFAULT FIRST SCREEN): 原価帳簿・価格改定 ==================== -->
+    <section id="tab-cost_calc" class="tab-panel">
+      <div class="sec-head no-print">
+        <div>
+          <span class="sec-kicker kicker-bengara">02 — Cost Ledger &amp; Price Revision</span>
+          <h2 class="sec-title">一皿ごとの原価を静かに見直し、誠実な言葉で伝える</h2>
+          <p class="sec-desc">
+            食材原価・包材費・デリバリー手数料から実質粗利をその場で算出します。常連のお客様にも気持ちが伝わる敬語の A4「価格改定のお知らせ」と Instagram 投稿文が同時に整います。
+          </p>
+        </div>
+        <div class="btn-row">
+          <button id="btnAddDish" type="button" class="btn btn-bengara-outline">＋ 品目を追加</button>
+          <button id="btnExportCostCsv" type="button" class="btn btn-bengara">原価表 CSV 書き出し</button>
+        </div>
+      </div>
+
+      <!-- Rich Color Summary KPI Cards -->
+      <div class="kpi-strip no-print tabular-nums">
+        <div id="kpiAvgCard" class="kpi-card tone-tokiwa">
+          <div class="kpi-label">登録メニューの平均店内原価率</div>
+          <div id="kpiAvgRatio" class="kpi-val">—</div>
+          <div id="kpiAvgNote" class="kpi-note">目安：30%〜35%以内</div>
+        </div>
+        <div id="kpiDelivCard" class="kpi-card tone-kohaku">
+          <div class="kpi-label">宅配（手数料・包材差引後）最小粗利</div>
+          <div id="kpiMinDeliv" class="kpi-val">—</div>
+          <div id="kpiDelivNote" class="kpi-note">手数料率を変えると即時再計算します</div>
+        </div>
+        <div class="kpi-card tone-aiiro">
+          <div class="kpi-label">店内価格 ＋100円改定時の平均原価率</div>
+          <div id="kpiPlus100" class="kpi-val">—</div>
+          <div class="kpi-note">1皿あたり＋100円見直した場合の試算</div>
+        </div>
+      </div>
+
+      <!-- Cost Ledger Table -->
+      <div class="card-panel no-print">
+        <div class="field-grid-4">
+          <div>
+            <label for="cShopName" class="field-label">店舗名（貼り紙へ自動反映）</label>
+            <input id="cShopName" type="text" value="麺処 さくら" class="input-calm" />
+          </div>
+          <div>
+            <label for="cEffectiveDate" class="field-label">価格改定日</label>
+            <input id="cEffectiveDate" type="date" value="2027-02-01" class="input-calm tabular-nums" />
+          </div>
+          <div>
+            <label for="cDeliveryFee" class="field-label">デリバリー手数料（%）</label>
+            <input id="cDeliveryFee" type="number" min="0" max="60" step="1" value="35" class="input-calm tabular-nums" />
+          </div>
+          <div>
+            <label for="cPurchaseDate" class="field-label">仕入単価の確認日</label>
+            <input id="cPurchaseDate" type="date" value="2026-12-26" class="input-calm tabular-nums" />
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="ledger-table tabular-nums">
+            <thead>
+              <tr>
+                <th>品目名</th>
+                <th>食材原価(円)</th>
+                <th>包材(円)</th>
+                <th>店内売価(円)</th>
+                <th>宅配売価(円)</th>
+                <th>店内原価率 ／ 粗利</th>
+                <th>宅配実質粗利</th>
+                <th>＋100円改定試算</th>
+                <th style="text-align:right;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="dishTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="disclaimer-box">
+          ※ 原価率 35% 超、または宅配実質粗利 200 円未満の品目は赤陶色（弁柄色）で注意表示します。人件費・光熱費・廃棄ロスは含まない参考試算です。<br />
+          ※ 原価試算・店頭掲示作成の補助であり、消費税区分（軽減税率8%／標準税率10%）や総額表示の最終確認は店舗ご自身または税理士等にてご確認ください。
+        </div>
+      </div>
+
+      <!-- A4 Shop Price Revision Poster + Instagram Notice -->
+      <div class="split-7-5">
+        <div>
+          <div class="preview-bar no-print">
+            <span class="preview-caption">店頭掲示プレビュー（A4 実寸印刷イメージ）</span>
+            <div class="btn-row">
+              <button id="btnCopyA4Notice" type="button" class="link-btn">文面をコピー</button>
+              <button id="btnPrintA4Notice" type="button" class="btn btn-bengara" style="padding:6px 13px;font-size:12px;">A4 印刷 ／ PDF保存</button>
+            </div>
+          </div>
+          <div class="stationery-frame print-sheet">
+            <div class="a4-inner-border">
+              <div class="a4-inner-line">
+                <div class="notice-heading-wrap">
+                  <div class="notice-heading-kicker">NOTICE OF PRICE REVISION</div>
+                  <h3 class="notice-heading">価格改定のお知らせ</h3>
+                </div>
+                <textarea id="a4NoticeText" rows="10" class="notice-textarea"></textarea>
+                <div id="a4NoticePrintMirror" class="print-only-notice"></div>
+                <div class="no-print" style="margin-top:12px;padding-top:10px;border-top:1px solid #EAE3D5;font-size:11.5px;color:var(--nibi);">
+                  文面は直接クリックして書き換えられます。印刷前に改定日と店舗名をご確認ください。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print">
+          <div class="preview-bar">
+            <span class="preview-caption">Instagram ・ SNS お知らせ文面</span>
+            <button id="btnCopyIgNotice" type="button" class="link-btn">文面をコピー</button>
+          </div>
+          <div class="ig-card">
+            <div class="ig-head">
+              <div class="ig-avatar">店</div>
+              <div>
+                <div id="igHandlePreview" style="font-size:13px;font-weight:600;">麺処 さくら</div>
+                <div style="font-size:11px;color:var(--nibi);">SNS 投稿用テキスト（編集可）</div>
+              </div>
+            </div>
+            <textarea id="igNoticeText" rows="10" class="ig-textarea"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 01: 四語ご案内テーブルカード (A5) ==================== -->
+    <section id="tab-table_card" class="tab-panel hidden">
+      <div class="sec-head no-print">
+        <div>
+          <span class="sec-kicker kicker-aiiro">01 — Four-Language Table Card</span>
+          <h2 class="sec-title">お客様に角を立てず伝える、四語テーブルカード</h2>
+          <p class="sec-desc">
+            お通し・現金会計・ワンドリンク制・撮影マナーなど、日本の飲食店ならではのルールを「禁止」ではなく「丁寧なご案内」として日・英・中・韓の四語で整えます。そのまま A5 印刷して卓上へ置けます。
+          </p>
+        </div>
+        <button id="btnPrintTableCard" type="button" class="btn btn-aiiro">A5 印刷 ／ PDF保存</button>
+      </div>
+
+      <div class="split-5-7">
+        <div class="card-panel no-print">
+          <h3 class="font-serif" style="font-size:15px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:14px;">店舗ルールの設定</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label for="tcShopName" class="field-label">店名</label>
+              <input id="tcShopName" type="text" value="炭火と季節料理 かもめ" class="input-calm" />
+            </div>
+            <div class="field-grid-2">
+              <div>
+                <label for="tcOtoshi" class="field-label">お通し・席料（税込・円）</label>
+                <input id="tcOtoshi" type="number" min="0" step="50" value="450" placeholder="なしの場合は空欄" class="input-calm tabular-nums" />
+              </div>
+              <div>
+                <label for="tcPayment" class="field-label">お支払い方法</label>
+                <select id="tcPayment" class="input-calm">
+                  <option value="cash_only">現金のみ</option>
+                  <option value="cash_card">現金・クレジットカード</option>
+                  <option value="all">現金・カード・電子決済</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="check-list">
+            <div style="font-size:11.5px;color:var(--nibi);font-weight:500;">表示する項目（チェックを外した項目は印字されません）</div>
+            <label class="check-row"><input id="tcOneDrink" type="checkbox" checked /><span>ワンドリンク制のご案内</span></label>
+            <label class="check-row"><input id="tcNoPhoto" type="checkbox" checked /><span>店内撮影時のご配慮</span></label>
+            <label class="check-row"><input id="tcLateRule" type="checkbox" /><span>ご予約15分遅刻時のご連絡</span></label>
+          </div>
+
+          <div class="disclaimer-box" style="border-left-color:var(--aiiro);">
+            料金や条件を勝手に創作することはありません。印刷前に金額（総額表示）と表記をご確認ください。
+          </div>
+        </div>
+
+        <div>
+          <div class="preview-bar no-print">
+            <span class="preview-caption">卓上仕上がりプレビュー（A5 判イメージ）</span>
+          </div>
+          <div class="stationery-frame print-sheet">
+            <div class="double-rule">
+              <div id="tableCardPreview" class="double-rule-inner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 03: LINE & Googleマップ接客文面 ==================== -->
+    <section id="tab-line_gbp" class="tab-panel hidden">
+      <div class="sec-head no-print">
+        <div>
+          <span class="sec-kicker kicker-tokiwa">03 — LINE &amp; Google Maps Hospitality</span>
+          <h2 class="sec-title">はじめてのお客様に安心感を届ける、LINE と地図の接客文面</h2>
+          <p class="sec-desc">
+            友だち追加時の丁寧なあいさつ、リッチメニュー6分割案、Google マップの最新情報とクチコミ返信文面を一括で整えます。外部アカウントへの自動接続や無断投稿は行いません。
+          </p>
+        </div>
+        <button id="btnGenerateLineGbp" type="button" class="btn btn-tokiwa">文面を更新する</button>
+      </div>
+
+      <div class="card-panel field-grid-2">
+        <div>
+          <label for="lgShop" class="field-label">店舗名</label>
+          <input id="lgShop" type="text" value="洋食とワイン こもれび" class="input-calm" />
+        </div>
+        <div>
+          <label for="lgHours" class="field-label">営業時間・定休日</label>
+          <input id="lgHours" type="text" value="11:30〜14:30 ／ 17:30〜22:00（毎週水曜定休）" class="input-calm" />
+        </div>
+        <div>
+          <label for="lgBooking" class="field-label">ご予約方法</label>
+          <input id="lgBooking" type="text" value="LINEトークまたはお電話にて承ります" class="input-calm" />
+        </div>
+        <div>
+          <label for="lgTopic" class="field-label">今週のお知らせ（季節メニュー・お席の空き状況など）</label>
+          <input id="lgTopic" type="text" value="季節野菜と国産牛の煮込みハンバーグが始まりました。平日の夜はまだゆったりお席のご案内が可能です。" class="input-calm" />
+        </div>
+      </div>
+
+      <div class="split-6-6">
+        <div>
+          <div class="preview-bar">
+            <span class="font-serif" style="font-size:14.5px;font-weight:600;">LINE 公式アカウント｜お客様画面イメージ</span>
+            <button id="btnCopyLinePack" type="button" class="link-btn tokiwa">LINE文面一式をコピー</button>
+          </div>
+          <div class="line-stage">
+            <div id="lineBubblePreview" class="line-bubble"></div>
+            <div class="rich-menu-grid">
+              <div class="rm-cell primary">ご予約</div>
+              <div class="rm-cell">お品書き・料金</div>
+              <div class="rm-cell">アクセス・時間</div>
+              <div class="rm-cell">よくあるご質問</div>
+              <div class="rm-cell">季節のおすすめ</div>
+              <div class="rm-cell">お問い合わせ</div>
+            </div>
+          </div>
+          <textarea id="linePackOutput" rows="8" class="input-calm mono-out"></textarea>
+        </div>
+
+        <div>
+          <div class="preview-bar">
+            <span class="font-serif" style="font-size:14.5px;font-weight:600;">Google マップ｜最新情報・クチコミ返信案</span>
+            <button id="btnCopyGbpPack" type="button" class="link-btn tokiwa">地図文面一式をコピー</button>
+          </div>
+          <div class="gbp-card">
+            <div style="padding-bottom:13px;border-bottom:1px solid #EAE4D8;margin-bottom:13px;">
+              <div style="font-size:11.5px;color:var(--tokiwa);font-weight:600;margin-bottom:5px;">店主からの最新情報（プレビュー）</div>
+              <p id="gbpPostPreview" style="font-size:12.5px;line-height:1.75;white-space:pre-wrap;"></p>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--nibi);font-weight:600;margin-bottom:5px;">温かいクチコミへの丁寧な返信例</div>
+              <p id="gbpReplyPreview" style="font-size:12.5px;line-height:1.75;"></p>
+            </div>
+          </div>
+          <textarea id="gbpPackOutput" rows="8" class="input-calm mono-out"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer no-print">
+    原価試算・店頭掲示作成の補助であり、消費税区分（軽減税率8%／標準税率10%）や総額表示の最終確認は店舗ご自身または税理士等にてご確認ください。<br />
+    入力データは手元のブラウザ内のみで処理され、外部サーバーへ送信されません（初期表示の店名・数値はサンプルです）。
+  </footer>
+
+  <div id="toastBox" class="toast-box no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+
+      let dishes = [
+        { name: '醤油ラーメン', cost: 290, pack: 45, dinePrice: 880, delivPrice: 1280 },
+        { name: '特製チャーシュー麺', cost: 430, pack: 50, dinePrice: 1100, delivPrice: 1480 },
+        { name: '自家製焼き餃子（5個）', cost: 145, pack: 35, dinePrice: 450, delivPrice: 620 }
+      ];
+
+      function toast(msg) {
+        const box = $('toastBox');
+        const el = document.createElement('div');
+        el.className = 'toast-msg';
+        el.textContent = msg;
+        box.innerHTML = '';
+        box.appendChild(el);
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.remove(), 2400);
+      }
+
+      async function copyText(text, msg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            toast(msg);
+            return;
+          }
+        } catch (e) {}
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(msg);
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function formatJpDate(iso) {
+        if (!iso) return '〇〇年〇月〇日（要確認）';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return parts[0] + '年' + Number(parts[1]) + '月' + Number(parts[2]) + '日';
+      }
+
+      function switchTab(tabName) {
+        ['cost_calc', 'table_card', 'line_gbp'].forEach((t) => {
+          $('tab-' + t).classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function syncPrintMirror() {
+        $('a4NoticePrintMirror').textContent = $('a4NoticeText').value;
+      }
+
+      // ---------- 02: Cost Ledger & Price Notice ----------
+      function renderDishTable() {
+        const tbody = $('dishTableBody');
+        tbody.innerHTML = '';
+        const feePct = Number($('cDeliveryFee').value) || 0;
+
+        let validRatioSum = 0;
+        let validPlusRatioSum = 0;
+        let validDineCount = 0;
+        let minDelivNet = null;
+
+        dishes.forEach((d, idx) => {
+          const cost = d.cost === '' ? null : Number(d.cost);
+          const pack = d.pack === '' ? 0 : Number(d.pack);
+          const dine = d.dinePrice === '' ? null : Number(d.dinePrice);
+          const deliv = d.delivPrice === '' ? null : Number(d.delivPrice);
+
+          let dineCell = '<span style="color:var(--nibi);">未確認</span>';
+          let plus100Cell = '<span style="color:var(--nibi);">未確認</span>';
+          if (cost !== null && dine !== null && dine > 0) {
+            const ratio = (cost / dine) * 100;
+            const profit = dine - cost;
+            const alert = ratio > 35;
+            dineCell = '<span class="status-pill ' + (alert ? 'pill-alert' : 'pill-ok') + '">' + ratio.toFixed(1) + '% ／ ¥' + profit.toLocaleString() + '</span>';
+            const newProfit = dine + 100 - cost;
+            const newRatio = (cost / (dine + 100)) * 100;
+            plus100Cell = '<span class="status-pill pill-plus">' + newRatio.toFixed(1) + '% ／ ¥' + newProfit.toLocaleString() + '</span>';
+            validRatioSum += ratio;
+            validPlusRatioSum += newRatio;
+            validDineCount++;
+          }
+
+          let delivCell = '<span style="color:var(--nibi);">未確認</span>';
+          if (cost !== null && deliv !== null && deliv > 0) {
+            const net = Math.round(deliv * (1 - feePct / 100) - cost - pack);
+            const alert = net < 200;
+            delivCell = '<span class="status-pill ' + (alert ? 'pill-alert' : 'pill-ok') + '">¥' + net.toLocaleString() + '</span>';
+            if (minDelivNet === null || net < minDelivNet) minDelivNet = net;
+          }
+
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><input data-idx="' + idx + '" data-key="name" type="text" value="' + esc(d.name) + '" class="dish-in input-calm in-name" /></td>' +
+            '<td><input data-idx="' + idx + '" data-key="cost" type="number" value="' + esc(d.cost) + '" class="dish-in input-calm in-num" /></td>' +
+            '<td><input data-idx="' + idx + '" data-key="pack" type="number" value="' + esc(d.pack) + '" class="dish-in input-calm in-pack" /></td>' +
+            '<td><input data-idx="' + idx + '" data-key="dinePrice" type="number" value="' + esc(d.dinePrice) + '" class="dish-in input-calm in-num" /></td>' +
+            '<td><input data-idx="' + idx + '" data-key="delivPrice" type="number" value="' + esc(d.delivPrice) + '" class="dish-in input-calm in-num" /></td>' +
+            '<td>' + dineCell + '</td>' +
+            '<td>' + delivCell + '</td>' +
+            '<td>' + plus100Cell + '</td>' +
+            '<td style="text-align:right;"><button type="button" data-del-dish="' + idx + '" class="del-btn">削除</button></td>';
+          tbody.appendChild(tr);
+        });
+
+        if (validDineCount > 0) {
+          const avg = validRatioSum / validDineCount;
+          const avgPlus = validPlusRatioSum / validDineCount;
+          $('kpiAvgRatio').textContent = avg.toFixed(1) + '%';
+          $('kpiAvgCard').className = 'kpi-card ' + (avg > 35 ? 'tone-bengara' : 'tone-tokiwa');
+          $('kpiAvgNote').textContent = avg > 35 ? '35%を超えています（価格見直し推奨）' : '目安の35%以内に収まっています';
+          $('kpiPlus100').textContent = avgPlus.toFixed(1) + '%';
+        } else {
+          $('kpiAvgRatio').textContent = '未確認';
+          $('kpiPlus100').textContent = '未確認';
+        }
+
+        if (minDelivNet !== null) {
+          $('kpiMinDeliv').textContent = '¥' + minDelivNet.toLocaleString();
+          $('kpiDelivCard').className = 'kpi-card ' + (minDelivNet < 200 ? 'tone-bengara' : 'tone-kohaku');
+          $('kpiDelivNote').textContent = minDelivNet < 200 ? '手数料 ' + feePct + '% 差引後に粗利200円未満の品目あり' : '手数料 ' + feePct + '%・包材費を差引後の最小粗利';
+        } else {
+          $('kpiMinDeliv').textContent = '未確認';
+        }
+
+        updatePriceNotices();
+      }
+
+      function updatePriceNotices() {
+        const shop = $('cShopName').value.trim() || '当店';
+        const effJp = formatJpDate($('cEffectiveDate').value);
+        $('igHandlePreview').textContent = shop;
+
+        $('a4NoticeText').value = [
+          '平素より' + shop + 'をご愛顧いただき、心より御礼申し上げます。',
+          '',
+          '昨今の原材料費および包材・光熱費の上昇を受け、当店でも現行価格の維持に努めてまいりましたが、これまで通りの品質と味を守り続けるため、やむを得ず価格を見直す運びとなりました。',
+          '',
+          'つきましては、' + effJp + 'より一部メニューの価格を改定させていただきます。',
+          'これからも一皿一皿を変わらず丁寧にお作りしてまいりますので、何卒ご理解賜りますようお願い申し上げます。',
+          '',
+          '　　　　　　　　　　　　　　　　　　　　' + shop + '　店主敬白'
+        ].join('\n');
+
+        $('igNoticeText').value = [
+          'いつも' + shop + 'へ足を運んでくださり、ありがとうございます。',
+          '原材料費などの上昇に伴い、' + effJp + 'より一部メニューの価格を改定させていただくこととなりました。',
+          'これからも一杯・一皿を変わらず丁寧にお作りしてまいります。今後ともどうぞよろしくお願いいたします。',
+          '#価格改定のお知らせ #いつもありがとうございます'
+        ].join('\n\n');
+
+        syncPrintMirror();
+      }
+
+      function exportCostCsv() {
+        const feePct = Number($('cDeliveryFee').value) || 0;
+        const pDate = $('cPurchaseDate').value || '未確認';
+        const rows = [['品目名', '食材原価(円)', '包材(円)', '店内売価(円)', '店内原価率(%)', '店内粗利(円)', '宅配売価(円)', '宅配手数料(' + feePct + '%)後粗利(円)', '仕入確認日']];
+        dishes.forEach((d) => {
+          const cost = d.cost === '' ? null : Number(d.cost);
+          const pack = d.pack === '' ? 0 : Number(d.pack);
+          const dine = d.dinePrice === '' ? null : Number(d.dinePrice);
+          const deliv = d.delivPrice === '' ? null : Number(d.delivPrice);
+          const ratio = cost !== null && dine ? ((cost / dine) * 100).toFixed(1) : '未確認';
+          const profit = cost !== null && dine ? (dine - cost) : '未確認';
+          const net = cost !== null && deliv ? Math.round(deliv * (1 - feePct / 100) - cost - pack) : '未確認';
+          rows.push([d.name || '未確認', cost ?? '未確認', pack, dine ?? '未確認', ratio, profit, deliv ?? '未確認', net, pDate]);
+        });
+        const csv = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'tenpo_genka_check.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast('原価試算 CSV を書き出しました');
+      }
+
+      // ---------- 01: Four-Language Table Card (JP / EN / ZH / KO Guest Output) ----------
+      const ZH_PAY_CASH = '\u7ed3\u8d26\u4ec5\u652f\u6301\u73b0\u91d1\u652f\u4ed8\uff0c\u656c\u8bf7\u8c05\u89e3\u3002';
+      const ZH_PAY_CARD = '\u652f\u6301\u73b0\u91d1\u53ca\u5e38\u89c1\u4fe1\u7528\u5361\u652f\u4ed8\u3002';
+      const ZH_PAY_ALL  = '\u652f\u6301\u73b0\u91d1\u3001\u4fe1\u7528\u5361\u53ca\u5e38\u89c1\u7535\u5b50\u652f\u4ed8\u3002';
+      const ZH_OTOSHI_1 = '\u6bcf\u4f4d\u6536\u53d6 ';
+      const ZH_OTOSHI_2 = ' \u65e5\u5143\u5e2d\u6599\uff08\u542b\u4e00\u4efd\u65f6\u4ee4\u5c0f\u83dc\uff09\u3002';
+      const ZH_DRINK    = '\u656c\u8bf7\u6bcf\u4f4d\u5ba2\u4eba\u81f3\u5c11\u70b9\u9009\u4e00\u676f\u996e\u54c1\u3002';
+      const ZH_PHOTO    = '\u62cd\u7167\u65f6\u8bf7\u7559\u610f\u907f\u5f00\u5176\u4ed6\u5ba2\u4eba\u4e0e\u5e97\u5458\u9762\u90e8\u3002';
+      const ZH_LATE     = '\u5982\u9884\u7ea6\u8fdf\u5230\u8d85\u8fc7 15 \u5206\u949f\uff0c\u70e6\u8bf7\u63d0\u524d\u81f4\u7535\u544a\u77e5\u3002';
+      const ZH_THANKS   = '\u611f\u8c22\u60a8\u7684\u7406\u89e3\u4e0e\u5149\u4e34';
+
+      function renderTableCard() {
+        const shop = $('tcShopName').value.trim() || '当店';
+        const otoshi = $('tcOtoshi').value.trim();
+        const pay = $('tcPayment').value;
+        const oneDrink = $('tcOneDrink').checked;
+        const noPhoto = $('tcNoPhoto').checked;
+        const late = $('tcLateRule').checked;
+
+        const payMap = {
+          cash_only: ['お会計は現金のみとさせていただいております。', 'Cash only, please.', ZH_PAY_CASH, '결제는 현금만 가능합니다.'],
+          cash_card: ['現金および各種クレジットカードをご利用いただけます。', 'Cash and credit cards are accepted.', ZH_PAY_CARD, '현금 및 신용카드 결제가 가능합니다.'],
+          all: ['現金・クレジットカード・各種電子決済をご利用いただけます。', 'Cash, credit cards, and e-payments are accepted.', ZH_PAY_ALL, '현금, 신용카드 및 전자결제가 가능합니다.']
+        };
+
+        const items = [];
+        if (otoshi) {
+          const fmt = Number(otoshi).toLocaleString();
+          items.push({
+            jp: 'お通し代としてお一人様 ' + fmt + '円（小鉢付き）を頂戴しております。',
+            en: 'A table charge of ¥' + fmt + ' per guest applies (includes a small seasonal appetizer).',
+            zh: ZH_OTOSHI_1 + fmt + ZH_OTOSHI_2,
+            ko: '1인당 ' + fmt + '엔의 자릿세(기본 안주 포함)가 부과됩니다.'
+          });
+        }
+        items.push({ jp: payMap[pay][0], en: payMap[pay][1], zh: payMap[pay][2], ko: payMap[pay][3] });
+        if (oneDrink) {
+          items.push({
+            jp: 'お一人様につきワンドリンク以上のご注文をお願いしております。',
+            en: 'We kindly ask each guest to order at least one drink.',
+            zh: ZH_DRINK,
+            ko: '1인당 최소 1잔의 음료 주문을 부탁드립니다.'
+          });
+        }
+        if (noPhoto) {
+          items.push({
+            jp: '写真撮影の際は、他のお客様やスタッフの顔が映らないようご配慮ください。',
+            en: 'When taking photos, please avoid capturing other guests or staff.',
+            zh: ZH_PHOTO,
+            ko: '사진 촬영 시 다른 손님과 직원이 나오지 않도록 배려해 주세요.'
+          });
+        }
+        if (late) {
+          items.push({
+            jp: 'ご予約時間より15分以上遅れる場合は、お電話にてご一報ください。',
+            en: 'Please call us if you will be more than 15 minutes late for your reservation.',
+            zh: ZH_LATE,
+            ko: '예약 시간보다 15분 이상 늦으실 경우 미리 연락해 주세요.'
+          });
+        }
+
+        $('tableCardPreview').innerHTML =
+          '<div class="tc-head">' +
+            '<div class="tc-welcome">Welcome ／ ご案内</div>' +
+            '<h4 class="tc-shop">' + esc(shop) + '</h4>' +
+            '<p class="tc-sub">心地よいひとときのため、下記の点にご協力をお願い申し上げます</p>' +
+          '</div>' +
+          '<div>' +
+            items.map((it, idx) =>
+              '<div class="tc-item">' +
+                '<div class="tc-jp-row">' +
+                  '<span class="tc-num">0' + (idx + 1) + '</span>' +
+                  '<span class="tc-jp-text">' + esc(it.jp) + '</span>' +
+                '</div>' +
+                '<div class="tc-langs">' +
+                  '<div><span class="lang-tag lt-en">EN</span>' + esc(it.en) + '</div>' +
+                  '<div><span class="lang-tag lt-zh">中文</span>' + esc(it.zh) + '</div>' +
+                  '<div><span class="lang-tag lt-ko">한국어</span>' + esc(it.ko) + '</div>' +
+                '</div>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+          '<div class="tc-foot">' +
+            '<p class="font-serif" style="font-size:12.5px;letter-spacing:0.12em;">ごゆっくりお過ごしくださいませ</p>' +
+            '<p style="font-size:10.5px;color:var(--nibi);margin-top:3px;">Thank you for your understanding · ' + ZH_THANKS + ' · 감사합니다</p>' +
+          '</div>';
+      }
+
+      // ---------- 03: LINE & Google Maps ----------
+      function renderLineGbp() {
+        const shop = $('lgShop').value.trim() || '（店名要確認）';
+        const hours = $('lgHours').value.trim() || '（営業時間要確認）';
+        const booking = $('lgBooking').value.trim() || '（予約方法要確認）';
+        const topic = $('lgTopic').value.trim() || '（今週のお知らせ要確認）';
+
+        const welcome = [
+          '友だち追加ありがとうございます。' + shop + 'です。',
+          '',
+          '・営業時間：' + hours,
+          '・ご予約：' + booking,
+          '',
+          'お席の空き状況やコースのご相談など、こちらのトーク画面からお気軽にお声がけください。'
+        ].join('\n');
+
+        $('lineBubblePreview').textContent = welcome;
+        $('linePackOutput').value = [
+          '■ 友だち追加あいさつ',
+          welcome,
+          '',
+          '■ リッチメニュー6分割案',
+          '1. ご予約 ／ 2. お品書き・料金 ／ 3. アクセス・時間 ／ 4. よくあるご質問 ／ 5. 季節のおすすめ ／ 6. お問い合わせ',
+          '',
+          '■ 自動応答メッセージ例',
+          'Q：営業時間は？ → ' + hours,
+          'Q：予約方法は？ → ' + booking,
+          '※内容をご確認のうえ、LINE公式アカウント管理画面へ貼り付けてご利用ください。'
+        ].join('\n');
+
+        const gbpPost = 'こんにちは、' + shop + 'です。\n' + topic + '\n\n営業時間：' + hours + '\nご予約：' + booking;
+        const gbpReply = 'このたびは' + shop + 'へご来店いただき、温かいお言葉を誠にありがとうございます。これからも一皿ずつ丁寧にお仕度してまいります。またのお越しを心よりお待ちしております。';
+
+        $('gbpPostPreview').textContent = gbpPost;
+        $('gbpReplyPreview').textContent = gbpReply;
+
+        $('gbpPackOutput').value = [
+          '■ Google マップ最新情報 投稿案',
+          gbpPost,
+          '',
+          '■ クチコミ返信案①（温かいご感想へのお礼）',
+          gbpReply,
+          '',
+          '■ クチコミ返信案②（ご指摘・お待たせした際のお詫び）',
+          'このたびはご来店いただいたにもかかわらず、至らぬ点があり申し訳ございませんでした。いただいたお声を真摯に受け止め、日々の接客とオペレーションの見直しに活かしてまいります。貴重なご意見をありがとうございました。',
+          '※内容をご確認のうえ手動で投稿してください。'
+        ].join('\n');
+      }
+
+      // ---------- Events ----------
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      $('a4NoticeText').addEventListener('input', syncPrintMirror);
+
+      ['tcShopName', 'tcOtoshi', 'tcPayment', 'tcOneDrink', 'tcNoPhoto', 'tcLateRule'].forEach((id) => {
+        $(id).addEventListener('input', renderTableCard);
+        $(id).addEventListener('change', renderTableCard);
+      });
+      $('btnPrintTableCard').addEventListener('click', () => window.print());
+
+      $('btnAddDish').addEventListener('click', () => {
+        dishes.push({ name: '', cost: '', pack: '', dinePrice: '', delivPrice: '' });
+        renderDishTable();
+      });
+      $('dishTableBody').addEventListener('input', (e) => {
+        const inp = e.target.closest('.dish-in');
+        if (!inp) return;
+        dishes[Number(inp.dataset.idx)][inp.dataset.key] = inp.value;
+        renderDishTable();
+      });
+      $('dishTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-del-dish]');
+        if (!btn) return;
+        dishes.splice(Number(btn.dataset.delDish), 1);
+        renderDishTable();
+      });
+      ['cShopName', 'cEffectiveDate', 'cDeliveryFee', 'cPurchaseDate'].forEach((id) => {
+        $(id).addEventListener('input', renderDishTable);
+      });
+      $('btnExportCostCsv').addEventListener('click', exportCostCsv);
+      $('btnCopyA4Notice').addEventListener('click', () => copyText($('a4NoticeText').value, '店頭掲示文をコピーしました'));
+      $('btnPrintA4Notice').addEventListener('click', () => window.print());
+      $('btnCopyIgNotice').addEventListener('click', () => copyText($('igNoticeText').value, 'Instagram 文面をコピーしました'));
+
+      ['lgShop', 'lgHours', 'lgBooking', 'lgTopic'].forEach((id) => {
+        $(id).addEventListener('input', renderLineGbp);
+      });
+      $('btnGenerateLineGbp').addEventListener('click', () => {
+        renderLineGbp();
+        toast('接客文面を更新しました');
+      });
+      $('btnCopyLinePack').addEventListener('click', () => copyText($('linePackOutput').value, 'LINE 文面一式をコピーしました'));
+      $('btnCopyGbpPack').addEventListener('click', () => copyText($('gbpPackOutput').value, 'Google マップ文面一式をコピーしました'));
+
+      // Init (Default screen = 02｜原価帳簿・価格改定)
+      renderDishTable();
+      renderTableCard();
+      renderLineGbp();
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var modal = document.getElementById('trialUpgradeModal');
+      var reasonEl = document.getElementById('trialModalReason');
+      var closeBtn = document.getElementById('trialModalCloseBtn');
+      window.__openTrialUpgrade = function(reason) {
+        if (reason) reasonEl.textContent = reason;
+        modal.classList.add('open');
+      };
+      closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+      modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+
+      window.print = function() {
+        window.__openTrialUpgrade('透かしなしの実寸印刷・PDF保存は製品版（買い切り ¥1,980）でお使いいただけます。仕上がりの紙面は「A4印刷見本PDF」からもご覧いただけます。');
+      };
+      if (typeof window.exportCostCsv === 'function') {
+        window.exportCostCsv = function() {
+          window.__openTrialUpgrade('原価・宅配粗利一覧のエクセル用CSV書き出しは、製品版（買い切り ¥1,980）でお使いいただけます。');
+        };
+      }
+    })();
+  </script>
+
+</body>
+</html>
