@@ -863,6 +863,25 @@
       color: #FFFFFF !important;
       font-weight: 500 !important;
     }
+    
+    /* r8-p2-mobile-fix */
+    @media screen and (max-width: 640px) {
+      html, body { overflow-x: hidden; max-width: 100vw; }
+      main, .container, .sheet, .sheet-header, .sheet-body, .sub-card, #tokyoTaxCard {
+        min-width: 0 !important; max-width: 100% !important; width: 100% !important; box-sizing: border-box !important;
+      }
+      .grid-12, .sub-grid, .kpi-grid { display: flex !important; flex-direction: column !important; width: 100% !important; min-width: 0 !important; }
+      .grid-12 > *, .sub-grid > *, .kpi-grid > * { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
+      .sub-card-title, .sheet-header, .btn-row, .header-inner, .nav-inner { flex-wrap: wrap !important; gap: 6px; }
+      .sub-card { padding: 12px !important; overflow-x: auto; }
+      .sub-card table { width: 100% !important; table-layout: fixed; word-break: break-word; font-size: 12px; }
+      .table-wrap { overflow-x: auto; max-width: 100%; }
+      .toast, #toast {
+        left: 12px !important; right: 12px !important;
+        max-width: calc(100vw - 24px) !important; width: auto !important;
+        white-space: normal !important; box-sizing: border-box !important;
+      }
+    }
     </style>
 <style id="trial-guard-style">
     .trial-sticky-bar {
@@ -946,6 +965,12 @@
         background-repeat: repeat;
       }
     }
+  /* r8-modal-fix */
+    @media (max-width: 640px) {
+      .trial-modal { padding: 20px 16px 18px !important; width: calc(100% - 20px) !important; }
+      .trial-modal h3 { font-size: 17px !important; line-height: 1.45 !important; }
+      .trial-modal ul { font-size: 12.5px !important; line-height: 1.75 !important; padding-left: 16px !important; }
+    }
   </style>
 </head>
 <body>
@@ -962,7 +987,7 @@
   </div>
   <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
     <div class="trial-modal">
-      <h3 id="trialModalTitle">製品版のご案内（買い切り ・ 月額費用なし）</h3>
+      <h3 id="trialModalTitle">製品版のご案内<br><small style="display:block;margin-top:4px;font-size:13px;font-weight:500;color:#5A554E;">買い切り ¥1,980 ／ 月額料金なし</small></h3>
       <p id="trialModalReason">お試し画面では控えの出力（コピー・CSV保存・印刷）と、4件以上のCSV読み込みに鍵がかかっています。</p>
       <ul>
         <li>件数制限なしで予約CSVを読み込み、月またぎ連泊も自動で振り分けます</li><li>報告システムへ転記するための集計控えや、検算シートCSVをそのまま保存できます</li><li>宿泊データを外部に送らず、手元のパソコンの中だけで安全に集計できます</li>
@@ -981,7 +1006,7 @@
     <div class="masthead-inner">
       <div class="brand-block">
         <h1 class="brand-title">Minpaku Report Check</h1>
-        <span class="brand-sub">住宅宿泊事業 定期報告・計算チェッカー（単機ブラウザ完結）</span>
+        <span class="brand-sub">住宅宿泊事業 定期報告・計算チェッカー（パソコンのブラウザだけで完結・オフライン動作）</span>
       </div>
       <div class="privacy-pill" title="CSVデータは端末のブラウザメモリ内のみで処理され、外部サーバーへ送信されません">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1032,11 +1057,11 @@
             <div class="col-5">
               <label class="field-label" for="periodSelect">報告対象期間（前2か月）</label>
               <select id="periodSelect">
-                <option value="2026-10|2026-11|2026-12-15">2026年10月・11月分（報告期限：2026年12月15日）</option>
-                <option value="2026-12|2027-01|2027-02-15">2026年12月・2027年1月分（報告期限：2027年2月15日）</option>
+                <option value="2026-12|2027-01|2027-02-15" selected>2026年12月・2027年1月分（報告期限：2027年2月15日）</option>
                 <option value="2027-02|2027-03|2027-04-15">2027年2月・3月分（報告期限：2027年4月15日）</option>
                 <option value="2027-04|2027-05|2027-06-15">2027年4月・5月分（報告期限：2027年6月15日・東京新宿泊税適用後）</option>
                 <option value="2027-06|2027-07|2027-08-15">2027年6月・7月分（報告期限：2027年8月15日・東京新宿泊税適用後）</option>
+                <option value="2026-10|2026-11|2026-12-15">過去分の検算：2026年10月・11月分（期限：2026年12月15日）</option>
               </select>
               <span class="field-hint">1日＝正午〜翌日正午。月跨ぎ宿泊は対象期間内の泊数のみ按分検算します。</span>
             </div>
@@ -1151,9 +1176,9 @@
         <div class="sheet-header">
           <div class="sheet-title-wrap">
             <span class="step-code tabular">04</span>
-            <h2 class="sheet-title">定期報告 4項目の集計結果（AIの推測を使わない確かな計算）</h2>
+            <h2 class="sheet-title">定期報告 4項目の集計結果（入力値のみで計算・推測なし）</h2>
           </div>
-          <span class="sheet-note tabular" id="summaryPeriodLabel">対象期間：2026年10月1日〜2026年11月30日</span>
+          <span class="sheet-note tabular" id="summaryPeriodLabel">対象期間：2026年12月1日〜2027年1月31日</span>
         </div>
         <div class="sheet-body">
           <!-- Blocking Gate Alert -->
@@ -1343,7 +1368,7 @@
             <span class="step-code">規</span>
             <h2 class="sheet-title">計算ルール・公式根拠一覧（2026-12-22 時点確認）</h2>
           </div>
-          <span class="sheet-note">すべての算式は決定的コードで処理され、AIによる数値推定・国籍推測は行いません</span>
+          <span class="sheet-note">すべての集計は定められた計算式のみで処理され、数値や国籍の推測・自動補完は行いません</span>
         </div>
         <div class="sheet-body">
           <div class="table-wrap">
@@ -1542,24 +1567,24 @@
       // ---------- Synthetic Golden Test Datasets (100% Fictional) ----------
       const SAMPLES = {
         standard: {
-          period: '2026-10|2026-11|2026-12-15',
+          period: '2026-12|2027-01|2027-02-15',
           jurisdiction: 'national',
           label: 'サンプルA（標準＋境界・異常9件・架空データ）',
           csv: [
             '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所区分,国籍・地域,1人1泊宿泊料金,備考',
-            'RES-2610-001,2026-10-03,2026-10-06,2,日本国内住所,日本,11500,連泊（3泊×2人＝6人泊）',
-            'RES-2610-002,2026-10-10,2026-10-12,3,国外住所,アメリカ,15200,通常宿泊（2泊×3人＝6人泊）',
-            'RES-2610-003,2026-10-18,2026-10-21,2,国外住所,カナダ,12800,通常宿泊（3泊×2人＝6人泊）',
-            'RES-2611-004,2026-11-02,2026-11-05,4,国外住所,韓国,14000,通常宿泊（3泊×4人＝12人泊）',
-            'RES-2611-005,2026-11-29,2026-12-03,2,国外住所,オーストラリア,16500,月跨ぎ（11/29・30の2泊のみ今期計上）',
-            'RES-2611-006,2026-11-12,2026-11-14,2,国外住所,,13500,異常例：国籍・地域が空欄（推測禁止）',
-            'RES-2611-007,2026-11-19,2026-11-18,1,日本国内住所,日本,12000,異常例：チェックアウト日が逆転',
-            'RES-2610-002,2026-10-10,2026-10-12,3,国外住所,アメリカ,15200,異常例：予約IDが重複',
-            'RES-2612-008,2026-12-05,2026-12-07,2,国外住所,シンガポール,15000,期間外（次期12-1月分のため除外）'
+            'RES-2612-001,2026-12-03,2026-12-06,2,日本国内住所,日本,11500,連泊（3泊×2人＝6人泊）',
+            'RES-2612-002,2026-12-10,2026-12-12,3,国外住所,アメリカ,15200,通常宿泊（2泊×3人＝6人泊）',
+            'RES-2612-003,2026-12-18,2026-12-21,2,国外住所,カナダ,12800,通常宿泊（3泊×2人＝6人泊）',
+            'RES-2701-004,2027-01-05,2027-01-08,4,国外住所,韓国,14000,通常宿泊（3泊×4人＝12人泊）',
+            'RES-2701-005,2027-01-30,2027-02-03,2,国外住所,オーストラリア,16500,月跨ぎ（1/30・31の2泊のみ今期計上）',
+            'RES-2701-006,2027-01-12,2027-01-14,2,国外住所,,13500,異常例：国籍・地域が空欄（推測せず確認）',
+            'RES-2701-007,2027-01-19,2027-01-18,1,日本国内住所,日本,12000,異常例：チェックアウト日が逆転',
+            'RES-2612-002,2026-12-10,2026-12-12,3,国外住所,アメリカ,15200,異常例：予約IDが重複',
+            'RES-2702-008,2027-02-05,2027-02-07,2,国外住所,シンガポール,15000,期間外（次期2-3月分のため除外）'
           ].join('\n')
         },
         zero: {
-          period: '2026-10|2026-11|2026-12-15',
+          period: '2026-12|2027-01|2027-02-15',
           jurisdiction: 'national',
           label: 'サンプルB（ゼロ宿泊・実績なし）',
           csv: '予約ID,チェックイン日,チェックアウト日,宿泊人数,住所区分,国籍・地域,1人1泊宿泊料金,備考\n'
@@ -1987,7 +2012,7 @@
           } else if (rawRes === '国外住所' && (!rawNat || /^(不明|unknown|n\/a|\?|-|日本国内住所)$/i.test(rawNat))) {
             errors.push({
               col: m.nationality || '国籍・地域',
-              reason: '国外住所の宿泊者ですが、国籍・地域が空欄または不明です（AIによる推測は行いません）。',
+              reason: '国外住所の宿泊者ですが、国籍・地域が空欄または不明です（推測で埋めず、宿泊者名簿の原本でご確認ください）。',
               action: '宿泊者名簿の原本を確認し、正確な国籍・地域（例：アメリカ・カナダ・韓国等）を入力してください。'
             });
           }

@@ -758,6 +758,21 @@
       border: 1px solid #E2DDD2 !important;
       box-shadow: none !important;
     }
+    
+    /* r8-p1-mobile-fix */
+    @media screen and (max-width: 680px) {
+      html, body { overflow-x: hidden; max-width: 100vw; }
+      .topbar-inner, .nav-inner { flex-wrap: wrap; gap: 8px; }
+      .tabs { flex-wrap: wrap; width: 100%; }
+      .tab-btn { flex: 1 1 auto; font-size: 0.78rem; padding: 9px 8px; white-space: normal; text-align: center; }
+      .nav-meta { white-space: normal !important; font-size: 0.74rem; }
+      .seg-group { display: flex !important; flex-wrap: wrap; width: 100% !important; min-width: 0; }
+      .seg-btn { flex: 1 1 auto; min-width: 0; white-space: normal !important; font-size: 0.76rem !important; padding: 8px 6px !important; text-align: center; }
+      .toolbar-row, .control-bar { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+      .container, .panel, .deck, .pop-stage, .pop-sheet { min-width: 0; max-width: 100%; box-sizing: border-box; }
+      .table-wrap { overflow-x: auto; max-width: 100%; }
+      .toast, #toast { left: 12px !important; right: 12px !important; max-width: calc(100vw - 24px) !important; width: auto !important; white-space: normal !important; }
+    }
     </style>
 
   <style id="trial-guard-style">
@@ -842,6 +857,12 @@
         background-repeat: repeat;
       }
     }
+  /* r8-modal-fix */
+    @media (max-width: 640px) {
+      .trial-modal { padding: 20px 16px 18px !important; width: calc(100% - 20px) !important; }
+      .trial-modal h3 { font-size: 17px !important; line-height: 1.45 !important; }
+      .trial-modal ul { font-size: 12.5px !important; line-height: 1.75 !important; padding-left: 16px !important; }
+    }
   </style>
 </head>
 <body>
@@ -859,7 +880,7 @@
   </div>
   <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
     <div class="trial-modal">
-      <h3 id="trialModalTitle">製品版のご案内（買い切り ・ 月額費用なし）</h3>
+      <h3 id="trialModalTitle">製品版のご案内<br><small style="display:block;margin-top:4px;font-size:13px;font-weight:500;color:#5A554E;">買い切り ¥2,980 ／ 月額料金なし</small></h3>
       <p id="trialModalReason">お試し画面では「見本」の透かしが入り、一部の入力欄に鍵がかかっています。</p>
       <ul>
         <li>透かしなしで、A4・A6の実寸サイズできれいに印刷・PDF保存できます</li><li>宿の名前・エアコン型番・ゴミ出しルール・静かな時間・連絡先を自由に書き換えられます</li><li>ネットに繋がない、手元のパソコンだけでずっと使える買い切り道具です</li>
@@ -950,12 +971,12 @@
               <input type="text" id="inTrashRule" value="室内の分別箱へ（屋外への持ち出し不要・清掃時回収）">
             </div>
             <div class="field">
-              <label for="inStation">最寄駅・アクセス目安（観光庁義務項目）</label>
+              <label for="inStation">最寄駅・アクセス目安（任意記載／ゲスト案内用）</label>
               <input type="text" id="inStation" value="JR日暮里駅 西口より徒歩約7分">
             </div>
             <div class="field">
               <label for="inHostTel">管理連絡先（公開用・個人携帯以外推奨）</label>
-              <input type="text" id="inHostTel" value="03-0000-0000（架空・Airbnbメッセージ優先）">
+              <input type="text" id="inHostTel" value="03-0000-0000（架空・予約サイトのメッセージ優先）">
             </div>
           </div>
 
@@ -992,7 +1013,7 @@
                 <!-- LCD Screen -->
                 <rect x="30" y="24" width="92" height="36" rx="2" fill="#EFECE4" stroke="#515753" stroke-width="1"/>
                 <text x="40" y="40" font-size="9" font-family="sans-serif" fill="#1C201E">冷房 COOL</text>
-                <text x="90" y="52" font-size="15" font-weight="700" font-family="sans-serif" fill="#1C201E">24°C</text>
+                <text x="114" y="52" font-size="13.5" font-weight="700" text-anchor="end" font-family="sans-serif" fill="#1C201E">24°C</text>
                 <!-- Power Button -->
                 <rect x="32" y="70" width="42" height="22" rx="3" fill="#FBECEB" stroke="#A83226" stroke-width="1.2"/>
                 <text x="53" y="84" font-size="8" font-weight="700" text-anchor="middle" fill="#A83226">運転/停止</text>
@@ -1238,7 +1259,7 @@
               <thead>
                 <tr>
                   <th>カテゴリ</th>
-                  <th>日本語源文（オーナー確認基準）</th>
+                  <th>日本語原文（オーナー確認基準）</th>
                   <th>自然な英語表現（3秒視認重視）</th>
                   <th>誤訳・安全上の注意点</th>
                 </tr>
@@ -1272,7 +1293,7 @@
                   <td>緊急連絡</td>
                   <td>火事・救急は119、警察は110</td>
                   <td>Fire &amp; Ambulance: 119 / Police: 110</td>
-                  <td>観光庁義務項目。自創の消火・ガス操作手順は書かず公式案内に委ねる</td>
+                  <td>緊急連絡先の明記。独自に作成した消火・ガス操作手順は書かず公式案内に委ねる</td>
                 </tr>
               </tbody>
             </table>
@@ -1291,9 +1312,9 @@
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>2. <strong>モノクロ印刷耐性：</strong>白黒印刷（または本画面のモノクロ切替）でも警告枠・アイコン・文字のコントラストが明確。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>3. <strong>スマホ画面での視認性：</strong>スマートフォン幅（390px）で確認しても文字潰れや横はみ出しがない。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>4. <strong>機器型番・説明書照合：</strong>ボタン名・矢印の位置が設置機器の実物リモコン表記と一致している。</span></label>
-            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>5. <strong>安全表現の境界：</strong>ガス・火災・緊急対応について自創の手順を入れず、公式案内/メーカー原文のみ記載している。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>5. <strong>安全表現の境界：</strong>ガス・火災・緊急対応について自己流の手順は入れず、公式案内/メーカー原文のみ記載している。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>6. <strong>未提供情報の明示：</strong>自治体分別日や避難場所など未確認項目を勝手に入れず「要・オーナー様確認」で止めている。</span></label>
-            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>7. <strong>日英組版・断行：</strong>英語の不要な単語途中改行や日本語句読点のぶら下がり乱れがない（読みやすい文字組版）。</span></label>
+            <label class="qa-item"><input type="checkbox" class="qa-chk"><span>7. <strong>日英の改行・レイアウト確認：</strong>英語の不要な単語途中改行や日本語句読点のぶら下がり乱れがない（読みやすい文字組版）。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>8. <strong>QRコード余白・読取：</strong>QR配置時は周囲4セル以上の余白を確保し、実機スマホで遷移先を確認済。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>9. <strong>個人情報ゼロ確認：</strong>パスポート番号・ゲスト氏名・予約情報・スマートロック暗証番号が含まれていない。</span></label>
             <label class="qa-item"><input type="checkbox" class="qa-chk"><span>10. <strong>素材権利記録：</strong>掲示場所（リモコン横・ゴミ箱上・玄関）と用紙サイズ（A4またはA6）が合っている。</span></label>

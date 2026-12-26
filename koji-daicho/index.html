@@ -541,6 +541,12 @@
         background-repeat: repeat;
       }
     }
+  /* r8-modal-fix */
+    @media (max-width: 640px) {
+      .trial-modal { padding: 20px 16px 18px !important; width: calc(100% - 20px) !important; }
+      .trial-modal h3 { font-size: 17px !important; line-height: 1.45 !important; }
+      .trial-modal ul { font-size: 12.5px !important; line-height: 1.75 !important; padding-left: 16px !important; }
+    }
   </style>
 </head>
 <body>
@@ -558,7 +564,7 @@
   </div>
   <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
     <div class="trial-modal">
-      <h3 id="trialModalTitle">製品版のご案内（買い切り ・ 月額費用なし）</h3>
+      <h3 id="trialModalTitle">製品版のご案内<br><small style="display:block;margin-top:4px;font-size:13px;font-weight:500;color:#5A554E;">買い切り ¥2,980 ／ 月額料金なし</small></h3>
       <p id="trialModalReason">お試し画面では「見本」の透かしが入り、印刷・CSV書き出し・4枚目以降の写真追加に鍵がかかっています。</p>
       <ul>
         <li>何十枚でも現場写真を並べるだけで、3枚目が次ページにズレないA4台帳が整います</li><li>透かしなしのA4印刷（PDF保存）と、エクセル控え用のCSV書き出しができます</li><li>現場の写真を外部サーバーに送らず、事務所のパソコンだけで安心して整理できます</li>
