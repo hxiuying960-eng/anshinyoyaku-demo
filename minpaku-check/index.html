@@ -972,6 +972,38 @@
       .trial-modal ul { font-size: 12.5px !important; line-height: 1.75 !important; padding-left: 16px !important; }
     }
   </style>
+  <!-- Google tag (gtag.js) - Online Trial Demo Only -->
+  <script id="ga4-demo-tag" async src="https://www.googletagmanager.com/gtag/js?id=G-3YSLPQP97S"></script>
+  <script id="ga4-demo-init">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YSLPQP97S', {
+      page_title: document.title,
+      tool_name: '02_minpaku_check'
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+      // Track upgrade modal open events
+      if (typeof window.__openTrialUpgrade === 'function') {
+        var origOpen = window.__openTrialUpgrade;
+        window.__openTrialUpgrade = function(reason) {
+          gtag('event', 'trial_upgrade_modal', { tool_name: '02_minpaku_check', trigger: String(reason || '').slice(0, 60) });
+          return origOpen.apply(this, arguments);
+        };
+      }
+      // Track clicks to BOOTH product pages and sample PDFs
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('booth.pm/items/') !== -1) {
+          gtag('event', 'booth_cta_click', { tool_name: '02_minpaku_check', link_url: href });
+        } else if (href.indexOf('.pdf') !== -1) {
+          gtag('event', 'sample_pdf_click', { tool_name: '02_minpaku_check', link_url: href });
+        }
+      });
+    });
+  </script>
 </head>
 <body>
 <div class="trial-sticky-bar no-print">
