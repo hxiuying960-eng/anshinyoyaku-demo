@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>退去精算・立ち会い案内 確定事実シート（ローカル伏字・誤記載防止版）</title>
+  <style>
+    /* ==========================================================================
+       1. デザイントークン・CSS変数（管理会社のブランドカラー差し替え対応）
+       ========================================================================== */
+    :root {
+      /* 方向A（デフォルト）：和紙・濃紺の標準書式スタイル */
+      --bg-page: #F7F6F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2F0EA;
+      --text-main: #1E242B;
+      --text-muted: #4B5563;
+      --brand: #1D3557;
+      --brand-hover: #152843;
+      --brand-soft: #EBF0F7;
+      --border: #D5D2C8;
+      --border-strong: #9CA3AF;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FCA5A5;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FCD34D;
+      --ok: #166534;
+      --ok-bg: #F0FDF4;
+      --mask-bg: #EEF2F6;
+      --mask-border: #CBD5E1;
+      --mask-text: #1E3A5F;
+      --radius: 6px;
+      --pad-card: 22px;
+      --gap-section: 24px;
+      --font-sans: "BIZ UDPGothic", "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+    }
+
+    /* 方向B：実務台帳・スレートグレー高密度スタイル */
+    [data-theme="slate"] {
+      --bg-page: #F1F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E8EEF5;
+      --text-main: #1E242B;
+      --text-muted: #475569;
+      --brand: #0F4C5C;
+      --brand-hover: #0B3A47;
+      --brand-soft: #E6F2F5;
+      --border: #CBD5E1;
+      --border-strong: #94A3B8;
+      --danger: #991B1B;
+      --danger-bg: #FEF2F2;
+      --danger-border: #F87171;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --warn-border: #F59E0B;
+      --pad-card: 16px;
+      --gap-section: 16px;
+    }
+
+    /* ==========================================================================
+       2. ベース・タイポグラフィ（デジタル庁DADS基準：本文16px・行間1.6）
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       3. ヘッダー・L1 案件識別ステータスバー（串客防止ロック表示）
+       ========================================================================== */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--brand);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo-preview {
+      max-height: 36px;
+      max-width: 120px;
+      object-fit: contain;
+      display: none;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.3;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    /* SmartHR原則：上部操作ボタンは最大3系統に絞る */
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .case-status-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--brand);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .case-status-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .case-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .status-pill.is-unlocked {
+      background: #166534;
+      border-color: #86EFAC;
+    }
+    .status-pill.is-locked {
+      background: #991B1B;
+      border-color: #FCA5A5;
+    }
+
+    /* ==========================================================================
+       4. メイン2カラムレイアウト（デスクトップ2欄 / スマホ375px1欄）
+       ========================================================================== */
+    .workspace {
+      max-width: 1360px;
+      margin: 20px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--gap-section);
+      align-items: start;
+    }
+    [data-theme="slate"] .workspace {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 0 12px;
+        margin-top: 14px;
+      }
+      .app-header, .case-status-bar {
+        padding: 12px;
+      }
+    }
+
+    .left-col, .right-col { min-width: 0; }
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--pad-card);
+      margin-bottom: var(--gap-section);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. フォーム要素・必須/任意ラベル・ボタン
+       ========================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .form-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .span-2 { grid-column: span 2; }
+    @media (max-width: 640px) {
+      .form-grid, .form-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+      .span-2 { grid-column: span 1; }
+      .header-actions { width: 100%; }
+      #sampleSelector { width: 100% !important; max-width: 100%; }
+      .btn { white-space: normal; text-align: center; max-width: 100%; }
+      .scenario-tabs { grid-template-columns: 1fr; }
+      .panel { padding: 14px; }
+      .a4-meta-grid, .a4-sign-box { grid-template-columns: 1fr; }
+      .a4-summary-table { width: 100%; }
+      .case-identity, .status-pill { max-width: 100%; word-break: break-word; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge-req, .badge-opt, .badge-local {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      line-height: 1.4;
+    }
+    .badge-req {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+    .badge-opt {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge-local {
+      background: var(--mask-bg);
+      color: var(--mask-text);
+      border: 1px solid var(--mask-border);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #FFFFFF;
+      line-height: 1.5;
+      min-height: 42px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--brand);
+      outline-offset: 1px;
+      border-color: var(--brand);
+    }
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+    .field-help {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ボタンスタイル */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+    .btn-danger-outline {
+      background: #FFFFFF;
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* シナリオ切替タブ */
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .scenario-tab {
+      padding: 11px 12px;
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+    }
+    .scenario-tab.is-active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* 4要素明細テーブル */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item-card {
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 4px;
+      padding: 12px;
+      background: var(--bg-page);
+    }
+    .item-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .totals-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .totals-box { grid-template-columns: 1fr; }
+    }
+    .total-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .total-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .total-value {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       6. 右カラム：リスク語句スキャン・伏字プレビュー・3項目赤枠ロック
+       ========================================================================== */
+    .risk-banner {
+      display: none;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn);
+      font-size: 14px;
+    }
+    .risk-banner.is-visible { display: block; }
+    .risk-banner-title {
+      font-weight: 700;
+      color: var(--warn);
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .risk-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .risk-tag {
+      background: #FEF3C7;
+      border: 1px solid #D97706;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .output-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+    }
+    .out-tab {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .out-tab.is-active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .preview-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 240px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .mask-token {
+      display: inline-block;
+      background: var(--mask-bg);
+      color: var(--mask-text);
+      border: 1px solid var(--mask-border);
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .tbd-token {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+      border-radius: 3px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* 送信前3項目赤枠ロック */
+    .verify-box {
+      margin-top: 16px;
+      padding: 16px;
+      border: 2px solid var(--danger);
+      border-radius: 5px;
+      background: var(--danger-bg);
+    }
+    .verify-box.is-cleared {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .verify-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .verify-box.is-cleared .verify-title {
+      color: var(--ok);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1E242B;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.is-show { opacity: 1; }
+
+    /* 折りたたみ設定パネル */
+    details.settings-drawer {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      margin-bottom: var(--gap-section);
+    }
+    details.settings-drawer summary {
+      padding: 13px var(--pad-card);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--brand);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.settings-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding: 0 var(--pad-card) var(--pad-card);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* 履歴テーブル */
+    .log-table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    table.std-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.std-table th, table.std-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.std-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 免責フッター */
+    .legal-footer {
+      max-width: 1360px;
+      margin: 0 auto 32px;
+      padding: 14px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       7. A4縦 印刷用書式（画面プレビュー兼用 ＋ @media print 専用最適化）
+       ========================================================================== */
+    .a4-sheet {
+      background: #FFFFFF;
+      color: #111827;
+      border: 1px solid var(--border-strong);
+      padding: 24px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .a4-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #1E242B;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .a4-doc-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .a4-company {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .a4-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1px solid #9CA3AF;
+    }
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12.5px;
+    }
+    .a4-table th, .a4-table td {
+      border: 1px solid #374151;
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .a4-table th {
+      background: #F3F4F6;
+      font-weight: 700;
+    }
+    .a4-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .a4-summary-table {
+      width: 56%;
+      margin-left: auto;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .a4-summary-table th, .a4-summary-table td {
+      border: 1px solid #374151;
+      padding: 6px 10px;
+    }
+    .a4-summary-table th {
+      background: #F3F4F6;
+      text-align: left;
+      width: 58%;
+    }
+    .a4-sign-box {
+      margin-top: 16px;
+      border: 1px solid #374151;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      font-size: 12px;
+      break-inside: avoid;
+    }
+    .a4-footnote {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #9CA3AF;
+      font-size: 11px;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .panel, .right-col {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      #tab-pane-a4 {
+        display: block !important;
+      }
+      .a4-sheet {
+        border: none !important;
+        padding: 0 !important;
+      }
+      .a4-table th, .a4-summary-table th {
+        background: #EFEFEF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+
+  <style id="trial-guard-style">
+    .trial-sticky-bar { position: sticky; top: 0; z-index: 9998; background: #5A4636; color: #FAF8F4; border-bottom: 1px solid rgba(255,255,255,0.18); padding: 8px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+    .trial-sticky-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .trial-pill { border: 1px solid rgba(250,248,244,0.5); color: #FAF8F4; font-weight: 600; font-size: 11px; padding: 2px 9px; border-radius: 2px; white-space: nowrap; }
+    .trial-sticky-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .trial-btn-note { color: #F2ECE4; text-decoration: none; border-bottom: 1px solid rgba(242,236,228,0.48); padding: 3px 2px; font-size: 12px; white-space: nowrap; }
+    .trial-btn-buy { background: #FAF8F4; color: #5A4636; text-decoration: none; padding: 5px 14px; border-radius: 3px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .trial-buy-short { display: none; }
+    @media (max-width: 640px) { .trial-sticky-bar { padding: 6px 12px; flex-wrap: nowrap; } .trial-desc-text, .trial-btn-note { display: none !important; } .trial-buy-full { display: none; } .trial-buy-short { display: inline; } }
+    .trial-modal-backdrop { position: fixed; inset: 0; z-index: 10000; background: rgba(24,20,16,0.52); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .trial-modal-backdrop.open { display: flex; }
+    .trial-modal { background: #FAF8F4; color: #1E2421; max-width: 460px; width: 100%; border: 1px solid #D6D0C2; border-radius: 4px; padding: 26px 26px 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.16); }
+    .trial-modal h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; line-height: 1.45; }
+    .trial-modal p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.8; color: #4A453E; }
+    .trial-modal ul { margin: 0 0 20px; padding-left: 18px; font-size: 13px; line-height: 1.8; }
+    .trial-modal-btns { display: flex; flex-direction: column; gap: 10px; }
+    .trial-modal-primary { display: block; text-align: center; background: #5A4636; color: #FAF8F4; text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 11px 16px; border-radius: 3px; }
+    .trial-modal-secondary { display: block; text-align: center; background: transparent; color: #1E2421; text-decoration: none; font-size: 12.5px; padding: 9px 14px; border-radius: 3px; border: 1px solid #CCC6B8; }
+    .trial-modal-close { background: transparent; border: none; color: #68726E; font-size: 12px; cursor: pointer; padding: 6px; }
+    @media print { .trial-sticky-bar, .trial-modal-backdrop { display: none !important; } }
+  </style>
+  <!-- Google tag (gtag.js) - Online Trial Demo Only -->
+  <script id="ga4-demo-tag" async src="https://www.googletagmanager.com/gtag/js?id=G-3YSLPQP97S"></script>
+  <script id="ga4-demo-init">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YSLPQP97S', { page_title: document.title, tool_name: '07_taikyo_seisan' });
+  </script>
+</head>
+<body data-theme="washi">
+
+  <div class="trial-sticky-bar no-print">
+    <div class="trial-sticky-left"><span class="trial-pill">無料お試し</span><span class="trial-desc-text">退去立ち会い案内と敷金精算シート・伏字確認をブラウザでお試しいただけます（登録不要）</span></div>
+    <div class="trial-sticky-actions">
+      <a class="trial-btn-note" href="./sample-a4-seisan.pdf" target="_blank" rel="noopener">A4印刷見本PDF</a>
+      <a class="trial-btn-note" href="https://note.com/anshinyoyaku/n/n8a8193c892ce" target="_blank" rel="noopener">noteの解説を読む</a>
+      <a class="trial-btn-buy" href="https://anshinyoyaku.booth.pm/items/9597893" target="_blank" rel="noopener"><span class="trial-buy-full">製品版を見る（買い切り ¥1,980） →</span><span class="trial-buy-short">製品版 ¥1,980 →</span></a>
+    </div>
+  </div>
+  <div class="trial-modal-backdrop no-print" id="trialUpgradeModal" role="dialog" aria-modal="true">
+    <div class="trial-modal">
+      <h3>製品版のご案内<br><small style="display:block;margin-top:4px;font-size:13px;font-weight:500;color:#5A554E;">買い切り ¥1,980 ／ 月額料金なし</small></h3>
+      <p id="trialModalReason">A4縦印刷・PDF保存およびCSV書き出しは、製品版でお使いいただけます。</p>
+      <ul>
+        <li>退去立ち会い案内・敷金精算内訳のA4縦印刷・PDF保存が無制限に使えます</li>
+        <li>伏字CSV／ローカル実名CSVの出力と案件履歴の保存に対応しています</li>
+        <li>ネット接続不要・外部送信ゼロで、手元のパソコンだけでずっと使えます</li>
+      </ul>
+      <div class="trial-modal-btns">
+        <a class="trial-modal-primary" href="https://anshinyoyaku.booth.pm/items/9597893" target="_blank" rel="noopener">BOOTHで製品版を受け取る（¥1,980） →</a>
+        <a class="trial-modal-secondary" href="./sample-a4-seisan.pdf" target="_blank" rel="noopener">A4印刷見本PDFをひらく</a>
+        <button type="button" class="trial-modal-close" id="trialModalCloseBtn">お試し画面にもどる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ヘッダー（画面専用） -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand-block">
+        <img id="headerLogo" class="brand-logo-preview" alt="管理会社ロゴ">
+        <div>
+          <h1 class="brand-title">退去精算・立ち会い案内 確定事実シート</h1>
+          <p class="brand-sub">小規模賃貸管理会社向け｜100%ブラウザ完結・ローカル伏字・誤記載防止版</p>
+        </div>
+      </div>
+      <!-- 操作ボタンは最大3系統 -->
+      <div class="header-actions">
+        <select id="sampleSelector" aria-label="実務サンプル読込" style="width:auto; min-height:40px; padding:6px 10px; font-size:14px;">
+          <option value="">実務サンプルを読み込む…</option>
+          <option value="sample1">事例1：年末退去立ち会い＋鍵郵送案内</option>
+          <option value="sample2">事例2：クロス張替え・クリーニング内訳説明</option>
+        </select>
+        <button type="button" class="btn btn-sm" id="btnToggleTheme" title="書式スタイル切替">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          <span id="themeLabel">方向B：スレート高密度へ</span>
+        </button>
+        <button type="button" class="btn btn-danger-outline btn-sm" id="btnWipePii">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          現在の個人情報をワンクリック消去
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- L1: 案件識別＆状態バー（スクロール追従で串客防止） -->
+  <div class="case-status-bar no-print" role="region" aria-label="現在の案件識別バー">
+    <div class="case-status-inner">
+      <div class="case-identity">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span id="barIdentity">対象物件：未入力 ／ 号室：未入力 ／ 入居者：未入力</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span class="status-pill" id="barMaskState">伏字状態：外部出力ゼロ実名</span>
+        <span class="status-pill is-locked" id="barVerifyState">確認状況：未完了（0/3）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- メイン作業エリア -->
+  <main class="workspace">
+
+    <!-- 左カラム：設定・個人情報・確定事実カード -->
+    <div class="left-col no-print">
+
+      <!-- 管理会社基本設定（localStorage保存） -->
+      <details class="settings-drawer" id="companyDrawer">
+        <summary>
+          <span>管理会社基本設定（初回のみ入力・ブラウザ保存）</span>
+          <span style="font-size:13px; color:var(--text-muted); font-weight:400;">クリックで開閉</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="coName">管理会社名 <span class="badge-req">必須</span></label>
+              <input type="text" id="coName" placeholder="例：株式会社 欅不動産管理">
+            </div>
+            <div class="field">
+              <label for="coDept">担当部署・担当者 <span class="badge-opt">任意</span></label>
+              <input type="text" id="coDept" placeholder="例：賃貸管理部 退去担当">
+            </div>
+            <div class="field">
+              <label for="coTel">連絡先電話番号 <span class="badge-req">必須</span></label>
+              <input type="tel" id="coTel" placeholder="例：03-0000-1234">
+            </div>
+            <div class="field">
+              <label for="coEmail">連絡先メール <span class="badge-opt">任意</span></label>
+              <input type="email" id="coEmail" placeholder="例：kanri@example.co.jp">
+            </div>
+            <div class="field">
+              <label for="coHours">営業時間・定休日 <span class="badge-opt">任意</span></label>
+              <input type="text" id="coHours" placeholder="例：平日 9:30〜18:00（水・日祝定休）">
+            </div>
+            <div class="field">
+              <label for="coBrandColor">会社ブランド主色 <span class="badge-opt">任意</span></label>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input type="color" id="coBrandColor" value="#1D3557" style="width:48px; height:42px; padding:2px; cursor:pointer;">
+                <button type="button" class="btn btn-sm" id="btnResetColor">標準色に戻す</button>
+              </div>
+            </div>
+            <div class="field span-2">
+              <label for="coLogoInput">会社ロゴ画像（ローカル読込・送信なし） <span class="badge-opt">任意</span></label>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input type="file" id="coLogoInput" accept="image/png,image/jpeg,image/svg+xml" style="max-width:300px;">
+                <button type="button" class="btn btn-sm" id="btnClearLogo">ロゴ解除</button>
+              </div>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveCompany">管理会社設定を保存</button>
+            <span class="field-help">※ 会社設定のみ localStorage に保存されます。入居者の個人情報は保存されません。</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- STEP 1: 案件基本情報（ローカル伏字対象・sessionStorageのみ） -->
+      <section class="panel" aria-labelledby="sec1Title">
+        <div class="panel-header">
+          <h2 class="panel-title" id="sec1Title">
+            <span class="step-num">1</span> 案件基本情報（ローカル伏字対象）
+          </h2>
+          <span class="badge-local">端末メモリ一時保持のみ</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="propName">物件名 <span class="badge-req">必須</span></label>
+            <input type="text" id="propName" placeholder="例：メゾン欅坂">
+          </div>
+          <div class="field">
+            <label for="roomNo">号室 <span class="badge-req">必須</span></label>
+            <input type="text" id="roomNo" placeholder="例：203号室">
+          </div>
+          <div class="field">
+            <label for="tenantName">入居者名（敬称不要） <span class="badge-req">必須</span></label>
+            <input type="text" id="tenantName" placeholder="例：佐藤 健太">
+          </div>
+          <div class="field">
+            <label for="bankMemo">返金先口座メモ（外部伏字対象） <span class="badge-opt">任意</span></label>
+            <input type="text" id="bankMemo" placeholder="例：みずほ銀行 〇〇支店 普通 123****">
+          </div>
+        </div>
+        <p class="field-help" style="margin-top:8px;">
+          ※ 入力内容はサーバーへ一切送信されません。タブを閉じるか「ワンクリック消去」で即時消去されます。
+        </p>
+      </section>
+
+      <!-- STEP 2: 確定事実カード -->
+      <section class="panel" aria-labelledby="sec2Title">
+        <div class="panel-header">
+          <h2 class="panel-title" id="sec2Title">
+            <span class="step-num">2</span> 確定事実カード（未確定事項は自動「要確認」）
+          </h2>
+        </div>
+
+        <!-- シナリオ選択 -->
+        <div class="scenario-tabs" role="tablist" aria-label="案内文シナリオ切替">
+          <button type="button" class="scenario-tab is-active" id="tabScen1" role="tab" aria-selected="true">
+            ① 退去立ち会い・鍵返却案内
+          </button>
+          <button type="button" class="scenario-tab" id="tabScen2" role="tab" aria-selected="false">
+            ② 原状回復・敷金精算の内訳説明
+          </button>
+        </div>
+
+        <!-- 日程確定項 -->
+        <div class="form-grid">
+          <div class="field">
+            <label for="moveOutDate">退去立ち会い日時 <span class="badge-opt">空欄→要確認</span></label>
+            <input type="text" id="moveOutDate" placeholder="例：2026年12月28日（月）14:00">
+          </div>
+          <div class="field">
+            <label for="keyMethod">鍵の返却方法・必着日 <span class="badge-opt">空欄→要確認</span></label>
+            <input type="text" id="keyMethod" placeholder="例：立会時手渡し（郵送時は12/29必着・簡易書留）">
+          </div>
+          <div class="field span-2">
+            <label for="settleTiming">精算明細の送付予定時期 <span class="badge-opt">空欄→要確認</span></label>
+            <input type="text" id="settleTiming" placeholder="未確定の場合は空欄のままにしてください（自動で「要確認」を出力）">
+            <p class="field-help">※ 民法622条の2・国交省標準契約書第6条は「遅滞なく」返還・明示を定めており、全国一律の「法定1か月以内」期限はありません。</p>
+          </div>
+          <div class="field span-2">
+            <label for="extraNotes">立会・手続きの確定連絡事項 <span class="badge-opt">任意</span></label>
+            <textarea id="extraNotes" placeholder="例：電気・ガス・水道の閉栓手続き、郵便物の転送届、室内残置物の撤去確認など"></textarea>
+          </div>
+        </div>
+
+        <!-- 敷金・費用明細（4要素強制） -->
+        <div id="costSection" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:15px; color:var(--brand);">原状回復・精算明細（4要素記載）</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="depositAmount" style="font-size:14px; font-weight:700; white-space:nowrap;">預かり敷金（円）</label>
+              <input type="number" id="depositAmount" min="0" step="100" value="0" class="num" style="width:130px; min-height:38px;">
+            </div>
+          </div>
+
+          <div class="items-list" id="itemsList"></div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-sm" id="btnAddItem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              明細行を追加
+            </button>
+            <span class="field-help">※ 負担区分はシステムが自動判定しません。契約書・立会記録に基づき担当者が根拠を記入してください。</span>
+          </div>
+
+          <!-- 合計サマリー -->
+          <div class="totals-box" aria-label="精算金額サマリー">
+            <div class="total-cell">
+              <span class="total-label">預かり敷金</span>
+              <span class="total-value" id="sumDeposit">¥0</span>
+            </div>
+            <div class="total-cell">
+              <span class="total-label">控除・精算明細 合計（税込）</span>
+              <span class="total-value" id="sumCost">¥0</span>
+            </div>
+            <div class="total-cell">
+              <span class="total-label" id="sumDiffLabel">差引 返還予定額</span>
+              <span class="total-value" id="sumDiff" style="color:var(--brand);">¥0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 案件履歴ログ（CSV出力） -->
+      <section class="panel" aria-labelledby="secLogTitle">
+        <div class="panel-header">
+          <h2 class="panel-title" id="secLogTitle">案件履歴・CSV出力</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnAddLog">現在案件を履歴に追加</button>
+            <button type="button" class="btn btn-sm" id="btnExportCsvMasked">CSV出力（伏字）</button>
+            <button type="button" class="btn btn-sm" id="btnExportCsvReal">CSV出力（ローカル実名）</button>
+          </div>
+        </div>
+        <p class="field-help">※ 履歴一覧は現在のブラウザタブ内（メモリ）に一時保持されます。外部共有・確認用には「CSV出力（伏字）」をご利用ください。</p>
+        <div class="log-table-wrap">
+          <table class="std-table">
+            <thead>
+              <tr>
+                <th>登録時刻</th>
+                <th>種別</th>
+                <th>物件・号室（伏字）</th>
+                <th class="num">明細合計</th>
+                <th>確認状況</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody">
+              <tr><td colspan="5" style="color:var(--text-muted); text-align:center;">履歴はまだありません</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- 右カラム：L3 リアルタイム出力プレビュー ＋ L4 3項目赤枠ロック -->
+    <div class="right-col">
+      <section class="panel">
+        <div class="panel-header no-print">
+          <h2 class="panel-title">
+            <span class="step-num">3</span> リアルタイム確認・出力プレビュー
+          </h2>
+        </div>
+
+        <!-- リアルタイム高リスク語句スキャン結果 -->
+        <div class="risk-banner no-print" id="riskBanner" role="alert">
+          <p class="risk-banner-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            高リスク語句・未確定表現を検出しました（送信前に書き換えをご検討ください）
+          </p>
+          <div id="riskMessage" style="font-size:13px; color:#78350F;"></div>
+          <div class="risk-tags" id="riskTags"></div>
+        </div>
+
+        <!-- 出力モードタブ -->
+        <div class="output-tabs no-print" role="tablist">
+          <button type="button" class="out-tab is-active" data-out="masked" role="tab">伏字確認テキスト</button>
+          <button type="button" class="out-tab" data-out="restored" role="tab">単件実名復元（メール／LINE）</button>
+          <button type="button" class="out-tab" data-out="a4" role="tab">A4 印刷書式プレビュー</button>
+        </div>
+
+        <!-- タブ1：伏字済み確認用テキスト -->
+        <div id="tab-pane-masked" class="no-print">
+          <p class="field-help" style="margin-bottom:8px;">
+            個人情報を <strong>{{入居者名}}・{{物件名}}・{{号室}}・{{返金先口座}}</strong> に自動置換しています。社内確認や外部チェック時に実名漏えいを防ぎます。
+          </p>
+          <div class="preview-box" id="maskedPreview"></div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btnCopyMasked">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              伏字テキストをコピー（実名なし）
+            </button>
+          </div>
+        </div>
+
+        <!-- タブ2：単件実名復元（メール／LINE） -->
+        <div id="tab-pane-restored" class="no-print" style="display:none;">
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:14px; font-weight:700;">出力形式：</span>
+            <label style="font-size:14px; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+              <input type="radio" name="channelFmt" value="email" checked> メール形式（件名＋本文）
+            </label>
+            <label style="font-size:14px; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+              <input type="radio" name="channelFmt" value="line"> LINE案内形式（簡潔版）
+            </label>
+          </div>
+          <div class="preview-box" id="restoredPreview" style="color:var(--text-muted);">
+            下の「送信前 3 項目必須チェック」をすべて確認・チェックすると、今回の単件実名テキストが表示されます。
+          </div>
+        </div>
+
+        <!-- タブ3：A4縦 印刷用書式 -->
+        <div id="tab-pane-a4" style="display:none;">
+          <div class="action-bar no-print" style="margin-top:0; margin-bottom:12px;">
+            <button type="button" class="btn btn-primary" id="btnPrintA4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              A4縦 印刷 / PDF保存
+            </button>
+            <span class="field-help">※ 白黒印刷でも罫線・金額がくっきり判別できる書式です。</span>
+          </div>
+          <div class="a4-sheet" id="a4PreviewContainer"></div>
+        </div>
+
+        <!-- L4: 送信前 3 項目必勾赤枠核验（未全勾ロック） -->
+        <div class="verify-box no-print" id="verifyBox">
+          <p class="verify-title" id="verifyTitle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            送信前 3 項目必須チェック（すべて確認で実名復元・コピーを解除）
+          </p>
+          <label class="check-row">
+            <input type="checkbox" id="chk1" class="verify-chk">
+            <span>1. 日時・鍵必着日・精算時期に未確定の推測表現（「1か月以内」「全額返還予定」等）が含まれていないことを確認した。</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chk2" class="verify-chk">
+            <span>2. 負担区分と金額は契約書・立会記録に基づき担当者が確認済みであることを確認した。</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="chk3" class="verify-chk">
+            <span>3. 復元対象の物件名・号室・入居者名が今回の送信先本人と完全一致することを確認した。</span>
+          </label>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btnCopyRestored" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
+              単件実名復元＆コピー（ロック中）
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 免責フッター（画面用） -->
+  <footer class="legal-footer no-print">
+    <strong>ご利用上の注意（業務範囲・法令順守）：</strong>
+    本シートは賃貸管理実務における案内文整理・ローカル伏字・送信前確認の補助ツールです。借主／貸主の負担区分や原状回復義務の法的判定を行うものではありません。負担区分および精算額は、必ず個別の賃貸借契約書・退去立会記録および国土交通省「原状回復をめぐるトラブルとガイドライン」に基づき担当者様ご自身でご確認ください。
+  </footer>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         定数・ストレージキー・高リスク語句辞書
+         ======================================================================== */
+      const LS_COMPANY_KEY = "taikyo_factsheet_company_v1";
+      const SS_CASE_KEY = "taikyo_factsheet_session_pii_v1";
+      const TBD_TEXT = "要確認（担当者にて追記）";
+
+      const RISK_RULES = [
+        { pattern: /法定\s*[1一]\s*[かヶケ個]?月/g, label: "「法定1か月」等の未確認法定期限表現" },
+        { pattern: /法律で\s*[1一]\s*[かヶケ個]?月/g, label: "「法律で1か月」等の誤った法条表現" },
+        { pattern: /[1一]\s*[かヶケ個]?月以内/g, label: "「1か月以内」（契約明記の確定事実か再確認）" },
+        { pattern: /全額返還予定|全額返金予定/g, label: "「全額返還予定」（未確定の返還約束表現）" },
+        { pattern: /必ず返金|必ず返還/g, label: "「必ず返金／返還」（断定的な約束表現）" },
+        { pattern: /(?:借主|貸主)負担と(?:自動)?判定/g, label: "法的負担判定の断定表現" },
+        { pattern: /通常損耗に該当(?:します|する)/g, label: "通常損耗の法的断定表現" }
+      ];
+
+      /* 実務サンプル 2 件（虚構法条・中国語直訳・開発用語ゼロ） */
+      const SAMPLE_CASES = {
+        sample1: {
+          scenario: "tachiai",
+          company: {
+            name: "株式会社 欅不動産管理",
+            dept: "賃貸管理部 退去受付担当",
+            tel: "03-5555-0192",
+            email: "taikyo-desk@keyaki-kanri.example.jp",
+            hours: "平日 9:30〜18:00（水曜・日祝・12/29〜1/3休業）"
+          },
+          pii: {
+            propName: "メゾン欅坂",
+            roomNo: "203号室",
+            tenantName: "佐藤 健太",
+            bankMemo: "みずほ銀行 渋谷支店 普通 123****（口座名義確認済）"
+          },
+          facts: {
+            moveOutDate: "2026年12月28日（月）14:00",
+            keyMethod: "立会時に現地にて手渡し（ご都合が合わない場合は12月29日必着・簡易書留にて郵送）",
+            settleTiming: "", // 空欄時の「要確認（担当者にて追記）」自動出力を実演
+            extraNotes: "・退去日までに電気・ガス・水道の閉栓手続きおよび郵便局への転居届をお願いいたします。\n・室内およびベランダ・駐輪場の私物はすべて搬出した状態で立ち会いをお願いいたします。\n・入居時にお渡しした鍵（本鍵2本・複製鍵があればすべて）をご持参ください。",
+            depositAmount: 75000,
+            items: []
+          }
+        },
+        sample2: {
+          scenario: "seisan",
+          company: {
+            name: "株式会社 欅不動産管理",
+            dept: "賃貸管理部 精算担当",
+            tel: "03-5555-0192",
+            email: "taikyo-desk@keyaki-kanri.example.jp",
+            hours: "平日 9:30〜18:00（水曜・日祝定休）"
+          },
+          pii: {
+            propName: "ハイツ若葉",
+            roomNo: "105号室",
+            tenantName: "高橋 美咲",
+            bankMemo: "三菱UFJ銀行 吉祥寺支店 普通 456****（精算同意書記載済）"
+          },
+          facts: {
+            moveOutDate: "2026年12月20日（日）11:00（立会完了済）",
+            keyMethod: "立会時に本鍵2本を受領済",
+            settleTiming: "2027年1月中旬頃を目処に精算書原本を郵送予定（ご同意確認後、遅滞なく返還手続きを行います）",
+            extraNotes: "・内訳にご不明な点がございましたら、書面到着後7日以内に担当窓口までご連絡ください。\n・本内訳は退去立会確認書および賃貸借契約書の特約記載事項に基づき作成しております。",
+            depositAmount: 85000,
+            items: [
+              {
+                place: "洋室 東側壁クロス張替え（一面単位）",
+                spec: "12㎡ × ¥1,100（残存割合33.3%按分後）",
+                amount: 4400,
+                basis: "退去立会確認書記載のタバコヤニ・焦げ跡（立会時確認署名あり）",
+                aging: "入居4年（耐用年数6年・残存価値割合33.3%を考慮し按分計上）"
+              },
+              {
+                place: "室内ハウスクリーニング一式",
+                spec: "1K 1式 × ¥38,500",
+                amount: 38500,
+                basis: "賃貸借契約書 特約第14条（金額明示・契約時説明および署名済）",
+                aging: "特約定額のため経年按分の対象外"
+              },
+              {
+                place: "エアコン内部洗浄",
+                spec: "1台 × ¥13,200",
+                amount: 13200,
+                basis: "賃貸借契約書 特約第14条（契約時署名済）",
+                aging: "特約定額のため経年按分の対象外"
+              }
+            ]
+          }
+        }
+      };
+
+      /* ========================================================================
+         状態管理（個人情報・履歴はメモリ/sessionStorageのみ）
+         ======================================================================== */
+      let state = {
+        scenario: "tachiai", // "tachiai" | "seisan"
+        activeOutTab: "masked", // "masked" | "restored" | "a4"
+        channelFmt: "email", // "email" | "line"
+        theme: "washi", // "washi" | "slate"
+        items: [],
+        logs: []
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("is-show"), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatYen(n) {
+        const num = Number(n) || 0;
+        return "¥" + Math.round(num).toLocaleString("ja-JP");
+      }
+
+      /* ========================================================================
+         管理会社設定（localStorage）
+         ======================================================================== */
+      function loadCompany() {
+        try {
+          const raw = localStorage.getItem(LS_COMPANY_KEY);
+          if (!raw) return;
+          const co = JSON.parse(raw);
+          $("coName").value = co.name || "";
+          $("coDept").value = co.dept || "";
+          $("coTel").value = co.tel || "";
+          $("coEmail").value = co.email || "";
+          $("coHours").value = co.hours || "";
+          if (co.brandColor) {
+            $("coBrandColor").value = co.brandColor;
+            document.documentElement.style.setProperty("--brand", co.brandColor);
+          }
+          if (co.logoDataUrl) {
+            $("headerLogo").src = co.logoDataUrl;
+            $("headerLogo").style.display = "block";
+          }
+        } catch (e) { /* ignore storage error */ }
+      }
+
+      function saveCompany() {
+        const co = {
+          name: $("coName").value.trim(),
+          dept: $("coDept").value.trim(),
+          tel: $("coTel").value.trim(),
+          email: $("coEmail").value.trim(),
+          hours: $("coHours").value.trim(),
+          brandColor: $("coBrandColor").value,
+          logoDataUrl: $("headerLogo").style.display === "block" ? $("headerLogo").src : ""
+        };
+        try {
+          localStorage.setItem(LS_COMPANY_KEY, JSON.stringify(co));
+          showToast("管理会社設定をブラウザに保存しました");
+        } catch (e) {
+          showToast("保存できませんでした（ロゴ画像サイズをご確認ください）");
+        }
+        renderAll();
+      }
+
+      /* ========================================================================
+         個人情報（sessionStorage一時保持・ワンクリック消去・自動ロック）
+         ======================================================================== */
+      function saveSessionPii() {
+        try {
+          const pii = {
+            propName: $("propName").value,
+            roomNo: $("roomNo").value,
+            tenantName: $("tenantName").value,
+            bankMemo: $("bankMemo").value
+          };
+          sessionStorage.setItem(SS_CASE_KEY, JSON.stringify(pii));
+        } catch (e) { /* ignore */ }
+      }
+
+      function loadSessionPii() {
+        try {
+          const raw = sessionStorage.getItem(SS_CASE_KEY);
+          if (!raw) return;
+          const pii = JSON.parse(raw);
+          $("propName").value = pii.propName || "";
+          $("roomNo").value = pii.roomNo || "";
+          $("tenantName").value = pii.tenantName || "";
+          $("bankMemo").value = pii.bankMemo || "";
+        } catch (e) { /* ignore */ }
+      }
+
+      function resetVerificationLock() {
+        document.querySelectorAll(".verify-chk").forEach((c) => { c.checked = false; });
+        updateVerifyState();
+      }
+
+      function wipePii() {
+        $("propName").value = "";
+        $("roomNo").value = "";
+        $("tenantName").value = "";
+        $("bankMemo").value = "";
+        try { sessionStorage.removeItem(SS_CASE_KEY); } catch (e) {}
+        resetVerificationLock();
+        renderAll();
+        showToast("現在の個人情報と実名復元状態を消去しました");
+      }
+
+      /* ========================================================================
+         明細行（4要素）管理
+         ======================================================================== */
+      function renderItemsEditor() {
+        const container = $("itemsList");
+        container.innerHTML = "";
+        if (state.items.length === 0) {
+          container.innerHTML = '<p class="field-help" style="padding:8px 0;">明細行はありません（立ち会い案内のみの場合は空のままで構いません。「明細行を追加」から4要素を入力できます）。</p>';
+          return;
+        }
+        state.items.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "item-card";
+          card.innerHTML = `
+            <div class="item-card-head">
+              <span>明細 #${idx + 1}</span>
+              <button type="button" class="btn btn-sm btn-danger-outline" data-del-idx="${idx}">行を削除</button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>① 対象箇所（修繕・作業場所） <span class="badge-req">必須</span></label>
+                <input type="text" data-idx="${idx}" data-key="place" value="${escapeHtml(item.place)}" placeholder="例：洋室 東側壁クロス張替え">
+              </div>
+              <div class="field">
+                <label>② 面積・数量・単価メモ <span class="badge-req">必須</span></label>
+                <input type="text" data-idx="${idx}" data-key="spec" value="${escapeHtml(item.spec)}" placeholder="例：12㎡ × ¥1,100（按分後）">
+              </div>
+              <div class="field">
+                <label>② 金額（税込・円） <span class="badge-req">必須</span></label>
+                <input type="number" class="num" min="0" step="1" data-idx="${idx}" data-key="amount" value="${Number(item.amount) || 0}">
+              </div>
+              <div class="field">
+                <label>④ 経過年数・経年変化の考慮メモ <span class="badge-req">必須</span></label>
+                <input type="text" data-idx="${idx}" data-key="aging" value="${escapeHtml(item.aging)}" placeholder="例：入居4年（耐用6年・残存33.3%按分）">
+              </div>
+              <div class="field span-2">
+                <label>③ 契約・立会確認済みの根拠メモ（担当者記入） <span class="badge-req">必須</span></label>
+                <input type="text" data-idx="${idx}" data-key="basis" value="${escapeHtml(item.basis)}" placeholder="例：賃貸借契約書 特約第14条（署名済）／立会確認書記載済">
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll("input[data-idx]").forEach((inp) => {
+          inp.addEventListener("input", (e) => {
+            const i = Number(e.target.dataset.idx);
+            const k = e.target.dataset.key;
+            state.items[i][k] = k === "amount" ? (Number(e.target.value) || 0) : e.target.value;
+            resetVerificationLock();
+            renderAll();
+          });
+        });
+
+        container.querySelectorAll("button[data-del-idx]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const i = Number(e.currentTarget.dataset.delIdx);
+            state.items.splice(i, 1);
+            resetVerificationLock();
+            renderItemsEditor();
+            renderAll();
+          });
+        });
+      }
+
+      /* ========================================================================
+         テキスト生成エンジン（伏字版 ／ 単件実名復元版）
+         ======================================================================== */
+      function collectData() {
+        const deposit = Math.max(0, Number($("depositAmount").value) || 0);
+        const totalCost = state.items.reduce((acc, it) => acc + Math.max(0, Number(it.amount) || 0), 0);
+        const diff = deposit - totalCost;
+        return {
+          coName: $("coName").value.trim() || "（管理会社名未設定）",
+          coDept: $("coDept").value.trim(),
+          coTel: $("coTel").value.trim() || TBD_TEXT,
+          coEmail: $("coEmail").value.trim(),
+          coHours: $("coHours").value.trim(),
+          propName: $("propName").value.trim() || "（物件名未入力）",
+          roomNo: $("roomNo").value.trim() || "（号室未入力）",
+          tenantName: $("tenantName").value.trim() || "（入居者名未入力）",
+          bankMemo: $("bankMemo").value.trim(),
+          moveOutDate: $("moveOutDate").value.trim() || TBD_TEXT,
+          keyMethod: $("keyMethod").value.trim() || TBD_TEXT,
+          settleTiming: $("settleTiming").value.trim() || TBD_TEXT,
+          extraNotes: $("extraNotes").value.trim(),
+          deposit,
+          totalCost,
+          diff
+        };
+      }
+
+      function buildText(d, masked, fmt) {
+        const tenant = masked ? "{{入居者名}}" : d.tenantName;
+        const prop = masked ? "{{物件名}}" : d.propName;
+        const room = masked ? "{{号室}}" : d.roomNo;
+        const bank = masked
+          ? (d.bankMemo ? "{{返金先口座（ローカル保管）}}" : "未記入")
+          : (d.bankMemo || "未記入");
+
+        const isSeisan = state.scenario === "seisan";
+        const subject = isSeisan
+          ? `【${prop} ${room}】原状回復・敷金精算内訳のご案内（${d.coName}）`
+          : `【${prop} ${room}】退去立ち会い・鍵返却のご案内（${d.coName}）`;
+
+        const lines = [];
+        if (fmt === "email") {
+          lines.push(`件名：${subject}`);
+          lines.push("");
+        }
+        lines.push(`${tenant} 様`);
+        lines.push("");
+        if (fmt === "line") {
+          lines.push(`お世話になっております。${d.coName}です。`);
+        } else {
+          lines.push(`いつもお世話になっております。${d.coName}${d.coDept ? " " + d.coDept : ""}でございます。`);
+        }
+
+        if (!isSeisan) {
+          lines.push(`${prop} ${room} の退去立ち会いおよび鍵返却につきまして、確定しております日程・手続きをご案内いたします。`);
+          lines.push("");
+          lines.push("■ 退去手続きの確定事項");
+          lines.push(`・対象物件：${prop} ${room}`);
+          lines.push(`・退去立ち会い日時：${d.moveOutDate}`);
+          lines.push(`・鍵の返却方法・必着日：${d.keyMethod}`);
+          lines.push(`・精算明細の送付予定時期：${d.settleTiming}`);
+        } else {
+          lines.push(`${prop} ${room} の退去に伴う原状回復および敷金精算の内訳につきまして、契約書および退去立会確認内容に基づきご案内いたします。`);
+          lines.push("");
+          lines.push("■ 案件・手続き確認事項");
+          lines.push(`・対象物件：${prop} ${room}`);
+          lines.push(`・退去立ち会い日時：${d.moveOutDate}`);
+          lines.push(`・鍵の返却状況：${d.keyMethod}`);
+          lines.push(`・精算書送付・お手続き時期：${d.settleTiming}`);
+          lines.push("");
+          lines.push("■ 原状回復・精算内訳（4要素記載）");
+          if (state.items.length === 0) {
+            lines.push("・（明細行が未登録です）");
+          } else {
+            state.items.forEach((it, idx) => {
+              lines.push(`${idx + 1}. ${it.place || TBD_TEXT}`);
+              lines.push(`   数量・単価・金額：${it.spec || TBD_TEXT} ／ ${formatYen(it.amount)}`);
+              lines.push(`   契約・立会根拠：${it.basis || TBD_TEXT}`);
+              lines.push(`   経過年数の考慮：${it.aging || TBD_TEXT}`);
+            });
+          }
+          lines.push("");
+          lines.push("■ 精算金額サマリー");
+          lines.push(`・お預かり敷金：${formatYen(d.deposit)}`);
+          lines.push(`・控除・精算明細合計（税込）：${formatYen(d.totalCost)}`);
+          if (d.diff >= 0) {
+            lines.push(`・差引 返還予定額：${formatYen(d.diff)}`);
+            lines.push(`・ご返金先口座確認メモ：${bank}`);
+          } else {
+            lines.push(`・差引 ご請求予定額：${formatYen(Math.abs(d.diff))}`);
+          }
+        }
+
+        if (d.extraNotes) {
+          lines.push("");
+          lines.push("■ 確認・ご連絡事項");
+          lines.push(d.extraNotes);
+        }
+
+        lines.push("");
+        lines.push("ご不明な点や日程変更のご希望がございましたら、下記窓口までご連絡ください。");
+        lines.push("────────────────────");
+        lines.push(`${d.coName}${d.coDept ? " " + d.coDept : ""}`);
+        lines.push(`TEL：${d.coTel}${d.coEmail ? " ／ Mail：" + d.coEmail : ""}`);
+        if (d.coHours) lines.push(`営業時間：${d.coHours}`);
+        return lines.join("\n");
+      }
+
+      function formatPreviewHtml(rawText) {
+        let html = escapeHtml(rawText);
+        html = html.replace(/(\{\{[^}]+\}\})/g, '<span class="mask-token">$1</span>');
+        html = html.replace(/(要確認（担当者にて追記）)/g, '<span class="tbd-token">$1</span>');
+        return html;
+      }
+
+      /* ========================================================================
+         リアルタイム高リスク語句スキャン
+         ======================================================================== */
+      function runRiskScan(text) {
+        const hits = [];
+        RISK_RULES.forEach((rule) => {
+          rule.pattern.lastIndex = 0;
+          if (rule.pattern.test(text)) {
+            hits.push(rule.label);
+          }
+        });
+        const banner = $("riskBanner");
+        if (hits.length > 0) {
+          banner.classList.add("is-visible");
+          $("riskMessage").textContent = "未確定の期限断定や法的判定につながる表現が含まれています。契約書・立会記録に基づく確定事実へ修正してください。";
+          $("riskTags").innerHTML = hits.map((h) => `<span class="risk-tag">${escapeHtml(h)}</span>`).join("");
+        } else {
+          banner.classList.remove("is-visible");
+        }
+      }
+
+      /* ========================================================================
+         A4印刷書式HTMLの生成
+         ======================================================================== */
+      function renderA4Sheet(d) {
+        const isSeisan = state.scenario === "seisan";
+        const title = isSeisan ? "原状回復・敷金精算内訳のご案内" : "退去立ち会い・鍵返却手続きのご案内";
+        const todayStr = new Date().toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric" });
+        const logoHtml = $("headerLogo").style.display === "block"
+          ? `<img src="${$("headerLogo").src}" alt="社章" style="max-height:34px; margin-bottom:4px; display:block; margin-left:auto;">`
+          : "";
+
+        let tableHtml = "";
+        if (isSeisan || state.items.length > 0) {
+          const rows = state.items.length > 0
+            ? state.items.map((it, idx) => `
+              <tr>
+                <td class="num" style="width:6%;">${idx + 1}</td>
+                <td style="width:24%;"><strong>${escapeHtml(it.place || TBD_TEXT)}</strong><br><span style="font-size:11px; color:#374151;">${escapeHtml(it.spec || TBD_TEXT)}</span></td>
+                <td class="num" style="width:14%; font-weight:700;">${formatYen(it.amount)}</td>
+                <td style="width:30%;">${escapeHtml(it.basis || TBD_TEXT)}</td>
+                <td style="width:26%;">${escapeHtml(it.aging || TBD_TEXT)}</td>
+              </tr>`).join("")
+            : `<tr><td colspan="5" style="text-align:center; color:#4B5563;">精算明細は現在登録されていません</td></tr>`;
+
+          const diffLabel = d.diff >= 0 ? "差引 返還予定額" : "差引 ご請求予定額";
+          const diffVal = formatYen(Math.abs(d.diff));
+
+          tableHtml = `
+            <h3 style="margin:14px 0 6px; font-size:14px; border-left:3px solid #1E242B; padding-left:8px;">原状回復・精算内訳（4要素記載）</h3>
+            <table class="a4-table">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>① 対象箇所 ／ ② 数量・単価</th>
+                  <th class="num">金額（税込）</th>
+                  <th>③ 契約・立会確認済みの根拠</th>
+                  <th>④ 経過年数・経年変化の考慮</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <table class="a4-summary-table">
+              <tr><th>お預かり敷金</th><td class="num">${formatYen(d.deposit)}</td></tr>
+              <tr><th>控除・精算明細 合計（税込）</th><td class="num">${formatYen(d.totalCost)}</td></tr>
+              <tr><th style="font-weight:700;">${diffLabel}</th><td class="num" style="font-weight:700; font-size:15px;">${diffVal}</td></tr>
+            </table>
+          `;
+        }
+
+        const extraHtml = d.extraNotes
+          ? `<div style="margin-top:12px; padding:8px 10px; border:1px solid #9CA3AF;">
+              <div style="font-weight:700; margin-bottom:4px;">ご連絡・確認事項</div>
+              <div style="white-space:pre-wrap;">${escapeHtml(d.extraNotes)}</div>
+             </div>`
+          : "";
+
+        $("a4PreviewContainer").innerHTML = `
+          <div class="a4-head">
+            <div>
+              <p style="margin:0 0 4px; font-size:12px;">作成日：${escapeHtml(todayStr)}</p>
+              <h2 class="a4-doc-title">${title}</h2>
+              <p style="margin:6px 0 0; font-size:14px; font-weight:700;">${escapeHtml(d.tenantName)} 様</p>
+            </div>
+            <div class="a4-company">
+              ${logoHtml}
+              <strong style="font-size:13.5px;">${escapeHtml(d.coName)}</strong><br>
+              ${d.coDept ? escapeHtml(d.coDept) + "<br>" : ""}
+              TEL：${escapeHtml(d.coTel)}${d.coEmail ? "<br>Mail：" + escapeHtml(d.coEmail) : ""}
+              ${d.coHours ? "<br>" + escapeHtml(d.coHours) : ""}
+            </div>
+          </div>
+
+          <div class="a4-meta-grid">
+            <div><strong>対象物件・号室：</strong>${escapeHtml(d.propName)} ${escapeHtml(d.roomNo)}</div>
+            <div><strong>退去立ち会い日時：</strong>${escapeHtml(d.moveOutDate)}</div>
+            <div><strong>鍵の返却方法・必着日：</strong>${escapeHtml(d.keyMethod)}</div>
+            <div><strong>精算明細送付予定時期：</strong>${escapeHtml(d.settleTiming)}</div>
+          </div>
+
+          ${tableHtml}
+          ${extraHtml}
+
+          <div class="a4-sign-box">
+            <div>
+              <strong>ご入居者様 確認・同意欄（必要な場合のみご記入ください）</strong><br>
+              上記の内容および内訳について確認いたしました。<br>
+              <div style="margin-top:16px;">確認日：202　年　　月　　日　　ご署名：_________________________</div>
+            </div>
+            <div style="border-left:1px solid #9CA3AF; padding-left:10px;">
+              <strong>管理会社 確認印欄</strong>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; text-align:center;">
+                <div style="border:1px solid #9CA3AF; height:48px; padding-top:2px; font-size:10.5px;">担当</div>
+                <div style="border:1px solid #9CA3AF; height:48px; padding-top:2px; font-size:10.5px;">確認</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="a4-footnote">
+            ※ 民法第622条の2および国土交通省「賃貸住宅標準契約書」第6条の趣旨に基づき、明渡し後に遅滞なく敷金精算および控除内訳を明示する目的で作成しています。<br>
+            ※ 本書面は契約書および退去立会記録に基づく実務確認書式であり、法律上の最終判定を行うものではありません。内容にご不明点がある場合は担当窓口までお問い合わせください。
+          </div>
+        `;
+      }
+
+      /* ========================================================================
+         送信前3項目チェック状態と実名復元ロック制御
+         ======================================================================== */
+      function isVerified() {
+        return $("chk1").checked && $("chk2").checked && $("chk3").checked;
+      }
+
+      function updateVerifyState() {
+        const count = [$("chk1").checked, $("chk2").checked, $("chk3").checked].filter(Boolean).length;
+        const ok = count === 3;
+        const box = $("verifyBox");
+        const bar = $("barVerifyState");
+        const btn = $("btnCopyRestored");
+
+        box.classList.toggle("is-cleared", ok);
+        bar.classList.toggle("is-unlocked", ok);
+        bar.classList.toggle("is-locked", !ok);
+        bar.textContent = ok ? "確認状況：3/3 確認済（単件復元可）" : `確認状況：未完了（${count}/3）`;
+        btn.disabled = !ok;
+        btn.innerHTML = ok
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg> 単件実名復元＆コピー（確認済）'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 単件実名復元＆コピー（3項目確認で解除）';
+
+        const d = collectData();
+        if (ok) {
+          const realText = buildText(d, false, state.channelFmt);
+          $("restoredPreview").style.color = "var(--text-main)";
+          $("restoredPreview").innerHTML = formatPreviewHtml(realText);
+        } else {
+          $("restoredPreview").style.color = "var(--text-muted)";
+          $("restoredPreview").textContent = "下の「送信前 3 項目必須チェック」をすべて確認・チェックすると、今回の単件実名テキストが表示されます（串客防止のため、案件変更時は自動ロックされます）。";
+        }
+      }
+
+      /* ========================================================================
+         全体レンダリング
+         ======================================================================== */
+      function renderAll() {
+        const d = collectData();
+
+        // L1 識別バー更新
+        $("barIdentity").textContent = `対象物件：${d.propName} ／ 号室：${d.roomNo} ／ 入居者：${d.tenantName} 様`;
+
+        // 合計金額更新
+        $("sumDeposit").textContent = formatYen(d.deposit);
+        $("sumCost").textContent = formatYen(d.totalCost);
+        $("sumDiffLabel").textContent = d.diff >= 0 ? "差引 返還予定額" : "差引 ご請求予定額";
+        $("sumDiff").textContent = formatYen(Math.abs(d.diff));
+
+        // 伏字プレビュー更新
+        const maskedText = buildText(d, true, state.channelFmt);
+        $("maskedPreview").innerHTML = formatPreviewHtml(maskedText);
+
+        // リスク語句スキャン（伏字テキスト全体＋自由入力を検査）
+        runRiskScan(maskedText);
+
+        // 実名復元・確認状態更新
+        updateVerifyState();
+
+        // A4印刷書式更新
+        renderA4Sheet(d);
+      }
+
+      /* ========================================================================
+         履歴ログ・CSV出力（UTF-8 BOM付）
+         ======================================================================== */
+      function renderLogs() {
+        const tbody = $("logTableBody");
+        if (state.logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center;">履歴はまだありません</td></tr>';
+          return;
+        }
+        tbody.innerHTML = state.logs.map((row) => `
+          <tr>
+            <td>${escapeHtml(row.time)}</td>
+            <td>${escapeHtml(row.scenarioLabel)}</td>
+            <td>${escapeHtml(row.maskedProp)}</td>
+            <td class="num">${formatYen(row.totalCost)}</td>
+            <td>${row.verified ? "3/3 確認済" : "未確認"}</td>
+          </tr>
+        `).join("");
+      }
+
+      function downloadCsv(includeRealName) {
+        const rows = state.logs.length > 0 ? state.logs : [makeCurrentLogRow()];
+        const header = includeRealName
+          ? ["登録時刻", "案内種別", "物件名", "号室", "入居者名", "立会日時", "精算時期", "預かり敷金", "明細合計", "差引額", "3項目確認"]
+          : ["登録時刻", "案内種別", "物件名(伏字)", "号室(伏字)", "入居者名(伏字)", "立会日時", "精算時期", "預かり敷金", "明細合計", "差引額", "3項目確認"];
+
+        const csvLines = [header.join(",")];
+        rows.forEach((r) => {
+          const cols = includeRealName
+            ? [r.time, r.scenarioLabel, r.propName, r.roomNo, r.tenantName, r.moveOutDate, r.settleTiming, r.deposit, r.totalCost, r.diff, r.verified ? "確認済" : "未確認"]
+            : [r.time, r.scenarioLabel, "{{物件名}}", "{{号室}}", "{{入居者名}}", r.moveOutDate, r.settleTiming, r.deposit, r.totalCost, r.diff, r.verified ? "確認済" : "未確認"];
+          csvLines.push(cols.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(","));
+        });
+
+        const bom = "\uFEFF";
+        const blob = new Blob([bom + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = includeRealName
+          ? `taikyo_log_local_real_${dateTag}.csv`
+          : `taikyo_log_masked_${dateTag}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(includeRealName ? "ローカル実名CSVを出力しました" : "伏字CSV（外部確認用）を出力しました");
+      }
+
+      function makeCurrentLogRow() {
+        const d = collectData();
+        const now = new Date();
+        const hhmm = now.toTimeString().slice(0, 5);
+        return {
+          time: `${now.toISOString().slice(0, 10)} ${hhmm}`,
+          scenarioLabel: state.scenario === "seisan" ? "精算内訳説明" : "立会・鍵返却案内",
+          maskedProp: "{{物件名}} {{号室}}",
+          propName: d.propName,
+          roomNo: d.roomNo,
+          tenantName: d.tenantName,
+          moveOutDate: d.moveOutDate,
+          settleTiming: d.settleTiming,
+          deposit: d.deposit,
+          totalCost: d.totalCost,
+          diff: d.diff,
+          verified: isVerified()
+        };
+      }
+
+      /* ========================================================================
+         サンプル読込
+         ======================================================================== */
+      function loadSample(key) {
+        const s = SAMPLE_CASES[key];
+        if (!s) return;
+        if (!$("coName").value.trim()) {
+          $("coName").value = s.company.name;
+          $("coDept").value = s.company.dept;
+          $("coTel").value = s.company.tel;
+          $("coEmail").value = s.company.email;
+          $("coHours").value = s.company.hours;
+        }
+        $("propName").value = s.pii.propName;
+        $("roomNo").value = s.pii.roomNo;
+        $("tenantName").value = s.pii.tenantName;
+        $("bankMemo").value = s.pii.bankMemo;
+        saveSessionPii();
+
+        $("moveOutDate").value = s.facts.moveOutDate;
+        $("keyMethod").value = s.facts.keyMethod;
+        $("settleTiming").value = s.facts.settleTiming;
+        $("extraNotes").value = s.facts.extraNotes;
+        $("depositAmount").value = s.facts.depositAmount;
+        state.items = s.facts.items.map((x) => ({ ...x }));
+
+        setScenario(s.scenario);
+        switchOutputTab("masked");
+        resetVerificationLock();
+        renderItemsEditor();
+        renderAll();
+        showToast(key === "sample1" ? "事例1（年末退去立ち会い案内）を読み込みました" : "事例2（クロス張替え・クリーニング内訳）を読み込みました");
+      }
+
+      function setScenario(scen) {
+        state.scenario = scen;
+        $("tabScen1").classList.toggle("is-active", scen === "tachiai");
+        $("tabScen1").setAttribute("aria-selected", scen === "tachiai");
+        $("tabScen2").classList.toggle("is-active", scen === "seisan");
+        $("tabScen2").setAttribute("aria-selected", scen === "seisan");
+      }
+
+      function switchOutputTab(tabKey) {
+        state.activeOutTab = tabKey;
+        document.querySelectorAll(".out-tab").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.out === tabKey);
+        });
+        $("tab-pane-masked").style.display = tabKey === "masked" ? "block" : "none";
+        $("tab-pane-restored").style.display = tabKey === "restored" ? "block" : "none";
+        $("tab-pane-a4").style.display = tabKey === "a4" ? "block" : "none";
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      /* ========================================================================
+         イベントバインド＆初期化
+         ======================================================================== */
+      function init() {
+        loadCompany();
+        loadSessionPii();
+
+        // テーマ切替（方向A ⇔ 方向B）
+        $("btnToggleTheme").addEventListener("click", () => {
+          state.theme = state.theme === "washi" ? "slate" : "washi";
+          document.body.setAttribute("data-theme", state.theme);
+          $("themeLabel").textContent = state.theme === "washi" ? "方向B：スレート高密度へ" : "方向A：和紙・濃紺へ";
+          const defaultColor = state.theme === "washi" ? "#1D3557" : "#0F4C5C";
+          $("coBrandColor").value = defaultColor;
+          document.documentElement.style.setProperty("--brand", defaultColor);
+        });
+
+        // ブランドカラー任意変更
+        $("coBrandColor").addEventListener("input", (e) => {
+          document.documentElement.style.setProperty("--brand", e.target.value);
+        });
+        $("btnResetColor").addEventListener("click", () => {
+          const def = state.theme === "washi" ? "#1D3557" : "#0F4C5C";
+          $("coBrandColor").value = def;
+          document.documentElement.style.setProperty("--brand", def);
+        });
+
+        // ロゴ読込（ローカルDataURLのみ）
+        $("coLogoInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            $("headerLogo").src = reader.result;
+            $("headerLogo").style.display = "block";
+            renderAll();
+          };
+          reader.readAsDataURL(file);
+        });
+        $("btnClearLogo").addEventListener("click", () => {
+          $("headerLogo").src = "";
+          $("headerLogo").style.display = "none";
+          $("coLogoInput").value = "";
+          renderAll();
+        });
+
+        $("btnSaveCompany").addEventListener("click", saveCompany);
+        $("btnWipePii").addEventListener("click", wipePii);
+
+        // サンプル読込
+        $("sampleSelector").addEventListener("change", (e) => {
+          if (e.target.value) loadSample(e.target.value);
+        });
+
+        // シナリオ切替
+        $("tabScen1").addEventListener("click", () => {
+          setScenario("tachiai");
+          resetVerificationLock();
+          renderAll();
+        });
+        $("tabScen2").addEventListener("click", () => {
+          setScenario("seisan");
+          resetVerificationLock();
+          renderAll();
+        });
+
+        // 個人情報入力変更時は自動ロック＋sessionStorage更新
+        ["propName", "roomNo", "tenantName", "bankMemo"].forEach((id) => {
+          $(id).addEventListener("input", () => {
+            saveSessionPii();
+            resetVerificationLock();
+            renderAll();
+          });
+        });
+
+        // 確定事実・会社情報入力
+        ["moveOutDate", "keyMethod", "settleTiming", "extraNotes", "depositAmount", "coName", "coDept", "coTel", "coEmail", "coHours"].forEach((id) => {
+          $(id).addEventListener("input", () => {
+            resetVerificationLock();
+            renderAll();
+          });
+        });
+
+        // 明細行追加
+        $("btnAddItem").addEventListener("click", () => {
+          state.items.push({ place: "", spec: "", amount: 0, basis: "", aging: "" });
+          resetVerificationLock();
+          renderItemsEditor();
+          renderAll();
+        });
+
+        // 出力タブ切替
+        document.querySelectorAll(".out-tab").forEach((btn) => {
+          btn.addEventListener("click", () => switchOutputTab(btn.dataset.out));
+        });
+
+        // メール／LINE切替
+        document.querySelectorAll('input[name="channelFmt"]').forEach((r) => {
+          r.addEventListener("change", (e) => {
+            state.channelFmt = e.target.value;
+            renderAll();
+          });
+        });
+
+        // 3項目チェック
+        document.querySelectorAll(".verify-chk").forEach((chk) => {
+          chk.addEventListener("change", () => {
+            updateVerifyState();
+            if (isVerified() && state.activeOutTab === "masked") {
+              switchOutputTab("restored");
+            }
+          });
+        });
+
+        // コピー・印刷・履歴
+        $("btnCopyMasked").addEventListener("click", () => {
+          const text = buildText(collectData(), true, state.channelFmt);
+          copyText(text, "伏字テキストをコピーしました（実名情報は含まれません）");
+        });
+        $("btnCopyRestored").addEventListener("click", () => {
+          if (!isVerified()) return;
+          const text = buildText(collectData(), false, state.channelFmt);
+          copyText(text, "確認済み・単件実名テキストをコピーしました");
+        });
+        $("btnPrintA4").addEventListener("click", () => {
+          switchOutputTab("a4");
+          window.print();
+        });
+        $("btnAddLog").addEventListener("click", () => {
+          state.logs.unshift(makeCurrentLogRow());
+          renderLogs();
+          showToast("現在の案件を履歴に追加しました");
+        });
+        $("btnExportCsvMasked").addEventListener("click", () => downloadCsv(false));
+        $("btnExportCsvReal").addEventListener("click", () => downloadCsv(true));
+
+        // 初回起動時にサンプル2をプリロードしてすぐ実務体験可能にする
+        if (!$("propName").value.trim()) {
+          loadSample("sample2");
+          $("sampleSelector").value = "sample2";
+        } else {
+          renderItemsEditor();
+          renderAll();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var modal = document.getElementById('trialUpgradeModal');
+      var reasonEl = document.getElementById('trialModalReason');
+      document.getElementById('trialModalCloseBtn').addEventListener('click', function(){ modal.classList.remove('open'); });
+      modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+      window.__openTrialUpgrade = function(r) {
+        if (typeof gtag === 'function') gtag('event', 'trial_upgrade_modal', { tool_name: '07_taikyo_seisan' });
+        if (r) reasonEl.textContent = r;
+        modal.classList.add('open');
+      };
+      window.print = function(){ window.__openTrialUpgrade('A4縦印刷・PDF保存は製品版（買い切り ¥1,980）でお使いいただけます。'); };
+      document.addEventListener('click', function(e) {
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var t = btn.textContent || '';
+        if (/CSV出力|A4縦 印刷|PDF保存/.test(t)) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          window.__openTrialUpgrade('A4縦印刷・PDF保存およびCSV出力は、製品版（買い切り ¥1,980）でお使いいただけます。');
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>
