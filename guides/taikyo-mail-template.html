@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>退去立ち会い案内メール・敷金精算内訳の例文3選｜コピペ可・誤送信防止チェック付き</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #FAF8F4; color: #1E2321;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+      line-height: 1.85; font-size: 16px;
+    }
+    .topbar {
+      background: #1F1D1A; color: #FAF8F4; padding: 10px 20px; font-size: 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .topbar a { color: #F5E6C8; text-decoration: underline; margin-left: 12px; }
+    .container { max-width: 820px; margin: 0 auto; padding: 44px 20px 72px; }
+    .kicker { font-size: 13px; font-weight: 700; color: #1D3557; letter-spacing: 0.08em; margin-bottom: 10px; }
+    h1 {
+      font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 30px; font-weight: 600; line-height: 1.45; color: #171A18; margin-bottom: 18px;
+    }
+    .lead { font-size: 15.5px; color: #474E4A; background: #F2EFE8; border-left: 4px solid #1D3557; padding: 16px 18px; margin-bottom: 34px; }
+    h2 {
+      font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 22px; font-weight: 600; color: #171A18;
+      margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #D8D2C5;
+    }
+    h3 { font-size: 17.5px; font-weight: 700; color: #1D3557; margin: 24px 0 10px; }
+    p { margin-bottom: 14px; }
+    ul { margin: 0 0 18px 22px; }
+    li { margin-bottom: 6px; }
+    .tpl-box {
+      background: #FFFFFF; border: 1px solid #D5CFC2; border-radius: 6px;
+      padding: 18px 20px; margin: 14px 0 22px; position: relative;
+    }
+    .tpl-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #E2DDD1;
+      font-size: 13.5px; font-weight: 700; color: #2A473B;
+    }
+    .copy-btn {
+      background: #1D3557; color: #FFF; border: none; border-radius: 4px;
+      padding: 5px 12px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+    }
+    .copy-btn:hover { background: #14263E; }
+    pre {
+      white-space: pre-wrap; word-break: break-word;
+      font-family: inherit; font-size: 14.5px; line-height: 1.75; color: #1E242B;
+    }
+    .cta-card {
+      background: #FFFFFF; border: 2px solid #1D3557; border-radius: 8px;
+      padding: 26px 28px; margin: 38px 0; box-shadow: 0 12px 30px rgba(29,53,87,0.08);
+    }
+    .cta-card h3 { margin-top: 0; font-size: 20px; color: #1D3557; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn-primary {
+      background: #1D3557; color: #FAF8F4; text-decoration: none;
+      padding: 12px 22px; border-radius: 4px; font-weight: 700; font-size: 14.5px;
+    }
+    .btn-booth {
+      background: #A64B33; color: #FAF8F4; text-decoration: none;
+      padding: 12px 22px; border-radius: 4px; font-weight: 700; font-size: 14.5px;
+    }
+    .btn-sub {
+      background: #F4F1EA; color: #1E2321; border: 1px solid #C8C1B2; text-decoration: none;
+      padding: 12px 18px; border-radius: 4px; font-weight: 600; font-size: 14px;
+    }
+    .pixiv-small { font-size: 12.5px; color: #5A554C; margin-top: 12px; margin-bottom: 0; }
+    .faq-item { background: #FFF; border: 1px solid #E2DDD1; border-radius: 6px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-q { font-weight: 700; color: #1D3557; margin-bottom: 6px; }
+    .guide-nav {
+      background: #F4F1EA; border-top: 1px solid #D8D2C5; padding: 24px 20px 32px; font-size: 13.5px;
+    }
+    .guide-nav-inner { max-width: 820px; margin: 0 auto; }
+    .guide-nav a { color: #1D3557; margin-right: 16px; line-height: 2; }
+  </style>
+  <script id="ga4-demo-tag" async src="https://www.googletagmanager.com/gtag/js?id=G-3YSLPQP97S"></script>
+  <script id="ga4-demo-init">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YSLPQP97S', { page_title: document.title, tool_name: 'guide_taikyo-mail-template' });
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('booth.pm') !== -1) {
+        gtag('event', 'booth_cta_click', { tool_name: 'guide_taikyo-mail-template', link_url: href });
+      } else if (href.indexOf('.pdf') !== -1) {
+        gtag('event', 'sample_pdf_click', { tool_name: 'guide_taikyo-mail-template', link_url: href });
+      }
+    });
+    function copyTpl(id, btn) {
+      var txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(function(){
+        var orig = btn.textContent;
+        btn.textContent = 'コピーしました ✓';
+        setTimeout(function(){ btn.textContent = orig; }, 1800);
+      });
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"入居者の氏名や口座番号がクラウドに送信されませんか？","acceptedAnswer":{"@type":"Answer","text":"一切送信されません。手元のPCブラウザ内（一時メモリ）だけで動作し、ワンクリックで個人情報を即時消去できます。"}},{"@type":"Question","name":"白黒コピー機やFAXでも文字が潰れませんか？","acceptedAnswer":{"@type":"Answer","text":"はい。A4縦・高コントラスト罫線で設計しているため、モノクロ印刷や郵送書面でも金額・根拠が鮮明に読めます。"}}]}</script>
+<!-- SEO_OGP_START -->
+  <meta name="google-site-verification" content="im_ICyKCXmq32oRIU382xAmwbsUxSHVIakBdVUog61w" />
+  <meta name="description" content="賃貸管理会社・自主管理大家さん向けに、そのままコピペで使える「退去立ち会い・鍵返却案内メール」「LINE案内文」「原状回復・敷金精算内訳の通知文」例文3選と、言った言わないを防ぐ確認ポイントをまとめました。" />
+  <link rel="canonical" href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/taikyo-mail-template.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="安心予約サポート｜小さな店舗と現場の実務道具箱" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="退去立ち会い案内メール・敷金精算内訳の例文3選｜コピペ可・誤送信防止チェック付き" />
+  <meta property="og:description" content="賃貸管理会社・自主管理大家さん向けに、そのままコピペで使える「退去立ち会い・鍵返却案内メール」「LINE案内文」「原状回復・敷金精算内訳の通知文」例文3選と、言った言わないを防ぐ確認ポイントをまとめました。" />
+  <meta property="og:url" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/taikyo-mail-template.html" />
+  <meta property="og:image" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/taikyo-seisan.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="670" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="退去立ち会い案内メール・敷金精算内訳の例文3選｜コピペ可・誤送信防止チェック付き" />
+  <meta name="twitter:description" content="賃貸管理会社・自主管理大家さん向けに、そのままコピペで使える「退去立ち会い・鍵返却案内メール」「LINE案内文」「原状回復・敷金精算内訳の通知文」例文3選と、言った言わないを防ぐ確認ポイントをまとめました。" />
+  <meta name="twitter:image" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/taikyo-seisan.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"退去立ち会い案内メール・敷金精算内訳の例文3選｜コピペ可・誤送信防止チェック付き","description":"賃貸管理会社・自主管理大家さん向けに、そのままコピペで使える「退去立ち会い・鍵返却案内メール」「LINE案内文」「原状回復・敷金精算内訳の通知文」例文3選と、言った言わないを防ぐ確認ポイントをまとめました。","url":"https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/taikyo-mail-template.html","image":"https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/taikyo-seisan.png","inLanguage":"ja","author":{"@type":"Organization","name":"安心予約サポート｜実務道具箱"},"publisher":{"@type":"Organization","name":"安心予約サポート｜実務道具箱"},"datePublished":"2027-01-03","dateModified":"2027-01-03"}</script>
+  <!-- SEO_OGP_END -->
+</head>
+<body>
+  <div class="topbar">
+    <span>安心予約サポート｜小さな店舗と現場の実務テンプレート＆道具箱</span>
+    <span>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/">無料お試しツール全8選</a>
+      <a href="https://anshinyoyaku.booth.pm/" target="_blank" rel="noopener">BOOTHショップ</a>
+    </span>
+  </div>
+  <main class="container">
+    <div class="kicker">賃貸管理・自主管理大家向け 実務文例集</div>
+    <h1>退去立ち会い案内メール・敷金精算内訳の例文テンプレート3選（コピペ可）</h1>
+    <div class="lead">1〜3月の退去繁忙期にそのまま使える「退去立ち会い・鍵返却案内」と「原状回復・敷金精算内訳」の実務文例集です。未確定の返金時期を推測で書いてしまうミスや、別部屋への誤送信を防ぐ実務ルールもあわせて整理しています。</div>
+
+    
+    <h2>1. 退去立ち会い・鍵返却のご案内メール例文（標準）</h2>
+    <p>立ち会い日時と鍵の返却方法（現地手渡し／簡易書留郵送）を確定事実のみで伝える標準フォーマットです。</p>
+    <div class="tpl-box">
+      <div class="tpl-head"><span>例文①：退去立ち会い・鍵返却メール</span><button class="copy-btn" onclick="copyTpl('tpl1', this)">例文をコピー</button></div>
+      <pre id="tpl1">件名：【〇〇マンション 203号室】退去立ち会い・鍵返却手続きのご案内（〇〇不動産管理）
+
+〇〇 〇〇 様
+
+いつもお世話になっております。〇〇不動産管理 退去受付担当でございます。
+〇〇マンション 203号室の退去立ち会いおよび鍵のご返却につきまして、確定しております日程・お手続きをご案内いたします。
+
+■ 退去手続きの確定事項
+・対象物件：〇〇マンション 203号室
+・退去立ち会い日時：2027年〇月〇日（〇）14:00
+・鍵の返却方法：立会時に現地にて手渡し（ご都合が合わない場合は〇月〇日必着・簡易書留にて郵送）
+・精算明細の送付予定時期：立会完了および修繕見積確定後、書面にてご案内いたします
+
+■ 退去日までのご確認事項
+・電気・ガス・水道の閉栓手続き、および郵便局への転居届をお願いいたします。
+・室内・ベランダ・駐輪場の私物はすべて搬出した状態で立ち会いをお願いいたします。
+・入居時にお渡しした鍵（本鍵および複製鍵がある場合はすべて）をご持参ください。
+
+ご不明な点や日程変更のご希望がございましたら、下記窓口までご連絡ください。</pre>
+    </div>
+
+    <h2>2. LINE・SMS向け 退去立ち会いリマインド例文（簡潔版）</h2>
+    <div class="tpl-box">
+      <div class="tpl-head"><span>例文②：LINE・ショートメッセージ用</span><button class="copy-btn" onclick="copyTpl('tpl2', this)">例文をコピー</button></div>
+      <pre id="tpl2">お世話になっております。〇〇不動産管理です。
+【〇〇マンション 203号室】の退去立ち会いについてご案内いたします。
+
+・日時：2027年〇月〇日（〇）14:00
+・場所：現地お部屋にて（私物搬出済みの状態でお願いいたします）
+・持ち物：入居時にお渡しした鍵一式（複製鍵含む）、ご印鑑（必要な場合）
+・ライフライン（電気・ガス・水道）の閉栓手続きもお忘れなくお願いいたします。
+
+日程変更等がある場合は、前営業日までに本窓口へご返信ください。</pre>
+    </div>
+
+    <h2>3. 原状回復・敷金精算内訳のご案内例文（国交省ガイドライン4要素対応）</h2>
+    <p>原状回復トラブル（「なぜこの金額なのか分からない」）を防ぐには、<strong>①対象箇所 ②数量・単価・税込金額 ③契約特約・立会確認の根拠 ④経過年数の考慮</strong>の4要素を揃えて明示することが重要です。また、民法第622条の2には「全国一律1か月以内」という法定期限規定はないため、未確定の段階で根拠のない期限を断定しないよう注意しましょう。</p>
+    <div class="tpl-box">
+      <div class="tpl-head"><span>例文③：原状回復・敷金精算内訳のご案内</span><button class="copy-btn" onclick="copyTpl('tpl3', this)">例文をコピー</button></div>
+      <pre id="tpl3">件名：【〇〇ハイツ 105号室】原状回復・敷金精算内訳のご案内（〇〇不動産管理）
+
+〇〇 〇〇 様
+
+いつもお世話になっております。〇〇不動産管理 精算担当でございます。
+〇〇ハイツ 105号室の退去に伴う原状回復および敷金精算の内訳につきまして、賃貸借契約書および退去立会確認書の内容に基づき下記の通りご案内いたします。
+
+■ 原状回復・精算内訳
+1. 洋室 東側壁クロス張替え（一面単位）
+   数量・金額：12㎡ × ¥1,100（残存割合考慮後） ／ ¥4,400（税込）
+   根拠：退去立会確認書記載のタバコヤニ・焦げ跡（立会時署名済）
+   経過年数の考慮：入居4年（耐用年数6年を考慮し按分計上）
+
+2. 室内ハウスクリーニング一式
+   数量・金額：1K 1式 ／ ¥38,500（税込）
+   根拠：賃貸借契約書 特約第〇条（金額明示・契約時説明および署名済）
+   経過年数の考慮：特約定額のため経年按分の対象外
+
+■ 精算金額サマリー
+・お預かり敷金：¥85,000
+・控除・精算明細合計（税込）：¥42,900
+・差引 返還予定額：¥42,100
+
+内訳にご不明な点がございましたら、書面到着後7日以内に担当窓口までご連絡ください。ご同意確認後、遅滞なくご指定口座へ返還手続きを行います。</pre>
+    </div>
+
+    <div class="cta-card">
+      <h3>誤送信防止ロック・自動伏字・白黒A4精算書をブラウザひとつで</h3>
+      <p>毎回メール文を手作業で書き換えると、前の入居者名が残ったり、未確定の日付を残したまま送信する事故が起きやすくなります。「退去精算・立ち会い案内 確定事実シート」なら、下書き中は {{入居者名}} に自動伏字化し、送信前3項目チェック完了まで実名コピーをロック。そのまま郵送・手渡しできる白黒A4精算内訳書も同時作成できます。</p>
+      <div class="cta-btns">
+        <a class="btn-primary" href="https://hxiuying960-eng.github.io/taikyo-seisan-factsheet-20270102/">無料お試し画面をブラウザで開く（登録不要） →</a>
+        <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9597893" target="_blank" rel="noopener">製品版をBOOTHで見る（買い切り ¥1,980）</a>
+        <a class="btn-sub" href="https://hxiuying960-eng.github.io/taikyo-seisan-factsheet-20270102/sample-seisan-a4.pdf" target="_blank" rel="noopener">A4出力見本PDFを見る</a>
+      </div>
+      <p class="pixiv-small">買い切り ¥1,980・月額料金なし。※ご購入・ダウンロードには pixiv アカウント（無料）が必要です。ダウンロード後のツール本体は登録不要・オフラインで動作します。</p>
+    </div>
+
+    <h2>よくあるご質問</h2>
+    <div class="faq-item"><div class="faq-q">Q. 入居者の氏名や口座番号がクラウドに送信されませんか？</div><div>A. 一切送信されません。手元のPCブラウザ内（一時メモリ）だけで動作し、ワンクリックで個人情報を即時消去できます。</div></div>
+<div class="faq-item"><div class="faq-q">Q. 白黒コピー機やFAXでも文字が潰れませんか？</div><div>A. はい。A4縦・高コントラスト罫線で設計しているため、モノクロ印刷や郵送書面でも金額・根拠が鮮明に読めます。</div></div>
+  </main>
+
+  <footer class="guide-nav">
+    <div class="guide-nav-inner">
+      <strong>実務テンプレート・解説ガイド一覧：</strong><br>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/taikyo-mail-template.html">退去立ち会い・敷金精算メール例文</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/koji-daicho-excel-zure.html">工事写真台帳がエクセルでズレる解決策</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/invoice-csv-check.html">インボイス登録番号CSV一括照合</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/inshokuten-neage-oshirase.html">飲食店「価格改定のお知らせ」敬語例文</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/"><strong>→ 全8ツール無料お試し一覧へ戻る</strong></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>エクセルの工事写真台帳が「3枚目でズレる・重い」原因と、A4・3枚組を3分で整える方法</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #FAF8F4; color: #1E2321;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+      line-height: 1.85; font-size: 16px;
+    }
+    .topbar {
+      background: #1F1D1A; color: #FAF8F4; padding: 10px 20px; font-size: 13px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .topbar a { color: #F5E6C8; text-decoration: underline; margin-left: 12px; }
+    .container { max-width: 820px; margin: 0 auto; padding: 44px 20px 72px; }
+    .kicker { font-size: 13px; font-weight: 700; color: #1D3557; letter-spacing: 0.08em; margin-bottom: 10px; }
+    h1 {
+      font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 30px; font-weight: 600; line-height: 1.45; color: #171A18; margin-bottom: 18px;
+    }
+    .lead { font-size: 15.5px; color: #474E4A; background: #F2EFE8; border-left: 4px solid #1D3557; padding: 16px 18px; margin-bottom: 34px; }
+    h2 {
+      font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 22px; font-weight: 600; color: #171A18;
+      margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #D8D2C5;
+    }
+    h3 { font-size: 17.5px; font-weight: 700; color: #1D3557; margin: 24px 0 10px; }
+    p { margin-bottom: 14px; }
+    ul { margin: 0 0 18px 22px; }
+    li { margin-bottom: 6px; }
+    .tpl-box {
+      background: #FFFFFF; border: 1px solid #D5CFC2; border-radius: 6px;
+      padding: 18px 20px; margin: 14px 0 22px; position: relative;
+    }
+    .tpl-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #E2DDD1;
+      font-size: 13.5px; font-weight: 700; color: #2A473B;
+    }
+    .copy-btn {
+      background: #1D3557; color: #FFF; border: none; border-radius: 4px;
+      padding: 5px 12px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+    }
+    .copy-btn:hover { background: #14263E; }
+    pre {
+      white-space: pre-wrap; word-break: break-word;
+      font-family: inherit; font-size: 14.5px; line-height: 1.75; color: #1E242B;
+    }
+    .cta-card {
+      background: #FFFFFF; border: 2px solid #1D3557; border-radius: 8px;
+      padding: 26px 28px; margin: 38px 0; box-shadow: 0 12px 30px rgba(29,53,87,0.08);
+    }
+    .cta-card h3 { margin-top: 0; font-size: 20px; color: #1D3557; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn-primary {
+      background: #1D3557; color: #FAF8F4; text-decoration: none;
+      padding: 12px 22px; border-radius: 4px; font-weight: 700; font-size: 14.5px;
+    }
+    .btn-booth {
+      background: #A64B33; color: #FAF8F4; text-decoration: none;
+      padding: 12px 22px; border-radius: 4px; font-weight: 700; font-size: 14.5px;
+    }
+    .btn-sub {
+      background: #F4F1EA; color: #1E2321; border: 1px solid #C8C1B2; text-decoration: none;
+      padding: 12px 18px; border-radius: 4px; font-weight: 600; font-size: 14px;
+    }
+    .pixiv-small { font-size: 12.5px; color: #5A554C; margin-top: 12px; margin-bottom: 0; }
+    .faq-item { background: #FFF; border: 1px solid #E2DDD1; border-radius: 6px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-q { font-weight: 700; color: #1D3557; margin-bottom: 6px; }
+    .guide-nav {
+      background: #F4F1EA; border-top: 1px solid #D8D2C5; padding: 24px 20px 32px; font-size: 13.5px;
+    }
+    .guide-nav-inner { max-width: 820px; margin: 0 auto; }
+    .guide-nav a { color: #1D3557; margin-right: 16px; line-height: 2; }
+  </style>
+  <script id="ga4-demo-tag" async src="https://www.googletagmanager.com/gtag/js?id=G-3YSLPQP97S"></script>
+  <script id="ga4-demo-init">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YSLPQP97S', { page_title: document.title, tool_name: 'guide_koji-daicho-excel-zure' });
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('booth.pm') !== -1) {
+        gtag('event', 'booth_cta_click', { tool_name: 'guide_koji-daicho-excel-zure', link_url: href });
+      } else if (href.indexOf('.pdf') !== -1) {
+        gtag('event', 'sample_pdf_click', { tool_name: 'guide_koji-daicho-excel-zure', link_url: href });
+      }
+    });
+    function copyTpl(id, btn) {
+      var txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(function(){
+        var orig = btn.textContent;
+        btn.textContent = 'コピーしました ✓';
+        setTimeout(function(){ btn.textContent = orig; }, 1800);
+      });
+    }
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"オフラインの現場事務所でも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。製品版ZIPを解凍して index.html を開くだけで、ネット接続なし・ソフト導入なしで動作します。"}},{"@type":"Question","name":"何現場・何枚でも追加料金なしで印刷できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。買い切り ¥1,980 で月額費用は一切かからず、民間リフォームや賃貸原状回復の完了報告に何度でもお使いいただけます（※公共工事の電子納品基準には非対応）。"}}]}</script>
+<!-- SEO_OGP_START -->
+  <meta name="google-site-verification" content="im_ICyKCXmq32oRIU382xAmwbsUxSHVIakBdVUog61w" />
+  <meta name="description" content="エクセルで工事写真台帳を作ると3枚目が次ページにはみ出す・ファイルが重くて固まる原因と対策、さらにドラッグ＆ドロップだけでA4・一頁三枚組が崩れないブラウザ写真台帳の無料体験を解説します。" />
+  <link rel="canonical" href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/koji-daicho-excel-zure.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="安心予約サポート｜小さな店舗と現場の実務道具箱" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:title" content="エクセルの工事写真台帳が「3枚目でズレる・重い」原因と、A4・3枚組を3分で整える方法" />
+  <meta property="og:description" content="エクセルで工事写真台帳を作ると3枚目が次ページにはみ出す・ファイルが重くて固まる原因と対策、さらにドラッグ＆ドロップだけでA4・一頁三枚組が崩れないブラウザ写真台帳の無料体験を解説します。" />
+  <meta property="og:url" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/koji-daicho-excel-zure.html" />
+  <meta property="og:image" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/koji-daicho.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="670" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="エクセルの工事写真台帳が「3枚目でズレる・重い」原因と、A4・3枚組を3分で整える方法" />
+  <meta name="twitter:description" content="エクセルで工事写真台帳を作ると3枚目が次ページにはみ出す・ファイルが重くて固まる原因と対策、さらにドラッグ＆ドロップだけでA4・一頁三枚組が崩れないブラウザ写真台帳の無料体験を解説します。" />
+  <meta name="twitter:image" content="https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/koji-daicho.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"エクセルの工事写真台帳が「3枚目でズレる・重い」原因と、A4・3枚組を3分で整える方法","description":"エクセルで工事写真台帳を作ると3枚目が次ページにはみ出す・ファイルが重くて固まる原因と対策、さらにドラッグ＆ドロップだけでA4・一頁三枚組が崩れないブラウザ写真台帳の無料体験を解説します。","url":"https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/koji-daicho-excel-zure.html","image":"https://hxiuying960-eng.github.io/anshinyoyaku-demo/ogp/koji-daicho.png","inLanguage":"ja","author":{"@type":"Organization","name":"安心予約サポート｜実務道具箱"},"publisher":{"@type":"Organization","name":"安心予約サポート｜実務道具箱"},"datePublished":"2027-01-03","dateModified":"2027-01-03"}</script>
+  <!-- SEO_OGP_END -->
+</head>
+<body>
+  <div class="topbar">
+    <span>安心予約サポート｜小さな店舗と現場の実務テンプレート＆道具箱</span>
+    <span>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/">無料お試しツール全8選</a>
+      <a href="https://anshinyoyaku.booth.pm/" target="_blank" rel="noopener">BOOTHショップ</a>
+    </span>
+  </div>
+  <main class="container">
+    <div class="kicker">一人親方・小規模工務店・原状回復リフォーム向け</div>
+    <h1>エクセルの工事写真台帳が「3枚目でズレる・重い」原因と、A4・一頁三枚組を3分で整える手順</h1>
+    <div class="lead">現場から戻ったあとの写真整理で一番多い悩みが「エクセルに写真を貼ると3枚目が次ページに飛び出す」「20枚を超えるとファイルが数十MBになり固まる」ことです。原因と即効性のある解決手順をまとめました。</div>
+
+    
+    <h2>なぜエクセルの工事写真台帳は印刷時にズレるのか？</h2>
+    <ul>
+      <li><strong>行高さのピクセル丸め誤差</strong>：エクセルは画面表示とプリンタドライバのDPI換算が異なるため、画面上でA4枠内に収まっていても、印刷プレビューを開くと数ミリあふれて3枚目が次ページへ押し出されます。</li>
+      <li><strong>スマホ高画素写真の無圧縮貼り付け</strong>：最近のスマホ写真は1枚3〜6MBあるため、30枚貼るだけで100MB超えになり、保存やスクロールのたびにフリーズします。</li>
+      <li><strong>結合セルのコピペ崩壊</strong>：現場ごとにシートを複製して行を挿入・削除すると、結合セルと印刷範囲が簡単に壊れます。</li>
+    </ul>
+
+    <h2>撮り直し・記載漏れを防ぐ「民間工事・原状回復」撮影5項目チェック</h2>
+    <div class="tpl-box">
+      <div class="tpl-head"><span>現場撮影・台帳記載の必須5項目（社内共有用）</span><button class="copy-btn" onclick="copyTpl('kojiTpl', this)">チェック表をコピー</button></div>
+      <pre id="kojiTpl">【民間リフォーム・原状回復 工事写真チェックリスト】
+□ 1. 工種区分：解体／下地／防水／内装（クロス・床）／設備／美装（クリーニング）
+□ 2. 撮影箇所：部屋名＋方角・部位（例：洋室1 東面壁、キッチン給水管）
+□ 3. 撮影段階：施工前 → 施工中（隠蔽部・下地） → 施工完了（同アングルで対比）
+□ 4. 設計・実測値：契約仕様や実測寸法（不明な場合は推測で書かず「要確認」と明記）
+□ 5. 施工コメント：作業内容・交換部品・是正結果（1〜2行で簡潔に）</pre>
+    </div>
+
+    <div class="cta-card">
+      <h3>写真をドラッグするだけ。3枚目が絶対にズレない「A4 工事写真台帳」</h3>
+      <p>エクセルの枠調整に毎晩30分かける必要はありません。手元のブラウザに現場写真を落とすだけで「A4縦・1ページ3枚組」に自動整列し、工種クリックで木製小黒板と台帳欄が同時連動します。エクセル貼り付け用のCSV出力にも対応しています。</p>
+      <div class="cta-btns">
+        <a class="btn-primary" href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/koji-daicho/">無料お試し画面をブラウザで開く（登録不要） →</a>
+        <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9501070" target="_blank" rel="noopener">製品版をBOOTHで見る（買い切り ¥1,980）</a>
+        
+      </div>
+      <p class="pixiv-small">買い切り ¥1,980・月額料金なし。※ご購入・ダウンロードには pixiv アカウント（無料）が必要です。ダウンロード後のツール本体は登録不要・オフラインで動作します。</p>
+    </div>
+
+    <h2>よくあるご質問</h2>
+    <div class="faq-item"><div class="faq-q">Q. オフラインの現場事務所でも使えますか？</div><div>A. はい。製品版ZIPを解凍して index.html を開くだけで、ネット接続なし・ソフト導入なしで動作します。</div></div>
+<div class="faq-item"><div class="faq-q">Q. 何現場・何枚でも追加料金なしで印刷できますか？</div><div>A. はい。買い切り ¥1,980 で月額費用は一切かからず、民間リフォームや賃貸原状回復の完了報告に何度でもお使いいただけます（※公共工事の電子納品基準には非対応）。</div></div>
+  </main>
+
+  <footer class="guide-nav">
+    <div class="guide-nav-inner">
+      <strong>実務テンプレート・解説ガイド一覧：</strong><br>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/taikyo-mail-template.html">退去立ち会い・敷金精算メール例文</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/koji-daicho-excel-zure.html">工事写真台帳がエクセルでズレる解決策</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/invoice-csv-check.html">インボイス登録番号CSV一括照合</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/guides/inshokuten-neage-oshirase.html">飲食店「価格改定のお知らせ」敬語例文</a>
+      <a href="https://hxiuying960-eng.github.io/anshinyoyaku-demo/"><strong>→ 全8ツール無料お試し一覧へ戻る</strong></a>
+    </div>
+  </footer>
+</body>
+</html>
