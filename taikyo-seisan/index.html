@@ -84,7 +84,7 @@
     }
 
     /* ==========================================================================
-       3. ヘッダー・L1 案件識別ステータスバー（串客防止ロック表示）
+       3. ヘッダー・L1 案件識別ステータスバー（取り違え防止ロック表示）
        ========================================================================== */
     .app-header {
       background: var(--bg-surface);
@@ -901,7 +901,7 @@
     </div>
   </header>
 
-  <!-- L1: 案件識別＆状態バー（スクロール追従で串客防止） -->
+  <!-- L1: 案件識別＆状態バー（スクロール追従で取り違え防止） -->
   <div class="case-status-bar no-print" role="region" aria-label="現在の案件識別バー">
     <div class="case-status-inner">
       <div class="case-identity">
@@ -1131,7 +1131,7 @@
         <!-- 出力モードタブ -->
         <div class="output-tabs no-print" role="tablist">
           <button type="button" class="out-tab is-active" data-out="masked" role="tab">伏字確認テキスト</button>
-          <button type="button" class="out-tab" data-out="restored" role="tab">単件実名復元（メール／LINE）</button>
+          <button type="button" class="out-tab" data-out="restored" role="tab">実名に戻す（メール／LINE）</button>
           <button type="button" class="out-tab" data-out="a4" role="tab">A4 印刷書式プレビュー</button>
         </div>
 
@@ -1149,7 +1149,7 @@
           </div>
         </div>
 
-        <!-- タブ2：単件実名復元（メール／LINE） -->
+        <!-- タブ2：実名に戻す（メール／LINE） -->
         <div id="tab-pane-restored" class="no-print" style="display:none;">
           <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
             <span style="font-size:14px; font-weight:700;">出力形式：</span>
@@ -1161,7 +1161,7 @@
             </label>
           </div>
           <div class="preview-box" id="restoredPreview" style="color:var(--text-muted);">
-            下の「送信前 3 項目必須チェック」をすべて確認・チェックすると、今回の単件実名テキストが表示されます。
+            下の「送信前 3 項目必須チェック」をすべて確認・チェックすると、この1件分の実名入り文面が表示されます。
           </div>
         </div>
 
@@ -1198,7 +1198,7 @@
           <div class="action-bar">
             <button type="button" class="btn btn-primary" id="btnCopyRestored" disabled>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
-              単件実名復元＆コピー（ロック中）
+              実名に戻してコピー（確認後に解除）
             </button>
           </div>
         </div>
@@ -1496,7 +1496,7 @@
       }
 
       /* ========================================================================
-         テキスト生成エンジン（伏字版 ／ 単件実名復元版）
+         テキスト生成エンジン（伏字版 ／ 実名復元版）
          ======================================================================== */
       function collectData() {
         const deposit = Math.max(0, Number($("depositAmount").value) || 0);
@@ -1752,11 +1752,11 @@
         box.classList.toggle("is-cleared", ok);
         bar.classList.toggle("is-unlocked", ok);
         bar.classList.toggle("is-locked", !ok);
-        bar.textContent = ok ? "確認状況：3/3 確認済（単件復元可）" : `確認状況：未完了（${count}/3）`;
+        bar.textContent = ok ? "確認状況：3/3 確認済（実名コピー可）" : `確認状況：未完了（${count}/3）`;
         btn.disabled = !ok;
         btn.innerHTML = ok
-          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg> 単件実名復元＆コピー（確認済）'
-          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 単件実名復元＆コピー（3項目確認で解除）';
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg> 実名入り文面をコピー（確認済）'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 実名に戻してコピー（3項目チェックで解除）';
 
         const d = collectData();
         if (ok) {
@@ -1765,7 +1765,7 @@
           $("restoredPreview").innerHTML = formatPreviewHtml(realText);
         } else {
           $("restoredPreview").style.color = "var(--text-muted)";
-          $("restoredPreview").textContent = "下の「送信前 3 項目必須チェック」をすべて確認・チェックすると、今回の単件実名テキストが表示されます（串客防止のため、案件変更時は自動ロックされます）。";
+          $("restoredPreview").textContent = "下の「送信前 3 項目必須チェック」をすべて確認・チェックすると、この1件分の実名入り文面が表示されます（別のお部屋との取り違えを防ぐため、案件を書き換えると自動で再ロックされます）。";
         }
       }
 
@@ -2062,7 +2062,7 @@
         $("btnCopyRestored").addEventListener("click", () => {
           if (!isVerified()) return;
           const text = buildText(collectData(), false, state.channelFmt);
-          copyText(text, "確認済み・単件実名テキストをコピーしました");
+          copyText(text, "確認済みの実名入り文面をコピーしました");
         });
         $("btnPrintA4").addEventListener("click", () => {
           switchOutputTab("a4");
