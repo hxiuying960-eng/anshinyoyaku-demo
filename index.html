@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小さな店舗と現場の、静かな実務道具｜安心予約サポート</title>
+  <title>小さな店舗と現場の、静かな実務道具箱｜無料お試し画面一覧（安心予約サポート）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
@@ -30,7 +30,11 @@
       font-size: 30px; line-height: 1.45; letter-spacing: 0.06em; color: #1C2220;
     }
     .lead {
-      font-size: 14px; color: #4E5753; margin-top: 14px; max-width: 620px;
+      font-size: 14px; color: #4E5753; margin-top: 14px; max-width: 660px;
+    }
+    .pixiv-note {
+      font-size: 12.5px; color: #5C564E; background: #F2EFE7;
+      border-left: 3px solid #2A473B; padding: 10px 14px; margin-top: 18px;
     }
     .list { display: flex; flex-direction: column; gap: 32px; }
     .item {
@@ -49,7 +53,7 @@
     }
     .item p { font-size: 13.5px; color: #4E5753; margin-bottom: 14px; max-width: 540px; }
     .meta { font-size: 12px; color: #6E7671; letter-spacing: 0.04em; }
-    .actions { display: flex; flex-direction: column; gap: 10px; min-width: 210px; }
+    .actions { display: flex; flex-direction: column; gap: 9px; min-width: 224px; }
     .btn-main {
       display: block; text-align: center; text-decoration: none;
       padding: 11px 18px; font-size: 13px; font-weight: 500; color: #F9F7F2;
@@ -60,12 +64,17 @@
     .c3 { background: #223B30; }
     .c4 { background: #A64B33; }
     .c5 { background: #273A52; }
-    .c6 { background: #5A4636; }
+    .c6 { background: #1D3557; }
     .c7 { background: #7C4D2B; }
+    .btn-booth {
+      display: block; text-align: center; text-decoration: none;
+      padding: 9px 14px; font-size: 12.5px; font-weight: 600; color: #1C2220;
+      background: #FAF8F4; border: 1px solid #B8B0A0; border-radius: 2px;
+    }
     .btn-quiet {
       display: block; text-align: center; text-decoration: none;
       padding: 8px 14px; font-size: 12px; color: #3A423E;
-      border: 1px solid #D5CFC2; border-radius: 2px;
+      border: 1px solid #E2DDD1; border-radius: 2px;
     }
     footer {
       margin-top: 64px; padding-top: 24px; border-top: 1px solid #E2DDD1;
@@ -90,7 +99,6 @@
       tool_name: 'portal'
     });
     document.addEventListener('DOMContentLoaded', function() {
-      // Track upgrade modal open events
       if (typeof window.__openTrialUpgrade === 'function') {
         var origOpen = window.__openTrialUpgrade;
         window.__openTrialUpgrade = function(reason) {
@@ -98,12 +106,11 @@
           return origOpen.apply(this, arguments);
         };
       }
-      // Track clicks to BOOTH product pages and sample PDFs
       document.addEventListener('click', function(e) {
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
         if (!a) return;
         var href = a.getAttribute('href') || '';
-        if (href.indexOf('booth.pm/items/') !== -1) {
+        if (href.indexOf('booth.pm') !== -1) {
           gtag('event', 'booth_cta_click', { tool_name: 'portal', link_url: href });
         } else if (href.indexOf('.pdf') !== -1) {
           gtag('event', 'sample_pdf_click', { tool_name: 'portal', link_url: href });
@@ -116,12 +123,13 @@
   <div class="wrap">
     <header>
       <div class="eyebrow">TOOLS FOR SMALL SHOPS &amp; CRAFTSMEN</div>
-      <h1>小さな店舗と現場の、静かな実務道具</h1>
+      <h1>小さな店舗と現場の、静かな実務道具箱（全8選）</h1>
       <p class="lead">毎月の固定費が増えるクラウド契約はちょっと重たい——そんな小さなお店や現場向けに、ネットを切っても手元のパソコンのブラウザだけで動く、買い切りの実務道具をつくっています。まずは登録なしで、実際の画面を触ってみてください。</p>
+      <p class="pixiv-note">統一価格：買い切り ¥1,980・月額料金なし。※BOOTHでのご購入・ダウンロードには pixiv アカウント（無料）が必要です。ダウンロード後のツール本体は登録不要・オフラインで動作します。</p>
     </header>
 
     <div class="list">
-      <article class="item">
+      <article class="item" id="tool-01">
         <div>
           <div class="num">TOOL 01  /  民泊・小さな宿</div>
           <h2>貼るだけで伝わる「宿の案内札」3枚組</h2>
@@ -130,12 +138,13 @@
         </div>
         <div class="actions">
           <a class="btn-main c1" href="./ryoshuku-pop/">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="./ryoshuku-pop/sample-3sheets.pdf" target="_blank">印刷見本PDFをひらく</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank">noteの解説を読む</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9500737" target="_blank" rel="noopener">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-quiet" href="./ryoshuku-pop/sample-3sheets.pdf" target="_blank" rel="noopener">印刷見本PDFをひらく</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/nf29d35f71145" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
 
-      <article class="item">
+      <article class="item" id="tool-02">
         <div>
           <div class="num">TOOL 02  /  住宅宿泊事業・民泊ホスト</div>
           <h2>民泊「定期報告4項目」の検算帳</h2>
@@ -144,11 +153,12 @@
         </div>
         <div class="actions">
           <a class="btn-main c2" href="./minpaku-check/">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank">noteの解説を読む</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9500985" target="_blank" rel="noopener">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n48eb58bb2932" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
 
-      <article class="item">
+      <article class="item" id="tool-03">
         <div>
           <div class="num">TOOL 03  /  小規模工務店・一人親方・リフォーム</div>
           <h2>エクセルでズレない「A4工事写真台帳」</h2>
@@ -157,7 +167,8 @@
         </div>
         <div class="actions">
           <a class="btn-main c3" href="./koji-daicho/">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/ned01d136f731" target="_blank">noteの解説を読む</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9501070" target="_blank" rel="noopener">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/ned01d136f731" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
 
@@ -170,8 +181,9 @@
         </div>
         <div class="actions">
           <a class="btn-main c4" href="./tenpo-kotoba/">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="./tenpo-kotoba/sample-a4-notice.pdf" target="_blank">A4印刷見本PDFをひらく</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n778651493ea1" target="_blank">noteの解説を読む</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9519351" target="_blank" rel="noopener">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-quiet" href="./tenpo-kotoba/sample-a4-notice.pdf" target="_blank" rel="noopener">A4印刷見本PDFをひらく</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n778651493ea1" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
 
@@ -183,9 +195,9 @@
           <div class="meta">A4・A5 実寸印刷  ／  外部送信ゼロ・オフライン動作  ／  買い切り 1,980円</div>
         </div>
         <div class="actions">
-          <a class="btn-main c2" href="https://hxiuying960-eng.github.io/taxfree-refund-kit-20261228/" target="_blank">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n695698ed4bb2" target="_blank">noteの解説を読む</a>
-          <a class="btn-quiet" href="https://anshinyoyaku.booth.pm/items/9553206" target="_blank">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-main c2" href="https://hxiuying960-eng.github.io/taxfree-refund-kit-20261228/" target="_blank" rel="noopener">ブラウザで触ってみる →</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9553206" target="_blank" rel="noopener">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n695698ed4bb2" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
 
@@ -198,8 +210,8 @@
         </div>
         <div class="actions">
           <a class="btn-main c5" href="./invoice-check/">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n7ef090430c99" target="_blank">noteの解説を読む</a>
-          <a class="btn-quiet" href="https://anshinyoyaku.booth.pm/items/9569575" target="_blank">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9569575" target="_blank" rel="noopener">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n7ef090430c99" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
 
@@ -211,9 +223,10 @@
           <div class="meta">A4縦印刷・白黒確認  ／  外部送信ゼロ・オフライン動作  ／  買い切り 1,980円</div>
         </div>
         <div class="actions">
-          <a class="btn-main c6" href="https://hxiuying960-eng.github.io/taikyo-seisan-20270102/" target="_blank">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="https://hxiuying960-eng.github.io/taikyo-seisan-20270102/sample-seisan-a4.pdf" target="_blank">A4印刷見本PDFをひらく</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n8a8193c892ce" target="_blank">noteの解説を読む</a>
+          <a class="btn-main c6" href="https://hxiuying960-eng.github.io/taikyo-seisan-factsheet-20270102/" target="_blank" rel="noopener">ブラウザで触ってみる →</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/items/9597893" target="_blank" rel="noopener">BOOTH商品ページ（¥1,980）</a>
+          <a class="btn-quiet" href="https://hxiuying960-eng.github.io/taikyo-seisan-factsheet-20270102/sample-seisan-a4.pdf" target="_blank" rel="noopener">A4精算内訳見本PDF</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n8a8193c892ce" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
 
@@ -225,16 +238,17 @@
           <div class="meta">A4 FAX・仕込み表印刷  ／  外部送信ゼロ・オフライン動作  ／  買い切り 1,980円</div>
         </div>
         <div class="actions">
-          <a class="btn-main c7" href="https://hxiuying960-eng.github.io/izakaya-prep-order-20261230/" target="_blank">ブラウザで触ってみる →</a>
-          <a class="btn-quiet" href="https://hxiuying960-eng.github.io/izakaya-prep-order-20261230/sample-fax-order.pdf" target="_blank">A4 FAX見本PDFをひらく</a>
-          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n46465d6d7c1d" target="_blank">noteの解説を読む</a>
+          <a class="btn-main c7" href="https://hxiuying960-eng.github.io/izakaya-prep-order-20261230/" target="_blank" rel="noopener">ブラウザで触ってみる →</a>
+          <a class="btn-booth" href="https://anshinyoyaku.booth.pm/" target="_blank" rel="noopener">BOOTHショップを見る（¥1,980）</a>
+          <a class="btn-quiet" href="https://hxiuying960-eng.github.io/izakaya-prep-order-20261230/sample-fax-order.pdf" target="_blank" rel="noopener">A4 FAX見本PDFをひらく</a>
+          <a class="btn-quiet" href="https://note.com/anshinyoyaku/n/n46465d6d7c1d" target="_blank" rel="noopener">noteの解説を読む</a>
         </div>
       </article>
     </div>
 
     <footer>
-      <span>安心予約サポート ｜ 小さな店舗の実務道具箱</span>
-      <span><a href="https://note.com/anshinyoyaku" target="_blank">note</a>　／　<a href="https://anshinyoyaku.booth.pm/" target="_blank">BOOTHショップ</a></span>
+      <span>安心予約サポート ｜ 小さな店舗と現場の実務道具箱</span>
+      <span><a href="https://note.com/anshinyoyaku" target="_blank" rel="noopener">note</a>　／　<a href="https://anshinyoyaku.booth.pm/" target="_blank" rel="noopener">BOOTHショップ</a>　／　<a href="https://www.youtube.com/@anshinyoyaku/shorts" target="_blank" rel="noopener">YouTube Shorts</a></span>
     </footer>
   </div>
 </body>
